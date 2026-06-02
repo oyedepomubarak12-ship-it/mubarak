@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Admin – Bayuz TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<!-- Firebase SDKs -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, doc, updateDoc, deleteDoc, onSnapshot, query, orderBy } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD5Pd1riMZMr5S_tXxgXBB12FuD1kADync",
+  authDomain: "bayuz-42d34.firebaseapp.com",
+  projectId: "bayuz-42d34",
+  storageBucket: "bayuz-42d34.firebasestorage.app",
+  messagingSenderId: "545498253594",
+  appId: "1:545498253594:web:2e10dd80b833e7f65e84a3",
+  measurementId: "G-0DQ2NHGEY7"
+};
+
+const app   = initializeApp(firebaseConfig);
+const db    = getFirestore(app);
+const colRef= collection(db, "campaigns");
+
+// Expose to window so non-module functions can access
+window._db      = db;
+window._colRef  = colRef;
+window._fsLib   = { collection, addDoc, getDocs, doc, updateDoc, deleteDoc, onSnapshot, query, orderBy };
+
+window.addEventListener('load', () => {
+  // Real-time listener — fires whenever Firestore changes
+  const q = query(colRef, orderBy("createdAt","desc"));
+  onSnapshot(q, (snap) => {
+    window._campaigns = snap.docs.map(d => ({firestoreId:d.id, ...d.data()}));
+    if(window._appReady){
+      renderDash();
+      if(document.getElementById('page-campaigns').classList.contains('active')) renderCamp();
+    }
+  });
+});
+</script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Outfit',sans-serif;background:#F0EDE8;color:#1A1A2E;overflow-x:hidden;}
+:root{
+  --ink:#1A1A2E;--ink2:#3D3D55;--muted:#8888A0;
+  --bg:#F0EDE8;--bg2:#E8E4DE;--white:#FFFFFF;
+  --green:#1B7A4A;--green-light:#E8F5EE;--green-mid:#2EA86A;--green-dark:#145C38;
+  --border:#E2DDD7;--r:12px;--rs:8px;--red:#DC2626;
+  --sidebar:#1A1A2E;--sw:260px;
+}
+/* LOGIN */
+#loginScreen{position:fixed;inset:0;z-index:9999;background:#1A1A2E;display:flex;align-items:center;justify-content:center;}
+.login-box{background:#fff;border-radius:20px;padding:44px 36px;width:100%;max-width:400px;margin:16px;box-shadow:0 32px 80px rgba(0,0,0,.4);}
+.login-logo{font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:700;color:var(--ink);}
+.login-logo em{color:var(--green);font-style:normal;}
+.login-sub{font-size:.82rem;color:var(--muted);margin-bottom:28px;margin-top:4px;}
+.fl{display:block;font-size:.79rem;font-weight:600;color:var(--ink2);margin-bottom:6px;}
+.fi{width:100%;padding:11px 13px;border:1.5px solid var(--border);border-radius:var(--rs);font-family:'Outfit',sans-serif;font-size:.9rem;color:var(--ink);outline:none;transition:border-color .2s;margin-bottom:14px;background:#fff;}
+.fi:focus{border-color:var(--green);}
+.login-btn{width:100%;padding:12px;background:var(--green);color:#fff;border:none;border-radius:var(--rs);font-family:'Outfit',sans-serif;font-weight:600;font-size:.93rem;cursor:pointer;transition:background .2s;}
+.login-btn:hover{background:var(--green-dark);}
+.login-err{color:var(--red);font-size:.8rem;margin-top:8px;display:none;}
+/* LAYOUT */
+#app{display:none;}
+.sidebar{position:fixed;top:0;left:0;bottom:0;width:var(--sw);background:var(--sidebar);z-index:200;display:flex;flex-direction:column;overflow-y:auto;transition:transform .3s;}
+.sidebar-logo{padding:22px 18px 18px;border-bottom:1px solid rgba(255,255,255,.08);}
+.sidebar-logo .name{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:#fff;}
+.sidebar-logo .name em{color:#4ADE80;font-style:normal;}
+.sidebar-logo .sub{font-size:.68rem;color:rgba(255,255,255,.3);margin-top:2px;letter-spacing:.5px;text-transform:uppercase;}
+.nsec{padding:14px 12px 6px;font-size:.64rem;font-weight:600;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.22);}
+.ni{display:flex;align-items:center;gap:10px;padding:10px 12px;margin:1px 8px;border-radius:8px;color:rgba(255,255,255,.5);font-size:.84rem;font-weight:500;cursor:pointer;transition:background .18s,color .18s;text-decoration:none;border:none;background:none;width:calc(100% - 16px);text-align:left;font-family:'Outfit',sans-serif;}
+.ni svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;}
+.ni:hover{background:rgba(255,255,255,.07);color:rgba(255,255,255,.8);}
+.ni.active{background:var(--green);color:#fff;}
+.sidebar-foot{margin-top:auto;padding:14px 8px;border-top:1px solid rgba(255,255,255,.07);}
+.fb-badge{display:flex;align-items:center;gap:7px;padding:10px 12px;margin:4px 8px;border-radius:8px;background:rgba(255,193,7,.12);border:1px solid rgba(255,193,7,.2);}
+.fb-badge span{font-size:.72rem;color:#FCD34D;font-weight:600;}
+.fb-dot{width:7px;height:7px;border-radius:50%;background:#4ADE80;animation:fbpulse 2s ease-in-out infinite;}
+@keyframes fbpulse{0%,100%{opacity:1;}50%{opacity:.3;}}
+/* OVERLAY */
+.sb-overlay{display:none;position:fixed;inset:0;z-index:199;background:rgba(0,0,0,.5);}
+.sb-overlay.show{display:block;}
+.main{margin-left:var(--sw);min-height:100vh;display:flex;flex-direction:column;}
+/* TOPBAR */
+.topbar{position:sticky;top:0;z-index:100;background:rgba(240,237,232,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);padding:0 20px;height:58px;display:flex;align-items:center;justify-content:space-between;gap:12px;}
+.topbar-left{display:flex;align-items:center;gap:12px;}
+.ham-btn{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:6px;background:none;border:none;}
+.ham-btn span{display:block;width:20px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s;}
+.ham-btn.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.ham-btn.open span:nth-child(2){opacity:0;}
+.ham-btn.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.topbar-title{font-size:.97rem;font-weight:600;color:var(--ink);}
+.topbar-right{display:flex;align-items:center;gap:8px;}
+.tb-btn{padding:7px 15px;border-radius:6px;font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:600;cursor:pointer;border:none;transition:background .18s,transform .14s;}
+.tb-btn:active{transform:scale(.96);}
+.tb-primary{background:var(--green);color:#fff;}
+.tb-primary:hover{background:var(--green-dark);}
+.tb-ghost{background:var(--bg2);color:var(--ink2);}
+.tb-ghost:hover{background:var(--border);}
+/* PAGES */
+.page{padding:24px;display:none;flex:1;}
+.page.active{display:block;}
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px;}
+.stat-card{background:#fff;border:1px solid var(--border);border-radius:var(--r);padding:18px 20px;}
+.stat-card .lbl{font-size:.73rem;color:var(--muted);font-weight:500;margin-bottom:5px;}
+.stat-card .val{font-family:'Cormorant Garamond',serif;font-size:1.9rem;font-weight:700;color:var(--ink);line-height:1;}
+.stat-card .chg{font-size:.73rem;margin-top:3px;color:var(--green);}
+/* CARD */
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--r);margin-bottom:20px;overflow:hidden;}
+.card-head{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+.card-title{font-size:.93rem;font-weight:600;color:var(--ink);}
+.card-body{padding:18px;}
+/* TABLE */
+.tbl-wrap{overflow-x:auto;}
+table{width:100%;border-collapse:collapse;}
+thead th{padding:10px 12px;text-align:left;font-size:.7rem;font-weight:600;letter-spacing:.4px;text-transform:uppercase;color:var(--muted);background:var(--bg);border-bottom:1px solid var(--border);white-space:nowrap;}
+tbody td{padding:12px 12px;font-size:.83rem;color:var(--ink2);border-bottom:1px solid var(--border);vertical-align:middle;}
+tbody tr:last-child td{border-bottom:none;}
+tbody tr:hover td{background:var(--bg);}
+.badge{display:inline-block;padding:3px 9px;border-radius:50px;font-size:.68rem;font-weight:600;}
+.badge-green{background:var(--green-light);color:var(--green);}
+.badge-red{background:#FEE2E2;color:var(--red);}
+.badge-orange{background:#FFF7ED;color:#C2410C;}
+.badge-blue{background:#EFF6FF;color:#1D4ED8;}
+.badge-gray{background:var(--bg2);color:var(--muted);}
+.tbl-acts{display:flex;gap:5px;}
+.tbl-btn{padding:4px 10px;border-radius:5px;font-size:.72rem;font-weight:600;cursor:pointer;border:none;transition:background .14s;}
+.tbl-edit{background:var(--green-light);color:var(--green);}
+.tbl-edit:hover{background:#D1FAE5;}
+.tbl-del{background:#FEE2E2;color:var(--red);}
+.tbl-del:hover{background:#FECACA;}
+/* FORM */
+.form-group{margin-bottom:16px;}
+.form-label{display:block;font-size:.79rem;font-weight:600;color:var(--ink2);margin-bottom:5px;}
+.form-input,.form-select,.form-textarea{width:100%;padding:10px 12px;border:1.5px solid var(--border);border-radius:var(--rs);font-family:'Outfit',sans-serif;font-size:.87rem;color:var(--ink);background:var(--bg);outline:none;transition:border-color .2s;}
+.form-input:focus,.form-select:focus,.form-textarea:focus{border-color:var(--green);background:#fff;}
+.form-textarea{resize:vertical;min-height:76px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.form-hint{font-size:.73rem;color:var(--muted);margin-top:3px;}
+.form-check{display:flex;align-items:center;gap:7px;cursor:pointer;}
+.form-check input{accent-color:var(--green);width:15px;height:15px;}
+.save-btn{padding:11px 22px;background:var(--green);color:#fff;border:none;border-radius:var(--rs);font-family:'Outfit',sans-serif;font-weight:600;font-size:.87rem;cursor:pointer;transition:background .2s,transform .14s;display:inline-flex;align-items:center;gap:7px;}
+.save-btn:hover{background:var(--green-dark);}
+.save-btn:active{transform:scale(.97);}
+.save-btn:disabled{background:var(--muted);cursor:not-allowed;}
+.cancel-btn{padding:10px 18px;background:var(--bg2);color:var(--ink2);border:none;border-radius:var(--rs);font-family:'Outfit',sans-serif;font-weight:600;font-size:.84rem;cursor:pointer;}
+/* MODAL */
+.overlay{position:fixed;inset:0;z-index:500;background:rgba(26,26,46,.5);backdrop-filter:blur(5px);display:none;align-items:center;justify-content:center;padding:16px;}
+.overlay.open{display:flex;}
+.modal{background:#fff;border-radius:16px;width:100%;max-width:560px;max-height:90vh;overflow-y:auto;animation:mIn .26s cubic-bezier(.34,1.4,.64,1) both;}
+@keyframes mIn{from{opacity:0;transform:scale(.9) translateY(12px);}to{opacity:1;transform:none;}}
+.modal-head{padding:20px 22px 16px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);}
+.modal-head h3{font-size:1rem;font-weight:700;color:var(--ink);}
+.mx{background:var(--bg2);border:none;width:28px;height:28px;border-radius:50%;cursor:pointer;font-size:.9rem;color:var(--ink2);display:flex;align-items:center;justify-content:center;}
+.mx:hover{background:var(--border);}
+.modal-body{padding:22px;}
+.modal-foot{padding:14px 22px;border-top:1px solid var(--border);display:flex;gap:8px;justify-content:flex-end;}
+/* TOAST */
+.toast{position:fixed;bottom:22px;right:22px;z-index:9000;background:var(--ink);color:#fff;border-radius:10px;padding:11px 18px;font-size:.83rem;display:flex;align-items:center;gap:8px;box-shadow:0 6px 24px rgba(0,0,0,.2);opacity:0;transform:translateY(14px);transition:opacity .28s,transform .28s;pointer-events:none;max-width:340px;}
+.toast.show{opacity:1;transform:none;}
+/* PROG */
+.pb-sm{height:5px;background:var(--bg2);border-radius:50px;overflow:hidden;margin-top:3px;}
+.pf-sm{height:100%;background:linear-gradient(90deg,var(--green-dark),var(--green-mid));border-radius:50px;}
+/* ACTIVITY */
+.act-item{display:flex;gap:10px;padding:10px 0;border-bottom:1px solid var(--border);}
+.act-item:last-child{border-bottom:none;}
+.act-dot{width:8px;height:8px;border-radius:50%;margin-top:5px;flex-shrink:0;}
+.act-dot.g{background:var(--green);}
+.act-dot.o{background:#F97316;}
+.act-dot.b{background:#3B82F6;}
+.act-text{font-size:.83rem;color:var(--ink2);line-height:1.5;}
+.act-time{font-size:.72rem;color:var(--muted);margin-top:1px;}
+/* SPINNER */
+.spinner{width:18px;height:18px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .7s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg);}}
+/* DANGER */
+.danger-btn{padding:9px 18px;background:#FEE2E2;color:var(--red);border:none;border-radius:var(--rs);font-family:'Outfit',sans-serif;font-weight:600;font-size:.83rem;cursor:pointer;}
+.danger-btn:hover{background:#FECACA;}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;}
+.success-banner{background:#D1FAE5;border:1px solid rgba(27,122,74,.3);border-radius:10px;padding:14px 16px;margin-bottom:18px;font-size:.84rem;color:var(--green);font-weight:600;display:none;align-items:center;gap:8px;}
+/* RESPONSIVE */
+@media(max-width:900px){.stats-row{grid-template-columns:repeat(2,1fr);}.g2{grid-template-columns:1fr;}}
+@media(max-width:768px){
+  :root{--sw:260px;}
+  .sidebar{transform:translateX(-100%);}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-left:0;}
+  .ham-btn{display:flex;}
+  .stats-row{grid-template-columns:repeat(2,1fr);}
+  .form-row{grid-template-columns:1fr;}
+  .tb-ghost{display:none;}
+}
+@media(max-width:480px){.stats-row{grid-template-columns:1fr 1fr;}.page{padding:14px;}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginScreen">
+  <div class="login-box">
+    <div class="login-logo">Bayuz<em>TV</em></div>
+    <p class="login-sub">Admin Dashboard · Firebase Connected 🔥</p>
+    <label class="fl">Username</label>
+    <input class="fi" id="lu" type="text" placeholder="admin" autocomplete="off"/>
+    <label class="fl">Password</label>
+    <input class="fi" id="lp" type="password" placeholder="Enter password" onkeydown="if(event.key==='Enter')doLogin()"/>
+    <button class="login-btn" onclick="doLogin()">Sign in</button>
+    <p class="login-err" id="lerr">❌ Wrong username or password</p>
+    <p style="font-size:.7rem;color:var(--muted);margin-top:16px;text-align:center;">Default: <strong>admin</strong> / <strong>bayuztv2025</strong></p>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="sb-overlay" id="sbOverlay" onclick="closeSidebar()"></div>
+
+  <!-- SIDEBAR -->
+  <div class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="name">Bayuz<em>TV</em></div>
+      <div class="sub">Admin Dashboard</div>
+    </div>
+
+    <!-- Firebase status -->
+    <div class="fb-badge">
+      <div class="fb-dot"></div>
+      <span>Firebase Connected 🔥</span>
+    </div>
+
+    <div class="nsec">Main</div>
+    <button class="ni active" onclick="nav('dashboard',this)">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>Dashboard
+    </button>
+    <button class="ni" onclick="nav('campaigns',this)">
+      <svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>Campaigns
+    </button>
+    <button class="ni" onclick="nav('donations',this)">
+      <svg viewBox="0 0 24 24"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg>Donations
+    </button>
+    <div class="nsec">Manage</div>
+    <button class="ni" onclick="nav('add',this)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="16"/><line x1="8" y1="12" x2="16" y2="12"/></svg>Add Campaign
+    </button>
+    <button class="ni" onclick="nav('beneficiaries',this)">
+      <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>Beneficiaries
+    </button>
+    <div class="nsec">System</div>
+    <button class="ni" onclick="nav('settings',this)">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>Settings
+    </button>
+    <div class="sidebar-foot">
+      <button class="ni" onclick="doLogout()">
+        <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>Logout
+      </button>
+    </div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+    <div class="topbar">
+      <div class="topbar-left">
+        <button class="ham-btn" id="hamBtn" onclick="toggleSidebar()"><span></span><span></span><span></span></button>
+        <div class="topbar-title" id="ttitle">Dashboard</div>
+      </div>
+      <div class="topbar-right">
+        <button class="tb-btn tb-ghost" onclick="window.open('campaigns.html','_blank')">View Site</button>
+        <button class="tb-btn tb-primary" onclick="nav('add',null)">+ Add Campaign</button>
+      </div>
+    </div>
+
+    <!-- DASHBOARD -->
+    <div class="page active" id="page-dashboard">
+      <div class="stats-row">
+        <div class="stat-card"><div class="lbl">Total Campaigns</div><div class="val" id="s1">—</div><div class="chg">From Firebase</div></div>
+        <div class="stat-card"><div class="lbl">Total Raised</div><div class="val" id="s2">—</div><div class="chg">All campaigns</div></div>
+        <div class="stat-card"><div class="lbl">Urgent Cases</div><div class="val" id="s3">—</div><div class="chg" style="color:var(--red);">Need attention</div></div>
+        <div class="stat-card"><div class="lbl">Donors</div><div class="val">5,247</div><div class="chg">This month</div></div>
+      </div>
+      <div class="g2">
+        <div class="card">
+          <div class="card-head"><span class="card-title">Recent Donations</span></div>
+          <div class="tbl-wrap"><table>
+            <thead><tr><th>Donor</th><th>Campaign</th><th>Amount</th></tr></thead>
+            <tbody>
+              <tr><td>Anonymous</td><td>Samuel</td><td style="color:var(--green);font-weight:600;">₦2,500</td></tr>
+              <tr><td>Chukwuemeka A.</td><td>QUADRI</td><td style="color:var(--green);font-weight:600;">₦10,000</td></tr>
+              <tr><td>Fatimah O.</td><td>Samuel (Edu)</td><td style="color:var(--green);font-weight:600;">₦5,000</td></tr>
+              <tr><td>Tunde B.</td><td>SEGUN</td><td style="color:var(--green);font-weight:600;">₦25,000</td></tr>
+            </tbody>
+          </table></div>
+        </div>
+        <div class="card">
+          <div class="card-head"><span class="card-title">Activity Log</span></div>
+          <div class="card-body" id="actLog">
+            <div class="act-item"><div class="act-dot g"></div><div><div class="act-text">Firebase connected ✅</div><div class="act-time">Now</div></div></div>
+            <div class="act-item"><div class="act-dot b"></div><div><div class="act-text">Listening for real-time updates</div><div class="act-time">Now</div></div></div>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">All Campaigns (Live from Firebase)</span><button class="tb-btn tb-ghost" style="font-size:.74rem;padding:5px 11px;" onclick="nav('campaigns',null)">Manage →</button></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Name</th><th>Category</th><th>Platform</th><th>Raised</th><th>Progress</th><th>Urgent</th></tr></thead>
+          <tbody id="dashTbl"><tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">Loading from Firebase…</td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- CAMPAIGNS -->
+    <div class="page" id="page-campaigns">
+      <div class="card">
+        <div class="card-head">
+          <span class="card-title">All Campaigns (Firebase)</span>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <select id="fcat" class="form-select" style="width:auto;padding:6px 10px;font-size:.78rem;" onchange="renderCamp()">
+              <option value="">All categories</option>
+              <option>Medical</option><option>Education</option><option>Shelter</option><option>Livelihood</option><option>Food</option>
+            </select>
+            <button class="tb-btn tb-primary" onclick="nav('add',null)">+ Add</button>
+          </div>
+        </div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Name</th><th>Title</th><th>Cat</th><th>Platform</th><th>Raised</th><th>Goal</th><th>Urgent</th><th>Date</th><th>Actions</th></tr></thead>
+          <tbody id="campTbl"><tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px;">Loading…</td></tr></tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- DONATIONS -->
+    <div class="page" id="page-donations">
+      <div class="stats-row" style="grid-template-columns:repeat(3,1fr);">
+        <div class="stat-card"><div class="lbl">Total Raised</div><div class="val">₦19.1M</div><div class="chg">All time</div></div>
+        <div class="stat-card"><div class="lbl">This Month</div><div class="val">₦2.3M</div><div class="chg">↑ 18% vs last</div></div>
+        <div class="stat-card"><div class="lbl">Avg Donation</div><div class="val">₦3,640</div><div class="chg">Per transaction</div></div>
+      </div>
+      <div class="card">
+        <div class="card-head"><span class="card-title">Donations (connect Paystack webhooks for real data)</span></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>#</th><th>Donor</th><th>Campaign</th><th>Amount</th><th>Method</th><th>Date</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td>1041</td><td>Anonymous</td><td>Samuel</td><td style="color:var(--green);font-weight:600;">₦2,500</td><td>Paystack</td><td>Today 2:14PM</td><td><span class="badge badge-green">Success</span></td></tr>
+            <tr><td>1040</td><td>Chukwuemeka A.</td><td>QUADRI</td><td style="color:var(--green);font-weight:600;">₦10,000</td><td>Paystack</td><td>Today 1:58PM</td><td><span class="badge badge-green">Success</span></td></tr>
+            <tr><td>1039</td><td>Fatimah O.</td><td>Samuel (Edu)</td><td style="color:var(--green);font-weight:600;">₦5,000</td><td>Paystack</td><td>Today 1:42PM</td><td><span class="badge badge-green">Success</span></td></tr>
+            <tr><td>1038</td><td>Tunde B.</td><td>SEGUN</td><td style="color:var(--green);font-weight:600;">₦25,000</td><td>Paystack</td><td>Today 11:15AM</td><td><span class="badge badge-green">Success</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- ADD CAMPAIGN -->
+    <div class="page" id="page-add">
+      <div style="max-width:680px;">
+        <div class="success-banner" id="addSuccess">
+          <span>✅</span>
+          <span>Campaign saved to Firebase! It will appear on your live website <strong>instantly</strong> — no code changes needed.</span>
+        </div>
+        <div class="card">
+          <div class="card-head">
+            <span class="card-title">➕ Add New Campaign</span>
+            <span style="font-size:.72rem;color:var(--green);font-weight:600;background:var(--green-light);padding:3px 10px;border-radius:50px;">🔥 Saves to Firebase</span>
+          </div>
+          <div class="card-body">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Person's Name *</label>
+                <input class="form-input" id="a_name" placeholder="e.g. SAMUEL"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Category *</label>
+                <select class="form-select" id="a_cat">
+                  <option value="">Select…</option>
+                  <option>Medical</option><option>Education</option><option>Shelter</option><option>Livelihood</option><option>Food</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Caption / Headline *</label>
+              <input class="form-input" id="a_title" placeholder="e.g. A humble guy selling by the road side"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Short Description</label>
+              <textarea class="form-textarea" id="a_desc" placeholder="BayuzTV met… during one of his street outreach moments…"></textarea>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Video URL *</label>
+                <input class="form-input" id="a_url" placeholder="https://www.tiktok.com/…"/>
+                <p class="form-hint">Full link from TikTok, YouTube, Instagram or Facebook</p>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Platform *</label>
+                <select class="form-select" id="a_plat">
+                  <option value="">Select…</option>
+                  <option>TikTok</option><option>YouTube</option><option>Instagram</option><option>Facebook</option>
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Thumbnail Image URL</label>
+              <input class="form-input" id="a_thumb" placeholder="https://… (blank = auto placeholder)"/>
+              <p class="form-hint">For YouTube: https://img.youtube.com/vi/<strong>VIDEO_ID</strong>/hqdefault.jpg</p>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Amount Raised (₦)</label>
+                <input class="form-input" id="a_raised" type="number" placeholder="0" min="0"/>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Fundraising Goal (₦)</label>
+                <input class="form-input" id="a_goal" type="number" placeholder="0 = hide bar"/>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label">Date Posted</label>
+                <input class="form-input" id="a_date" type="date"/>
+              </div>
+              <div class="form-group" style="display:flex;align-items:flex-end;padding-bottom:16px;">
+                <label class="form-check">
+                  <input type="checkbox" id="a_urgent"/>
+                  <span style="font-size:.85rem;color:var(--ink2);">🔴 Mark as URGENT</span>
+                </label>
+              </div>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;">
+              <button class="save-btn" id="saveBtn" onclick="addCampaign()">
+                <span id="saveTxt">💾 Save to Firebase</span>
+                <div class="spinner" id="saveSpinner" style="display:none;"></div>
+              </button>
+              <button class="tb-btn tb-ghost" onclick="clearAdd()">Clear</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BENEFICIARIES -->
+    <div class="page" id="page-beneficiaries">
+      <div class="card">
+        <div class="card-head"><span class="card-title">Beneficiaries</span></div>
+        <div class="tbl-wrap"><table>
+          <thead><tr><th>Name</th><th>Category</th><th>Amount Received</th><th>Transfer Date</th><th>Follow-up</th><th>Status</th></tr></thead>
+          <tbody>
+            <tr><td><strong>SAMUEL</strong></td><td><span class="badge badge-blue">Livelihood</span></td><td style="color:var(--green);font-weight:600;">₦1,000,000</td><td>Apr 28, 2026</td><td><a href="https://vt.tiktok.com/ZSxskGBhC/" target="_blank" style="color:var(--green);font-size:.8rem;">View ↗</a></td><td><span class="badge badge-green">Transferred</span></td></tr>
+            <tr><td><strong>LANRE</strong></td><td><span class="badge badge-blue">Livelihood</span></td><td style="color:var(--green);font-weight:600;">₦1,000,000</td><td>May 04, 2026</td><td><span class="badge badge-gray">Pending</span></td><td><span class="badge badge-green">Transferred</span></td></tr>
+            <tr><td><strong>SEGUN</strong></td><td><span class="badge badge-blue">Livelihood</span></td><td style="color:var(--green);font-weight:600;">₦5,000,000</td><td>Feb 17, 2026</td><td><a href="https://vt.tiktok.com/ZSxsBXDWp/" target="_blank" style="color:var(--green);font-size:.8rem;">View ↗</a></td><td><span class="badge badge-green">Transferred</span></td></tr>
+            <tr><td><strong>QUADRI</strong></td><td><span class="badge badge-red">Medical</span></td><td style="color:var(--muted);">₦0</td><td>—</td><td>—</td><td><span class="badge badge-orange">Collecting</span></td></tr>
+          </tbody>
+        </table></div>
+      </div>
+    </div>
+
+    <!-- SETTINGS -->
+    <div class="page" id="page-settings">
+      <div style="max-width:580px;">
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-head"><span class="card-title">Change Admin Password</span></div>
+          <div class="card-body">
+            <div class="form-group"><label class="form-label">Current Password</label><input class="fi" id="pc" type="password" placeholder="Current password" style="margin-bottom:0;"/></div>
+            <div class="form-group"><label class="form-label">New Password</label><input class="fi" id="pn" type="password" placeholder="New password" style="margin-bottom:0;"/></div>
+            <div class="form-group"><label class="form-label">Confirm New Password</label><input class="fi" id="pk" type="password" placeholder="Confirm new password" style="margin-bottom:0;"/></div>
+            <button class="save-btn" onclick="changePass()">Update Password</button>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-head"><span class="card-title">Firebase Status</span></div>
+          <div class="card-body">
+            <div style="display:flex;align-items:center;gap:10px;padding:12px;background:var(--green-light);border-radius:var(--rs);">
+              <div style="width:10px;height:10px;border-radius:50%;background:var(--green);"></div>
+              <div>
+                <p style="font-size:.85rem;font-weight:600;color:var(--green);">Firebase Firestore Connected</p>
+                <p style="font-size:.76rem;color:var(--ink2);">Project: bayuz-42d34 · Real-time sync active</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:18px;">
+          <div class="card-head"><span class="card-title">Site Settings</span></div>
+          <div class="card-body">
+            <div class="form-group"><label class="form-label">Contact Email</label><input class="form-input" value="hello@bayuztv.com"/></div>
+            <div class="form-group"><label class="form-label">WhatsApp</label><input class="form-input" value="+234 800 000 0000"/></div>
+            <div class="form-group"><label class="form-label">Paystack Public Key</label><input class="form-input" placeholder="pk_live_…"/><p class="form-hint">Get from Paystack → Settings → API Keys</p></div>
+            <button class="save-btn" onclick="toast('Settings saved ✓')">Save Settings</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<!-- EDIT MODAL -->
+<div class="overlay" id="editOv" onclick="if(event.target===this)closeEdit()">
+  <div class="modal">
+    <div class="modal-head"><h3>Edit Campaign</h3><button class="mx" onclick="closeEdit()">✕</button></div>
+    <div class="modal-body">
+      <input type="hidden" id="e_fid"/>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Name</label><input class="form-input" id="e_name"/></div>
+        <div class="form-group"><label class="form-label">Category</label>
+          <select class="form-select" id="e_cat"><option>Medical</option><option>Education</option><option>Shelter</option><option>Livelihood</option><option>Food</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Title</label><input class="form-input" id="e_title"/></div>
+      <div class="form-group"><label class="form-label">Description</label><textarea class="form-textarea" id="e_desc"></textarea></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Video URL</label><input class="form-input" id="e_url"/></div>
+        <div class="form-group"><label class="form-label">Platform</label>
+          <select class="form-select" id="e_plat"><option>TikTok</option><option>YouTube</option><option>Instagram</option><option>Facebook</option></select>
+        </div>
+      </div>
+      <div class="form-group"><label class="form-label">Thumbnail URL</label><input class="form-input" id="e_thumb"/></div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Raised (₦)</label><input class="form-input" id="e_raised" type="number"/></div>
+        <div class="form-group"><label class="form-label">Goal (₦)</label><input class="form-input" id="e_goal" type="number"/></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label class="form-label">Date</label><input class="form-input" id="e_date" type="date"/></div>
+        <div class="form-group" style="display:flex;align-items:flex-end;padding-bottom:16px;">
+          <label class="form-check"><input type="checkbox" id="e_urgent"/><span style="font-size:.84rem;color:var(--ink2);">Mark Urgent</span></label>
+        </div>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button class="cancel-btn" onclick="closeEdit()">Cancel</button>
+      <button class="save-btn" id="editSaveBtn" onclick="saveEdit()">
+        <span id="editSaveTxt">Save Changes</span>
+        <div class="spinner" id="editSpinner" style="display:none;"></div>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toastEl">✓ <span id="toastTxt"></span></div>
+
+<script>
+/* ── AUTH ── */
+let PASS = localStorage.getItem('btvPass2') || 'bayuztv2025';
+function doLogin(){
+  const u=document.getElementById('lu').value.trim();
+  const p=document.getElementById('lp').value;
+  if(u==='admin'&&p===PASS){
+    document.getElementById('loginScreen').style.display='none';
+    document.getElementById('app').style.display='block';
+    window._appReady=true;
+    renderDash();
+    document.getElementById('a_date').valueAsDate=new Date();
+  } else {
+    document.getElementById('lerr').style.display='block';
+    document.getElementById('lp').value='';
+  }
+}
+function doLogout(){
+  document.getElementById('loginScreen').style.display='flex';
+  document.getElementById('app').style.display='none';
+  document.getElementById('lp').value='';
+  document.getElementById('lerr').style.display='none';
+  window._appReady=false;
+}
+function changePass(){
+  const c=document.getElementById('pc').value,n=document.getElementById('pn').value,k=document.getElementById('pk').value;
+  if(c!==PASS){toast('❌ Current password wrong');return;}
+  if(!n){toast('❌ New password empty');return;}
+  if(n!==k){toast('❌ Passwords do not match');return;}
+  PASS=n; localStorage.setItem('btvPass2',n);
+  ['pc','pn','pk'].forEach(i=>document.getElementById(i).value='');
+  toast('Password updated ✓');
+}
+
+/* ── NAV ── */
+const pageNames={dashboard:'Dashboard',campaigns:'Campaigns',donations:'Donations',add:'Add Campaign',beneficiaries:'Beneficiaries',settings:'Settings'};
+function nav(id,btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.getElementById('ttitle').textContent=pageNames[id]||id;
+  if(btn){document.querySelectorAll('.ni').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
+  if(id==='campaigns')renderCamp();
+  if(id==='dashboard')renderDash();
+  closeSidebar();
+}
+
+/* ── MOBILE SIDEBAR ── */
+function toggleSidebar(){
+  const sb=document.getElementById('sidebar');
+  const ov=document.getElementById('sbOverlay');
+  const hb=document.getElementById('hamBtn');
+  const open=sb.classList.toggle('open');
+  ov.classList.toggle('show',open);
+  hb.classList.toggle('open',open);
+}
+function closeSidebar(){
+  document.getElementById('sidebar').classList.remove('open');
+  document.getElementById('sbOverlay').classList.remove('show');
+  document.getElementById('hamBtn').classList.remove('open');
+}
+
+/* ── HELPERS ── */
+function cc(cat){if(cat==='Medical')return'red';if(cat==='Education')return'orange';if(cat==='Shelter')return'blue';return'green';}
+function fmtDate(raw){
+  if(!raw) return '';
+  const d=new Date(raw);
+  if(isNaN(d)) return raw;
+  return d.toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});
+}
+
+/* ── RENDER DASHBOARD ── */
+function renderDash(){
+  const list = window._campaigns || [];
+  const total=list.reduce((s,c)=>s+(c.raised||0),0);
+  const urg  =list.filter(c=>c.urgent).length;
+  document.getElementById('s1').textContent=list.length;
+  document.getElementById('s2').textContent='₦'+total.toLocaleString();
+  document.getElementById('s3').textContent=urg;
+  const tbody=document.getElementById('dashTbl');
+  if(!list.length){tbody.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:24px;">No campaigns yet. Add one! →</td></tr>';return;}
+  tbody.innerHTML=list.map(c=>{
+    const pct=c.goal>0?Math.min(Math.round((c.raised||0)/c.goal*100),100):0;
+    return`<tr>
+      <td><strong>${c.name||'—'}</strong></td>
+      <td><span class="badge badge-${cc(c.cat)}">${c.cat||'—'}</span></td>
+      <td>${c.plat||'—'}</td>
+      <td style="color:var(--green);font-weight:600;">₦${(c.raised||0).toLocaleString()}</td>
+      <td style="min-width:90px;"><div style="font-size:.71rem;color:var(--muted);">${c.goal>0?pct+'%':'No goal'}</div>${c.goal>0?`<div class="pb-sm"><div class="pf-sm" style="width:${pct}%"></div></div>`:''}</td>
+      <td>${c.urgent?'<span class="badge badge-red">🔴 Urgent</span>':'<span class="badge badge-green">Active</span>'}</td>
+    </tr>`;
+  }).join('');
+}
+
+/* ── RENDER CAMPAIGNS TABLE ── */
+function renderCamp(){
+  const cat=document.getElementById('fcat').value;
+  const list=(window._campaigns||[]).filter(c=>!cat||c.cat===cat);
+  const tbody=document.getElementById('campTbl');
+  if(!list.length){tbody.innerHTML='<tr><td colspan="9" style="text-align:center;color:var(--muted);padding:24px;">No campaigns found.</td></tr>';return;}
+  tbody.innerHTML=list.map(c=>`<tr>
+    <td><strong>${c.name||'—'}</strong></td>
+    <td style="max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${c.title||''}">${c.title||'—'}</td>
+    <td><span class="badge badge-${cc(c.cat)}">${c.cat||'—'}</span></td>
+    <td>${c.plat||'—'}</td>
+    <td style="color:var(--green);font-weight:600;">₦${(c.raised||0).toLocaleString()}</td>
+    <td>${c.goal>0?'₦'+c.goal.toLocaleString():'—'}</td>
+    <td>${c.urgent?'<span class="badge badge-red">Yes</span>':'<span class="badge badge-gray">No</span>'}</td>
+    <td style="color:var(--muted);font-size:.78rem;">${c.date||'—'}</td>
+    <td><div class="tbl-acts">
+      <button class="tbl-btn tbl-edit" onclick="openEdit('${c.firestoreId}')">Edit</button>
+      <button class="tbl-btn tbl-del" onclick="delCamp('${c.firestoreId}','${(c.name||'').replace(/'/g,"\\'")}')">Delete</button>
+    </div></td>
+  </tr>`).join('');
+}
+
+/* ── ADD CAMPAIGN (Firebase) ── */
+async function addCampaign(){
+  const name  =document.getElementById('a_name').value.trim();
+  const cat   =document.getElementById('a_cat').value;
+  const title =document.getElementById('a_title').value.trim();
+  const desc  =document.getElementById('a_desc').value.trim();
+  const url   =document.getElementById('a_url').value.trim();
+  const plat  =document.getElementById('a_plat').value;
+  const thumb =document.getElementById('a_thumb').value.trim();
+  const raised=parseInt(document.getElementById('a_raised').value)||0;
+  const goal  =parseInt(document.getElementById('a_goal').value)||0;
+  const dateV =document.getElementById('a_date').value;
+  const urg   =document.getElementById('a_urgent').checked;
+
+  if(!name||!cat||!title||!url||!plat){toast('⚠ Fill: Name, Category, Title, Video URL, Platform');return;}
+
+  // Show spinner
+  document.getElementById('saveBtn').disabled=true;
+  document.getElementById('saveTxt').textContent='Saving…';
+  document.getElementById('saveSpinner').style.display='block';
+
+  try {
+    const { addDoc } = window._fsLib;
+    const db = window._db, colRef = window._colRef;
+    const dateStr = dateV ? fmtDate(dateV) : '';
+    await addDoc(colRef, {
+      name, cat, title, desc,
+      videoUrl:url, plat, thumbUrl:thumb,
+      raised, goal, urgent:urg, date:dateStr,
+      createdAt: Date.now()
+    });
+    toast('✅ Saved to Firebase! Live on your site now.');
+    // Show success banner
+    const banner=document.getElementById('addSuccess');
+    banner.style.display='flex';
+    setTimeout(()=>banner.style.display='none',6000);
+    clearAdd();
+    // Add to activity log
+    const log=document.getElementById('actLog');
+    const item=document.createElement('div');
+    item.className='act-item';
+    item.innerHTML=`<div class="act-dot g"></div><div><div class="act-text">New campaign <strong>${name}</strong> added to Firebase</div><div class="act-time">Just now</div></div>`;
+    log.insertBefore(item, log.firstChild);
+  } catch(err) {
+    toast('❌ Firebase error: '+err.message);
+    console.error(err);
+  } finally {
+    document.getElementById('saveBtn').disabled=false;
+    document.getElementById('saveTxt').textContent='💾 Save to Firebase';
+    document.getElementById('saveSpinner').style.display='none';
+  }
+}
+
+function clearAdd(){
+  ['a_name','a_title','a_desc','a_url','a_thumb','a_raised','a_goal'].forEach(i=>document.getElementById(i).value='');
+  document.getElementById('a_cat').value='';
+  document.getElementById('a_plat').value='';
+  document.getElementById('a_urgent').checked=false;
+  document.getElementById('a_date').valueAsDate=new Date();
+}
+
+/* ── DELETE (Firebase) ── */
+async function delCamp(firestoreId, name){
+  if(!confirm(`Delete "${name}"? This removes it from Firebase and your website immediately.`))return;
+  try {
+    const { doc, deleteDoc } = window._fsLib;
+    await deleteDoc(doc(window._db,'campaigns',firestoreId));
+    toast('Deleted ✓ — removed from website');
+  } catch(err) { toast('❌ Error: '+err.message); }
+}
+
+/* ── EDIT MODAL ── */
+function openEdit(firestoreId){
+  const c=(window._campaigns||[]).find(x=>x.firestoreId===firestoreId);
+  if(!c)return;
+  document.getElementById('e_fid').value   =c.firestoreId;
+  document.getElementById('e_name').value  =c.name||'';
+  document.getElementById('e_cat').value   =c.cat||'';
+  document.getElementById('e_title').value =c.title||'';
+  document.getElementById('e_desc').value  =c.desc||'';
+  document.getElementById('e_url').value   =c.videoUrl||'';
+  document.getElementById('e_plat').value  =c.plat||'';
+  document.getElementById('e_thumb').value =c.thumbUrl||'';
+  document.getElementById('e_raised').value=c.raised||0;
+  document.getElementById('e_goal').value  =c.goal||0;
+  document.getElementById('e_date').value  =c.date||'';
+  document.getElementById('e_urgent').checked=!!c.urgent;
+  document.getElementById('editOv').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeEdit(){document.getElementById('editOv').classList.remove('open');document.body.style.overflow='';}
+
+async function saveEdit(){
+  const fid=document.getElementById('e_fid').value;
+  document.getElementById('editSaveBtn').disabled=true;
+  document.getElementById('editSaveTxt').textContent='Saving…';
+  document.getElementById('editSpinner').style.display='block';
+  try {
+    const { doc, updateDoc } = window._fsLib;
+    const dateRaw=document.getElementById('e_date').value;
+    await updateDoc(doc(window._db,'campaigns',fid),{
+      name:    document.getElementById('e_name').value.trim(),
+      cat:     document.getElementById('e_cat').value,
+      title:   document.getElementById('e_title').value.trim(),
+      desc:    document.getElementById('e_desc').value.trim(),
+      videoUrl:document.getElementById('e_url').value.trim(),
+      plat:    document.getElementById('e_plat').value,
+      thumbUrl:document.getElementById('e_thumb').value.trim(),
+      raised:  parseInt(document.getElementById('e_raised').value)||0,
+      goal:    parseInt(document.getElementById('e_goal').value)||0,
+      date:    dateRaw?fmtDate(dateRaw):document.getElementById('e_date').value,
+      urgent:  document.getElementById('e_urgent').checked,
+    });
+    closeEdit();
+    renderCamp();
+    toast('Campaign updated on Firebase ✓ — website updated live');
+  } catch(err){ toast('❌ Error: '+err.message); }
+  finally {
+    document.getElementById('editSaveBtn').disabled=false;
+    document.getElementById('editSaveTxt').textContent='Save Changes';
+    document.getElementById('editSpinner').style.display='none';
+  }
+}
+
+/* ── TOAST ── */
+function toast(msg){
+  const t=document.getElementById('toastEl');
+  document.getElementById('toastTxt').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),4000);
+}
+</script>
+</body>
+</html>h

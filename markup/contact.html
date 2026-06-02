@@ -1,0 +1,886 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Contact Us – Bayuz TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Outfit',sans-serif;background:#F7F4F0;color:#1A1A2E;overflow-x:hidden;}
+:root{
+  --ink:#1A1A2E;--ink2:#3D3D55;--muted:#8888A0;
+  --bg:#F7F4F0;--bg2:#EFECE7;--white:#FFFFFF;
+  --green:#1B7A4A;--green-light:#E8F5EE;--green-mid:#2EA86A;--green-dark:#145C38;
+  --cream:#FAF8F5;--border:#E2DDD7;--r:14px;--rs:8px;
+  --red:#DC2626;--red-light:#FEF2F2;
+}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(247,244,240,0.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);height:64px;display:flex;align-items:center;padding:0 5%;}
+.nav-inner{width:100%;max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.3px;}
+.logo em{color:var(--green);font-style:normal;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{color:var(--ink2);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s;white-space:nowrap;}
+.nav-links a:hover,.nav-links a.active{color:var(--green);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 22px;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.87rem;cursor:pointer;text-decoration:none;border:none;transition:transform .18s,box-shadow .18s,background .18s;white-space:nowrap;}
+.btn:active{transform:scale(0.96)!important;}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 3px 16px rgba(27,122,74,0.28);}
+.btn-green:hover{background:var(--green-dark);box-shadow:0 5px 22px rgba(27,122,74,0.38);transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;z-index:998;background:var(--cream);border-bottom:1px solid var(--border);padding:20px 5% 28px;flex-direction:column;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{display:block;padding:13px 0;color:var(--ink2);text-decoration:none;font-size:1rem;font-weight:500;border-bottom:1px solid var(--border);transition:color .2s;}
+.mobile-menu a:last-child{border-bottom:none;}
+.mobile-menu a:hover{color:var(--green);}
+.mobile-menu .btn-green{margin-top:16px;width:100%;justify-content:center;padding:13px;}
+
+/* ── PAGE HERO ── */
+.page-hero{
+  padding-top:64px;
+  background:var(--cream);
+  border-bottom:1px solid var(--border);
+  position:relative;overflow:hidden;
+}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(27,122,74,0.055) 1.5px,transparent 1.5px);background-size:30px 30px;pointer-events:none;}
+.hero-glow{position:absolute;width:600px;height:500px;background:radial-gradient(ellipse,rgba(27,122,74,0.08) 0%,transparent 70%);top:-100px;right:-80px;pointer-events:none;}
+.hero-inner{max-width:900px;margin:0 auto;padding:68px 5% 60px;text-align:center;position:relative;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--green-light);border:1px solid rgba(27,122,74,0.2);color:var(--green);font-size:.76rem;font-weight:600;letter-spacing:.5px;padding:5px 14px;border-radius:50px;margin-bottom:20px;}
+.eyebrow::before,.eyebrow::after{content:'';display:block;width:14px;height:2px;background:var(--green);border-radius:2px;}
+.hero-inner h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,3.8rem);font-weight:700;letter-spacing:-1px;line-height:1.1;color:var(--ink);margin-bottom:16px;}
+.hero-inner h1 em{color:var(--green);font-style:normal;}
+.hero-inner p{color:var(--ink2);font-size:1rem;line-height:1.75;max-width:560px;margin:0 auto;}
+
+/* ── MAIN LAYOUT ── */
+.main-wrap{max-width:1200px;margin:0 auto;padding:72px 5% 96px;}
+.contact-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:52px;align-items:flex-start;}
+
+/* ── LEFT SIDEBAR ── */
+
+.sidebar-title{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--ink);margin-bottom:6px;letter-spacing:-.2px;}
+.sidebar-sub{font-size:.87rem;color:var(--muted);line-height:1.65;margin-bottom:28px;}
+
+/* contact info cards */
+.info-card{
+  display:flex;align-items:flex-start;gap:14px;
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r);padding:18px 20px;
+  margin-bottom:14px;
+  transition:box-shadow .22s,border-color .22s,transform .22s;
+}
+.info-card:hover{box-shadow:0 8px 28px rgba(26,26,46,0.08);border-color:rgba(27,122,74,0.22);transform:translateX(4px);}
+.info-icon{
+  width:42px;height:42px;border-radius:10px;
+  background:var(--green-light);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.1rem;
+}
+.info-label{font-size:.74rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.4px;margin-bottom:3px;}
+.info-value{font-size:.9rem;font-weight:600;color:var(--ink);}
+.info-value a{color:var(--ink);text-decoration:none;transition:color .2s;}
+.info-value a:hover{color:var(--green);}
+.info-note{font-size:.76rem;color:var(--muted);margin-top:2px;}
+
+/* social links */
+.sidebar-socials{margin-top:24px;}
+.sidebar-socials h4{font-size:.78rem;font-weight:600;color:var(--ink2);text-transform:uppercase;letter-spacing:.5px;margin-bottom:12px;}
+.social-pills{display:flex;flex-direction:column;gap:8px;}
+.spill{
+  display:flex;align-items:center;gap:12px;
+  padding:11px 16px;border-radius:10px;
+  background:var(--white);border:1px solid var(--border);
+  text-decoration:none;font-size:.85rem;font-weight:500;color:var(--ink2);
+  transition:border-color .2s,color .2s,box-shadow .2s,transform .2s;
+}
+.spill:hover{border-color:var(--green);color:var(--green);box-shadow:0 4px 16px rgba(27,122,74,0.12);transform:translateX(4px);}
+.spill-icon{width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0;}
+.spill svg{width:14px;height:14px;}
+.spill-handle{font-size:.78rem;color:var(--muted);margin-left:auto;}
+
+/* response time badge */
+.response-badge{
+  display:flex;align-items:center;gap:10px;
+  background:var(--green-light);border:1px solid rgba(27,122,74,0.2);
+  border-radius:10px;padding:14px 16px;
+  margin-top:22px;
+}
+.rb-dot{width:8px;height:8px;border-radius:50%;background:var(--green);animation:blink 1.5s ease-in-out infinite;flex-shrink:0;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+.rb-text{font-size:.82rem;color:var(--green);font-weight:500;line-height:1.4;}
+
+/* ── RIGHT: FORM TABS ── */
+.form-panel{
+  background:var(--white);
+  border:1px solid var(--border);
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 8px 40px rgba(26,26,46,0.06);
+}
+
+/* Tab bar */
+.tabs{
+  display:flex;
+  border-bottom:1px solid var(--border);
+  background:var(--bg);
+}
+.tab{
+  flex:1;padding:16px 12px;
+  background:none;border:none;
+  font-family:'Outfit',sans-serif;font-size:.83rem;font-weight:500;
+  color:var(--muted);cursor:pointer;
+  border-bottom:2.5px solid transparent;
+  transition:color .2s,border-color .2s,background .2s;
+  display:flex;flex-direction:column;align-items:center;gap:4px;
+}
+.tab:hover{color:var(--ink2);}
+.tab.active{color:var(--green);border-bottom-color:var(--green);background:var(--white);}
+.tab-icon{font-size:1.1rem;}
+.tab-label{white-space:nowrap;}
+
+/* Tab panels */
+.tab-panel{display:none;padding:32px;}
+.tab-panel.active{display:block;}
+
+/* Form elements */
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;}
+.fgroup{display:flex;flex-direction:column;gap:6px;margin-bottom:16px;}
+.fgroup.last{margin-bottom:0;}
+label.flabel{font-size:.8rem;font-weight:600;color:var(--ink2);letter-spacing:.2px;}
+label.flabel span{color:var(--red);margin-left:2px;}
+
+.finput,.fselect,.ftextarea{
+  width:100%;padding:11px 14px;
+  border:1.5px solid var(--border);border-radius:var(--rs);
+  background:var(--bg);color:var(--ink);
+  font-family:'Outfit',sans-serif;font-size:.88rem;
+  outline:none;transition:border-color .2s,box-shadow .2s;
+}
+.finput:focus,.fselect:focus,.ftextarea:focus{
+  border-color:var(--green);
+  box-shadow:0 0 0 3px rgba(27,122,74,0.1);
+  background:var(--white);
+}
+.finput::placeholder,.ftextarea::placeholder{color:var(--muted);}
+.fselect{appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%238888A0' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;padding-right:36px;cursor:pointer;}
+.ftextarea{resize:vertical;min-height:100px;line-height:1.6;}
+.fhint{font-size:.75rem;color:var(--muted);margin-top:4px;}
+
+/* urgency toggle */
+.toggle-row{display:flex;align-items:center;gap:10px;margin-top:4px;}
+.toggle-wrap{position:relative;width:40px;height:22px;flex-shrink:0;}
+.toggle-wrap input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;margin:0;z-index:1;}
+.toggle-track{position:absolute;inset:0;background:var(--border);border-radius:50px;transition:background .2s;}
+.toggle-thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,0.2);}
+.toggle-wrap input:checked~.toggle-track{background:var(--red);}
+.toggle-wrap input:checked~.toggle-thumb{transform:translateX(18px);}
+.toggle-label{font-size:.84rem;color:var(--ink2);}
+
+/* Submit button */
+.submit-btn{
+  width:100%;padding:14px;
+  background:var(--green);color:#fff;
+  border:none;border-radius:10px;
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:.95rem;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;
+  transition:background .2s,box-shadow .2s,transform .18s;
+  margin-top:22px;
+}
+.submit-btn:hover{background:var(--green-dark);box-shadow:0 6px 22px rgba(27,122,74,0.35);transform:translateY(-1px);}
+.submit-btn:active{transform:scale(0.97)!important;}
+.submit-btn svg{width:16px;height:16px;stroke:#fff;fill:none;stroke-width:2.5;}
+.form-note{font-size:.76rem;color:var(--muted);text-align:center;margin-top:12px;}
+
+/* Panel header */
+.panel-head{margin-bottom:24px;}
+.panel-head h3{font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:700;color:var(--ink);margin-bottom:6px;}
+.panel-head p{font-size:.85rem;color:var(--muted);line-height:1.6;}
+
+/* Help request notice */
+.help-notice{
+  background:linear-gradient(135deg,var(--green-light),#F0FDF4);
+  border:1px solid rgba(27,122,74,0.2);
+  border-radius:10px;padding:16px 18px;
+  margin-bottom:20px;
+  display:flex;align-items:flex-start;gap:12px;
+}
+.help-notice-icon{font-size:1.2rem;flex-shrink:0;margin-top:1px;}
+.help-notice p{font-size:.82rem;color:var(--green);line-height:1.6;}
+.help-notice strong{font-weight:600;}
+
+/* Checklist */
+.checklist{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;}
+.check-item{display:flex;align-items:center;gap:10px;font-size:.83rem;color:var(--ink2);}
+.check-item::before{content:'✓';width:20px;height:20px;border-radius:50%;background:var(--green-light);color:var(--green);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;flex-shrink:0;}
+
+/* Success state */
+.success-screen{
+  display:none;
+  text-align:center;padding:48px 28px;
+}
+.success-screen.show{display:block;}
+.success-icon{
+  width:72px;height:72px;border-radius:50%;
+  background:var(--green-light);
+  display:flex;align-items:center;justify-content:center;
+  margin:0 auto 20px;
+  font-size:2rem;
+  animation:popIn .5s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes popIn{from{opacity:0;transform:scale(.6);}to{opacity:1;transform:scale(1);}}
+.success-screen h3{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-weight:700;color:var(--ink);margin-bottom:8px;}
+.success-screen p{font-size:.88rem;color:var(--muted);line-height:1.7;max-width:340px;margin:0 auto 24px;}
+.back-link{display:inline-flex;align-items:center;gap:6px;color:var(--green);font-size:.85rem;font-weight:600;cursor:pointer;background:none;border:none;font-family:'Outfit',sans-serif;}
+.back-link:hover{text-decoration:underline;}
+
+/* ── FAQ STRIP ── */
+.faq-strip{background:var(--white);border-top:1px solid var(--border);padding:72px 0;}
+.faq-inner{max-width:760px;margin:0 auto;padding:0 5%;}
+.faq-head{text-align:center;margin-bottom:40px;}
+.sec-label-center{display:inline-flex;align-items:center;justify-content:center;gap:7px;color:var(--green);font-size:.75rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px;}
+.sec-label-center::before,.sec-label-center::after{content:'';display:block;width:16px;height:2px;background:var(--green);border-radius:2px;}
+.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:700;letter-spacing:-.4px;line-height:1.15;color:var(--ink);}
+
+.faq-list{display:flex;flex-direction:column;gap:10px;}
+.faq-item{background:var(--bg);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:border-color .2s,box-shadow .2s;}
+.faq-item.open{border-color:rgba(27,122,74,0.3);box-shadow:0 4px 18px rgba(27,122,74,0.07);}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 20px;background:none;border:none;font-family:'Outfit',sans-serif;font-size:.9rem;font-weight:600;color:var(--ink);cursor:pointer;text-align:left;transition:color .2s;}
+.faq-item.open .faq-q{color:var(--green);}
+.faq-arr{width:26px;height:26px;border-radius:50%;background:var(--white);border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;flex-shrink:0;transition:background .2s,transform .3s;}
+.faq-item.open .faq-arr{background:var(--green-light);transform:rotate(180deg);}
+.faq-arr svg{width:13px;height:13px;stroke:var(--muted);fill:none;stroke-width:2;}
+.faq-item.open .faq-arr svg{stroke:var(--green);}
+.faq-body{max-height:0;overflow:hidden;transition:max-height .35s cubic-bezier(.4,0,.2,1);}
+.faq-item.open .faq-body{max-height:250px;}
+.faq-body p{padding:0 20px 18px;font-size:.86rem;color:var(--ink2);line-height:1.75;}
+
+/* ── CTA STRIP ── */
+.cta-strip{background:var(--green);padding:64px 5%;text-align:center;}
+.cta-strip h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:#fff;letter-spacing:-.4px;margin-bottom:12px;}
+.cta-strip p{color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.7;max-width:480px;margin:0 auto 32px;}
+.btn-white{background:#fff;color:var(--green);padding:13px 30px;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:700;font-size:.9rem;text-decoration:none;display:inline-block;box-shadow:0 4px 18px rgba(0,0,0,.14);transition:box-shadow .2s,transform .18s;}
+.btn-white:hover{box-shadow:0 6px 26px rgba(0,0,0,.22);transform:translateY(-1px);}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:56px 5% 0;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:44px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08);}
+.flogo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#fff;text-decoration:none;letter-spacing:-.3px;display:inline-block;margin-bottom:14px;}
+.flogo em{color:#4ADE80;font-style:normal;}
+.footer-brand p{font-size:.84rem;color:rgba(255,255,255,.5);line-height:1.72;max-width:230px;margin-bottom:22px;}
+.social-row{display:flex;gap:10px;}
+.soc-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .2s,border-color .2s,transform .18s;}
+.soc-btn:hover{background:var(--green);border-color:var(--green);transform:translateY(-2px);}
+.soc-btn svg{width:15px;height:15px;fill:#fff;}
+.footer-col h5{font-size:.72rem;font-weight:600;letter-spacing:.7px;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:18px;}
+.footer-col a{display:block;color:rgba(255,255,255,.5);text-decoration:none;font-size:.84rem;margin-bottom:11px;transition:color .2s,padding-left .2s;}
+.footer-col a:hover{color:#fff;padding-left:4px;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding:20px 0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:.78rem;color:rgba(255,255,255,.35);}
+.footer-bottom-links{display:flex;gap:20px;}
+.footer-bottom-links a{font-size:.78rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;}
+.footer-bottom-links a:hover{color:rgba(255,255,255,.7);}
+
+/* ── REVEAL ── */
+.rev{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.rev.in{opacity:1;transform:none;}
+.rev-left{opacity:0;transform:translateX(-22px);transition:opacity .6s ease,transform .6s ease;}
+.rev-left.in{opacity:1;transform:none;}
+.rev-right{opacity:0;transform:translateX(22px);transition:opacity .6s ease,transform .6s ease;}
+.rev-right.in{opacity:1;transform:none;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:960px){
+  .contact-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .footer-top>div:first-child{grid-column:1/-1;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .frow{grid-template-columns:1fr;}
+  .tabs .tab-label{font-size:.75rem;}
+}
+@media(max-width:520px){
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;align-items:center;text-align:center;}
+  .tab{padding:13px 8px;}
+  .tab-icon{font-size:.95rem;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">Bayuz<em>TV</em></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="campaigns.html">Campaigns</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="about.html">About</a>
+      <a href="contact.html" class="active">Contact</a>
+      <a href="campaigns.html" class="btn btn-green">Donate now</a>
+    </div>
+    <button class="hamburger" id="ham" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="toggleMenu()">Home</a>
+  <a href="campaigns.html" onclick="toggleMenu()">Campaigns</a>
+  <a href="how-it-works.html" onclick="toggleMenu()">How it works</a>
+  <a href="about.html" onclick="toggleMenu()">About</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  <a href="campaigns.html" class="btn btn-green" onclick="toggleMenu()">Donate now</a>
+</div>
+
+<!-- PAGE HERO -->
+<div class="page-hero">
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner rev">
+    <div class="eyebrow">Reach out</div>
+    <h1>We are here to <em>listen</em><br>and to help</h1>
+    <p>Whether you need help yourself, want to report a case, have a question about a donation, or just want to say hello — our team reads every message and responds within 24 hours.</p>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+  <div class="contact-grid">
+
+    <!-- LEFT SIDEBAR -->
+    <div class="sidebar rev-left">
+      <div class="sidebar-title">Talk to us directly</div>
+      <div class="sidebar-sub">Our team is based in Lagos, Nigeria. We respond to all messages within 24 hours on business days.</div>
+
+      <div class="info-card">
+        <div class="info-icon">📧</div>
+        <div>
+          <div class="info-label">Email</div>
+          <div class="info-value"><a href="mailto:hello@bayuztv.com">hello@bayuztv.com</a></div>
+          <div class="info-note">For general enquiries and partnerships</div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">🆘</div>
+        <div>
+          <div class="info-label">Need help? Email us</div>
+          <div class="info-value"><a href="mailto:help@bayuztv.com">help@bayuztv.com</a></div>
+          <div class="info-note">For people who want to be featured on the platform</div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">📞</div>
+        <div>
+          <div class="info-label">WhatsApp</div>
+          <div class="info-value"><a href="https://wa.me/2348000000000" target="_blank">+234 800 000 0000</a></div>
+          <div class="info-note">Mon – Fri, 9am – 6pm WAT</div>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <div class="info-icon">📍</div>
+        <div>
+          <div class="info-label">Location</div>
+          <div class="info-value">Lagos, Nigeria</div>
+          <div class="info-note">We serve people across all of Nigeria</div>
+        </div>
+      </div>
+
+      <div class="sidebar-socials">
+        <h4>Find us on social media</h4>
+        <div class="social-pills">
+          <a class="spill" href="https://youtube.com" target="_blank">
+            <div class="spill-icon" style="background:#FFF0F0;">
+              <svg viewBox="0 0 24 24" style="fill:#FF0000;width:16px;height:16px"><path d="M23 7s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.2 2.8 12 2.8 12 2.8s-4.2 0-6.8.1c-.6.1-1.9.1-3 1.3C1.3 5 1 7 1 7S.7 9.1.7 11.2v2c0 2.1.3 4.2.3 4.2s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.3 21.6 12 21.6 12 21.6s4.2 0 6.8-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.1.3-4.2v-2C23.3 9.1 23 7 23 7zM9.7 15.5V8.4l8.1 3.6-8.1 3.5z"/></svg>
+            </div>
+            YouTube
+            <span class="spill-handle">@BayuzTV</span>
+          </a>
+          <a class="spill" href="https://instagram.com" target="_blank">
+            <div class="spill-icon" style="background:#FFF0F8;">
+              <svg viewBox="0 0 24 24" style="fill:#E1306C;width:16px;height:16px"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+            </div>
+            Instagram
+            <span class="spill-handle">@BayuzTV</span>
+          </a>
+          <a class="spill" href="https://tiktok.com" target="_blank">
+            <div class="spill-icon" style="background:#F0FAFA;">
+              <svg viewBox="0 0 24 24" style="fill:#010101;width:16px;height:16px"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.77 1.52V6.76a4.85 4.85 0 01-1-.07z"/></svg>
+            </div>
+            TikTok
+            <span class="spill-handle">@BayuzTV</span>
+          </a>
+          <a class="spill" href="https://wa.me/2348000000000" target="_blank">
+            <div class="spill-icon" style="background:#ECFDF5;">
+              <svg viewBox="0 0 24 24" style="fill:#25D366;width:16px;height:16px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </div>
+            WhatsApp
+            <span class="spill-handle">Chat with us</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="response-badge">
+        <div class="rb-dot"></div>
+        <div class="rb-text">Our team is online · We typically reply within <strong>24 hours</strong> on weekdays</div>
+      </div>
+    </div>
+
+    <!-- RIGHT: FORM PANEL -->
+    <div class="form-panel rev-right">
+
+      <!-- TABS -->
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('general',this)">
+          <span class="tab-icon">💬</span>
+          <span class="tab-label">General enquiry</span>
+        </button>
+        <button class="tab" onclick="switchTab('help',this)">
+          <span class="tab-icon">🙏</span>
+          <span class="tab-label">I need help</span>
+        </button>
+        <button class="tab" onclick="switchTab('donor',this)">
+          <span class="tab-icon">💚</span>
+          <span class="tab-label">Donor support</span>
+        </button>
+        <button class="tab" onclick="switchTab('partner',this)">
+          <span class="tab-icon">🤝</span>
+          <span class="tab-label">Partnership</span>
+        </button>
+      </div>
+
+      <!-- TAB 1: GENERAL -->
+      <div class="tab-panel active" id="panel-general">
+        <div id="form-general">
+          <div class="panel-head">
+            <h3>Send us a message</h3>
+            <p>For general questions, feedback, or anything else — we read every message personally.</p>
+          </div>
+          <div class="frow">
+            <div class="fgroup" style="margin-bottom:0">
+              <label class="flabel">Full name <span>*</span></label>
+              <input class="finput" type="text" placeholder="Your full name"/>
+            </div>
+            <div class="fgroup" style="margin-bottom:0">
+              <label class="flabel">Email address <span>*</span></label>
+              <input class="finput" type="email" placeholder="you@email.com"/>
+            </div>
+          </div>
+          <div class="fgroup" style="margin-top:16px;">
+            <label class="flabel">Subject <span>*</span></label>
+            <input class="finput" type="text" placeholder="What is this about?"/>
+          </div>
+          <div class="fgroup">
+            <label class="flabel">Your message <span>*</span></label>
+            <textarea class="ftextarea" style="min-height:130px" placeholder="Write your message here…"></textarea>
+          </div>
+          <button class="submit-btn" onclick="submitForm('general')">
+            <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send message
+          </button>
+          <p class="form-note">We reply within 24 hours on weekdays. Your details are never shared.</p>
+        </div>
+        <div class="success-screen" id="success-general">
+          <div class="success-icon">✅</div>
+          <h3>Message sent!</h3>
+          <p>Thank you for reaching out. Our team will get back to you within 24 hours on weekdays.</p>
+          <button class="back-link" onclick="resetForm('general')">← Send another message</button>
+        </div>
+      </div>
+
+      <!-- TAB 2: I NEED HELP -->
+      <div class="tab-panel" id="panel-help">
+        <div id="form-help">
+          <div class="panel-head">
+            <h3>Request help from Bayuz TV</h3>
+            <p>Are you in a difficult situation and need support? Tell us your story. Our team reviews every submission and contacts you if your case can be featured on our platform.</p>
+          </div>
+
+          <div class="help-notice">
+            <div class="help-notice-icon">ℹ️</div>
+            <p><strong>How this works:</strong> Fill in the form below with as much detail as possible. Our team will review your case, verify the details, and contact you within 3–5 business days. If your case is approved, we will schedule a video call or visit and create your campaign. <strong>There is no fee to apply.</strong></p>
+          </div>
+
+          <div class="checklist">
+            <div class="check-item">Be honest and detailed — the more we know, the better we can help</div>
+            <div class="check-item">Have your ID document ready for verification</div>
+            <div class="check-item">Be available for a follow-up call or visit from our team</div>
+            <div class="check-item">Consent to your story being shared on our social media pages</div>
+          </div>
+
+          <div class="frow">
+            <div class="fgroup" style="margin-bottom:0">
+              <label class="flabel">Full name <span>*</span></label>
+              <input class="finput" type="text" placeholder="Your full name"/>
+            </div>
+            <div class="fgroup" style="margin-bottom:0">
+              <label class="flabel">Phone number <span>*</span></label>
+              <input class="finput" type="tel" placeholder="+234 800 000 0000"/>
+            </div>
+          </div>
+          <div class="frow" style="margin-top:16px;">
+            <div class="fgroup" style="margin-bottom:0">
+              <label class="flabel">Email address</label>
+              <input class="finput" type="email" placeholder="you@email.com (optional)"/>
+            </div>
+            <div class="fgroup" style="margin-bottom:0">
+              <label class="flabel">State / City <span>*</span></label>
+              <input class="finput" type="text" placeholder="e.g. Lagos, Kano, Abuja"/>
+            </div>
+          </div>
+          <div class="fgroup" style="margin-top:16px;">
+            <label class="flabel">Type of help needed <span>*</span></label>
+            <select class="fselect">
+              <option value="">Select the type of help you need</option>
+              <option>Medical — hospital bills, surgery, medication</option>
+              <option>Education — school fees, university, books</option>
+              <option>Shelter — rent, rebuilding after disaster</option>
+              <option>Livelihood — business, equipment, tools</option>
+              <option>Food — feeding family, hunger emergency</option>
+              <option>Other — please explain in your story below</option>
+            </select>
+          </div>
+          <div class="fgroup">
+            <label class="flabel">Approximate amount needed (₦) <span>*</span></label>
+            <input class="finput" type="number" placeholder="e.g. 500000"/>
+            <div class="fhint">This helps us plan the campaign. Be as accurate as possible with evidence like hospital bills.</div>
+          </div>
+          <div class="fgroup">
+            <label class="flabel">Your full story <span>*</span></label>
+            <textarea class="ftextarea" style="min-height:150px" placeholder="Tell us everything about your situation. Who are you? What happened? Why do you need help? Who depends on you? The more detail you share, the better our team can understand and verify your case. Please be truthful."></textarea>
+          </div>
+          <div class="fgroup last">
+            <label class="flabel">Mark as urgent?</label>
+            <div class="toggle-row">
+              <label class="toggle-wrap">
+                <input type="checkbox"/>
+                <div class="toggle-track"></div>
+                <div class="toggle-thumb"></div>
+              </label>
+              <span class="toggle-label">This is a life-threatening or time-sensitive emergency</span>
+            </div>
+          </div>
+          <button class="submit-btn" onclick="submitForm('help')">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Submit my story
+          </button>
+          <p class="form-note">Your submission is reviewed privately by our team. We will contact you within 3–5 business days.</p>
+        </div>
+        <div class="success-screen" id="success-help">
+          <div class="success-icon">🙏</div>
+          <h3>Your story has been received</h3>
+          <p>Thank you for trusting us with your situation. Our team will carefully review everything and contact you within 3–5 business days to discuss next steps. Please keep your phone available.</p>
+          <button class="back-link" onclick="resetForm('help')">← Submit another request</button>
+        </div>
+      </div>
+
+      <!-- TAB 3: DONOR SUPPORT -->
+      <div class="tab-panel" id="panel-donor">
+        <div id="form-donor">
+          <div class="panel-head">
+            <h3>Donor support</h3>
+            <p>Questions about your donation, a receipt, or how funds were used? We are here to help.</p>
+          </div>
+          <div class="frow">
+            <div class="fgroup" style="margin-bottom:0">
+              <label class="flabel">Full name <span>*</span></label>
+              <input class="finput" type="text" placeholder="Your full name"/>
+            </div>
+            <div class="fgroup" style="margin-bottom:0">
+              <label class="flabel">Email used to donate <span>*</span></label>
+              <input class="finput" type="email" placeholder="you@email.com"/>
+            </div>
+          </div>
+          <div class="frow" style="margin-top:16px;">
+            <div class="fgroup" style="margin-bottom:0">
+              <label class="flabel">Campaign name (if known)</label>
+              <input class="finput" type="text" placeholder="e.g. Mama Bola"/>
+            </div>
+            <div class="fgroup" style="margin-bottom:0">
+              <label class="flabel">Approximate donation amount</label>
+              <input class="finput" type="text" placeholder="e.g. ₦5,000"/>
+            </div>
+          </div>
+          <div class="fgroup" style="margin-top:16px;">
+            <label class="flabel">What do you need help with? <span>*</span></label>
+            <select class="fselect">
+              <option value="">Select an option</option>
+              <option>I did not receive a receipt</option>
+              <option>I was charged but the donation failed</option>
+              <option>I want to know how my money was used</option>
+              <option>I want to request a refund</option>
+              <option>Other — please explain below</option>
+            </select>
+          </div>
+          <div class="fgroup">
+            <label class="flabel">More details</label>
+            <textarea class="ftextarea" placeholder="Tell us more so we can resolve this quickly…"></textarea>
+          </div>
+          <button class="submit-btn" onclick="submitForm('donor')">
+            <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Submit request
+          </button>
+          <p class="form-note">Donor support queries are prioritised. We resolve most issues within 48 hours.</p>
+        </div>
+        <div class="success-screen" id="success-donor">
+          <div class="success-icon">💚</div>
+          <h3>Support request received!</h3>
+          <p>Thank you for your patience. Our donor support team will look into this and respond to your email within 48 hours.</p>
+          <button class="back-link" onclick="resetForm('donor')">← Submit another query</button>
+        </div>
+      </div>
+
+      <!-- TAB 4: PARTNERSHIP -->
+      <div class="tab-panel" id="panel-partner">
+        <div id="form-partner">
+          <div class="panel-head">
+            <h3>Partner with Bayuz TV</h3>
+            <p>Are you a brand, NGO, media outlet, or individual who wants to support or collaborate with us? We welcome partnerships that align with our mission.</p>
+          </div>
+          <div class="frow">
+            <div class="fgroup" style="margin-bottom:0">
+              <label class="flabel">Your name <span>*</span></label>
+              <input class="finput" type="text" placeholder="Full name"/>
+            </div>
+            <div class="fgroup" style="margin-bottom:0">
+              <label class="flabel">Organisation / Company</label>
+              <input class="finput" type="text" placeholder="Organisation name (if applicable)"/>
+            </div>
+          </div>
+          <div class="frow" style="margin-top:16px;">
+            <div class="fgroup" style="margin-bottom:0">
+              <label class="flabel">Email address <span>*</span></label>
+              <input class="finput" type="email" placeholder="you@company.com"/>
+            </div>
+            <div class="fgroup" style="margin-bottom:0">
+              <label class="flabel">Phone number</label>
+              <input class="finput" type="tel" placeholder="+234 800 000 0000"/>
+            </div>
+          </div>
+          <div class="fgroup" style="margin-top:16px;">
+            <label class="flabel">Type of partnership <span>*</span></label>
+            <select class="fselect">
+              <option value="">Select partnership type</option>
+              <option>Corporate sponsorship or donation</option>
+              <option>Media coverage or press feature</option>
+              <option>NGO or charity collaboration</option>
+              <option>Technology or platform support</option>
+              <option>Ambassador or influencer collaboration</option>
+              <option>Other — explain below</option>
+            </select>
+          </div>
+          <div class="fgroup">
+            <label class="flabel">Tell us about the opportunity <span>*</span></label>
+            <textarea class="ftextarea" style="min-height:120px" placeholder="Describe what you have in mind and how you'd like to work with Bayuz TV…"></textarea>
+          </div>
+          <button class="submit-btn" onclick="submitForm('partner')">
+            <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+            Send proposal
+          </button>
+          <p class="form-note">We review all partnership proposals within 5 business days and will follow up by email.</p>
+        </div>
+        <div class="success-screen" id="success-partner">
+          <div class="success-icon">🤝</div>
+          <h3>Proposal received!</h3>
+          <p>Thank you for your interest in partnering with Bayuz TV. Our team will review your proposal and reach out within 5 business days.</p>
+          <button class="back-link" onclick="resetForm('partner')">← Submit another proposal</button>
+        </div>
+      </div>
+
+    </div><!-- /form-panel -->
+  </div><!-- /contact-grid -->
+</div><!-- /main-wrap -->
+
+<!-- FAQ STRIP -->
+<div class="faq-strip">
+  <div class="faq-inner">
+    <div class="faq-head rev">
+      <div class="sec-label-center">Common questions</div>
+      <h2 class="sec-title">Before you message us</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item rev">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          How long does it take for my donation to reach the beneficiary?
+          <div class="faq-arr"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </button>
+        <div class="faq-body"><p>Donations are held securely by Bayuz TV and transferred to the beneficiary once the campaign reaches its goal or at agreed milestones. For urgent medical cases, we aim to disburse within 48–72 hours of goal completion. All transfers are documented and publicly posted.</p></div>
+      </div>
+      <div class="faq-item rev">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          I want to be helped — what happens after I fill the form?
+          <div class="faq-arr"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </button>
+        <div class="faq-body"><p>Our verification team reads every submission. If your case qualifies, we will contact you by phone within 3–5 business days to ask follow-up questions and schedule a video or in-person visit. If approved, your campaign goes live within 1–2 weeks. Please note that we receive many requests and can only feature cases we can fully verify.</p></div>
+      </div>
+      <div class="faq-item rev">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Can I donate anonymously?
+          <div class="faq-arr"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </button>
+        <div class="faq-body"><p>Yes. You can choose not to have your name shown publicly. Your payment details are handled by Paystack and are never shared. If you want to confirm your donation was processed, contact our donor support team with your email address.</p></div>
+      </div>
+      <div class="faq-item rev">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          I think a campaign is fraudulent — how do I report it?
+          <div class="faq-arr"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </button>
+        <div class="faq-body"><p>We take fraud extremely seriously. If you suspect a campaign is not genuine, please contact us immediately at hello@bayuztv.com with the campaign name and your concerns. We will investigate within 24 hours and suspend the campaign if needed. All donations to a suspended fraudulent campaign are fully refunded.</p></div>
+      </div>
+      <div class="faq-item rev">
+        <button class="faq-q" onclick="toggleFaq(this)">
+          Do you work with people outside Lagos?
+          <div class="faq-arr"><svg viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></div>
+        </button>
+        <div class="faq-body"><p>Yes — we accept cases from anywhere in Nigeria. For cases outside Lagos, we conduct video verification calls instead of in-person visits. All bank transfers to beneficiaries work nationwide. We are expanding our ground team to cover more states in 2025.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-strip">
+  <h2>Ready to make a difference?</h2>
+  <p>Browse verified campaigns and donate directly to people in genuine need. Every naira reaches the person — zero platform fees.</p>
+  <a class="btn-white" href="campaigns.html">See all campaigns</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="flogo" href="index.html">Bayuz<em>TV</em></a>
+        <p>Connecting compassionate donors with verified people in genuine need — through the power of video storytelling.</p>
+        <div class="social-row">
+         <a class="soc-btn" href="https://www.youtube.com/@bayuztv" target="_blank" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M23 7s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.2 2.8 12 2.8 12 2.8s-4.2 0-6.8.1c-.6.1-1.9.1-3 1.3C1.3 5 1 7 1 7S.7 9.1.7 11.2v2c0 2.1.3 4.2.3 4.2s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.3 21.6 12 21.6 12 21.6s4.2 0 6.8-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.1.3-4.2v-2C23.3 9.1 23 7 23 7zM9.7 15.5V8.4l8.1 3.6-8.1 3.5z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://www.instagram.com/bayuztv/?hl=en" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://www.tiktok.com/@bayuztvs" target="_blank" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.77 1.52V6.76a4.85 4.85 0 01-1-.07z"/></svg>
+          </a>
+          <!-- Facebook -->
+          <a class="soc-btn" href="https://www.facebook.com/BayuzTvs/" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://x.com/BayuzTv?lang=en" target="_blank" aria-label="Twitter">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Campaigns</h5>
+        <a href="campaigns.html">All campaigns</a>
+        <a href="campaigns.html">Medical</a>
+        <a href="campaigns.html">Education</a>
+        <a href="campaigns.html">Shelter</a>
+        <a href="campaigns.html">Livelihood</a>
+        <a href="campaigns.html">🔴 Urgent</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="how-it-works.html">How it works</a>
+        <a href="about.html">About us</a>
+        <a href="contact.html">Contact</a>
+        <a href="#">Transparency report</a>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms of use</a>
+        <a href="donor-rights.html">Donor rights</a>
+        <a href="cookie-policy.html">Cookie policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Bayuz TV. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p>Payments secured by <span style="background:rgba(255,255,255,.08);padding:2px 8px;border-radius:4px;font-weight:600;color:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.1);">Paystack</span></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ── NAV ── */
+function toggleMenu(){
+  document.getElementById('ham').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+/* ── TABS ── */
+function switchTab(name, btn){
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('panel-' + name).classList.add('active');
+}
+
+/* ── FORM SUBMIT (demo) ── */
+function submitForm(name){
+  const panel = document.getElementById('panel-' + name);
+  const form  = document.getElementById('form-' + name);
+  const success = document.getElementById('success-' + name);
+  // simple required-field highlight for demo
+  let ok = true;
+  panel.querySelectorAll('.finput[placeholder], .fselect, .ftextarea').forEach(el => {
+    if(el.hasAttribute('required') === false) return; // skip optional
+  });
+  form.style.display = 'none';
+  success.classList.add('show');
+  success.scrollIntoView({behavior:'smooth', block:'center'});
+}
+
+function resetForm(name){
+  const form    = document.getElementById('form-' + name);
+  const success = document.getElementById('success-' + name);
+  form.style.display = 'block';
+  success.classList.remove('show');
+  // reset inputs
+  document.getElementById('panel-' + name).querySelectorAll('input, textarea, select').forEach(el => {
+    if(el.type === 'checkbox') el.checked = false;
+    else el.value = '';
+  });
+}
+
+/* ── FAQ ── */
+function toggleFaq(btn){
+  const item = btn.closest('.faq-item');
+  const wasOpen = item.classList.contains('open');
+  document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open'));
+  if(!wasOpen) item.classList.add('open');
+}
+
+/* ── SCROLL REVEAL ── */
+function observe(){
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach((e, i) => {
+      if(e.isIntersecting){
+        setTimeout(() => e.target.classList.add('in'), i * 55);
+        obs.unobserve(e.target);
+      }
+    });
+  }, {threshold: 0.07});
+  document.querySelectorAll('.rev,.rev-left,.rev-right').forEach(el => obs.observe(el));
+}
+observe();
+</script>
+</body>
+</html>

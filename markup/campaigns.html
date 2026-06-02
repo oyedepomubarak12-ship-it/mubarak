@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Campaigns – Bayuz TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+
+<!-- ═══════════════════════════════════════════
+     FIREBASE SDK — loads from Google CDN, no download needed
+════════════════════════════════════════════ -->
+<script type="module">
+import { initializeApp }    from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, onSnapshot, query, orderBy }
+                            from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* ── YOUR FIREBASE CONFIG ── */
+const firebaseConfig = {
+  apiKey:            "AIzaSyD5Pd1riMZMr5S_tXxgXBB12FuD1kADync",
+  authDomain:        "bayuz-42d34.firebaseapp.com",
+  projectId:         "bayuz-42d34",
+  storageBucket:     "bayuz-42d34.firebasestorage.app",
+  messagingSenderId: "545498253594",
+  appId:             "1:545498253594:web:2e10dd80b833e7f65e84a3",
+  measurementId:     "G-0DQ2NHGEY7"
+};
+
+const fbApp = initializeApp(firebaseConfig);
+const db    = getFirestore(fbApp);
+const col   = collection(db, "campaigns");
+
+/* Listen for real-time changes.
+   Every time admin adds / edits / deletes a campaign,
+   this fires automatically and updates the page. */
+const q = query(col, orderBy("createdAt", "desc"));
+onSnapshot(q, (snapshot) => {
+  window._campaigns = snapshot.docs.map(d => ({ firestoreId: d.id, ...d.data() }));
+  if (window._domReady) {
+    renderAll(window._campaigns);
+    updateHeaderStats(window._campaigns);
+  }
+}, (error) => {
+  console.warn("Firebase error:", error.message);
+  const lm = document.getElementById('loadingMsg');
+  if(lm){ lm.innerHTML='<p style="color:var(--red);">⚠ Could not load campaigns. Check internet connection.</p>'; }
+});
+</script>
+
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Outfit',sans-serif;background:#F7F4F0;color:#1A1A2E;overflow-x:hidden;}
+:root{
+  --ink:#1A1A2E;--ink2:#3D3D55;--muted:#8888A0;
+  --bg:#F7F4F0;--bg2:#EFECE7;--white:#FFFFFF;
+  --green:#1B7A4A;--green-light:#E8F5EE;--green-mid:#2EA86A;--green-dark:#145C38;
+  --cream:#FAF8F5;--border:#E2DDD7;--r:14px;--rs:8px;--red:#DC2626;
+}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(247,244,240,0.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);height:64px;display:flex;align-items:center;padding:0 5%;}
+.nav-inner{width:100%;max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.3px;}
+.logo em{color:var(--green);font-style:normal;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{color:var(--ink2);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s;white-space:nowrap;}
+.nav-links a:hover,.nav-links a.active{color:var(--green);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;z-index:998;background:var(--cream);border-bottom:1px solid var(--border);padding:20px 5% 28px;flex-direction:column;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{display:block;padding:13px 0;color:var(--ink2);text-decoration:none;font-size:1rem;font-weight:500;border-bottom:1px solid var(--border);transition:color .2s;}
+.mobile-menu a:last-child{border-bottom:none;}
+.mobile-menu a:hover{color:var(--green);}
+
+/* ── PAGE HEADER ── */
+.page-header{padding-top:64px;background:var(--cream);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.ph-pattern{position:absolute;inset:0;background-image:radial-gradient(circle,rgba(27,122,74,0.05) 1.5px,transparent 1.5px);background-size:28px 28px;pointer-events:none;}
+.ph-inner{max-width:1200px;margin:0 auto;padding:52px 5% 48px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;position:relative;}
+.ph-eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:.76rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px;}
+.ph-eyebrow::before{content:'';display:block;width:18px;height:2px;background:var(--green);border-radius:2px;}
+.ph-inner h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,4vw,3rem);font-weight:700;letter-spacing:-.5px;line-height:1.12;color:var(--ink);}
+.ph-inner p{color:var(--ink2);font-size:.92rem;line-height:1.65;margin-top:10px;max-width:500px;}
+.ph-stats{display:flex;gap:32px;flex-wrap:wrap;}
+.ph-stat .n{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--ink);line-height:1;}
+.ph-stat .l{font-size:.76rem;color:var(--muted);margin-top:3px;}
+
+/* ── FILTER BAR ── */
+.filter-bar{background:var(--white);border-bottom:1px solid var(--border);position:sticky;top:64px;z-index:90;}
+.filter-inner{max-width:1200px;margin:0 auto;padding:0 5%;display:flex;align-items:center;gap:10px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;height:56px;}
+.filter-inner::-webkit-scrollbar{display:none;}
+.fpill{padding:6px 16px;border-radius:50px;border:1.5px solid var(--border);background:transparent;color:var(--ink2);font-family:'Outfit',sans-serif;font-size:.82rem;font-weight:500;cursor:pointer;white-space:nowrap;transition:border-color .18s,background .18s,color .18s;flex-shrink:0;}
+.fpill:hover{border-color:var(--green);color:var(--green);}
+.fpill.on{background:var(--green);border-color:var(--green);color:#fff;}
+
+/* ── MAIN WRAP ── */
+.main-wrap{max-width:1200px;margin:0 auto;padding:48px 5% 88px;}
+
+/* ── LOADING SPINNER ── */
+.loading-msg{text-align:center;padding:80px 20px;color:var(--muted);}
+.loading-spinner{width:36px;height:36px;border:3px solid var(--border);border-top-color:var(--green);border-radius:50%;animation:spin .7s linear infinite;margin:0 auto 16px;}
+@keyframes spin{to{transform:rotate(360deg);}}
+.loading-msg p{font-size:.9rem;}
+
+/* ── GRID ── */
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+
+/* ── CARD ── */
+.ccard{background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:box-shadow .25s,transform .25s,border-color .25s;will-change:transform;display:flex;flex-direction:column;opacity:0;transform:translateY(20px);animation:fadeUp .5s ease forwards;}
+@keyframes fadeUp{to{opacity:1;transform:none;}}
+.ccard:hover{box-shadow:0 18px 52px rgba(26,26,46,0.1);transform:translateY(-5px);border-color:rgba(27,122,74,0.25);}
+.ccard-thumb{position:relative;aspect-ratio:4/3;background:var(--bg2);overflow:hidden;cursor:pointer;flex-shrink:0;}
+.ccard-thumb img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;transition:transform .45s ease;}
+.ccard:hover .ccard-thumb img{transform:scale(1.05);}
+.ccard-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.52) 0%,rgba(0,0,0,0.04) 55%,transparent 100%);display:flex;align-items:center;justify-content:center;}
+.cplay{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,0.93);display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s;}
+.ccard:hover .cplay{background:#fff;transform:scale(1.1);}
+.cplay svg{width:18px;height:18px;fill:var(--green);margin-left:3px;}
+.ccard-plat{position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.62);backdrop-filter:blur(4px);border-radius:6px;padding:4px 10px;font-size:.68rem;font-weight:600;color:#fff;}
+.ccard-urg{position:absolute;top:10px;left:10px;background:var(--red);border-radius:6px;padding:4px 10px;font-size:.68rem;font-weight:700;color:#fff;letter-spacing:.3px;text-transform:uppercase;animation:urgpulse 2s ease-in-out infinite;}
+@keyframes urgpulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.4);}60%{box-shadow:0 0 0 8px rgba(220,38,38,0);}}
+.ccard-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1;}
+.ccard-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px;flex-shrink:0;}
+.ccat{display:inline-block;background:var(--green-light);color:var(--green);font-size:.7rem;font-weight:600;padding:3px 10px;border-radius:50px;}
+.cdate{font-size:.72rem;color:var(--muted);}
+.ccard-body h3{font-size:.97rem;font-weight:600;line-height:1.44;color:var(--ink);margin-bottom:8px;flex-shrink:0;}
+.ccard-desc-wrap{margin-bottom:16px;flex-shrink:0;font-size:.84rem;color:var(--muted);line-height:1.62;}
+.ccard-desc{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;}
+.ccard-desc.expanded{display:block;-webkit-line-clamp:unset;}
+.desc-toggle{display:inline;background:none;border:none;padding:0;margin:0;font-family:'Outfit',sans-serif;font-size:.8rem;font-weight:600;color:var(--green);cursor:pointer;transition:opacity .2s;white-space:nowrap;}
+.desc-toggle:hover{opacity:.75;}
+.ccard-bottom{margin-top:auto;}
+.prog-bar{height:4px;background:var(--bg2);border-radius:50px;overflow:hidden;margin-bottom:7px;}
+.prog-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--green-dark),var(--green-mid));transition:width 1.3s cubic-bezier(.4,0,.2,1);}
+.prog-meta{display:flex;justify-content:space-between;font-size:.77rem;margin-bottom:14px;}
+.prog-raised{font-weight:600;color:var(--ink);}
+.prog-pct{color:var(--muted);}
+.dcta{width:100%;padding:12px;background:var(--green);color:#fff;border:none;border-radius:var(--rs);font-family:'Outfit',sans-serif;font-weight:600;font-size:.88rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .2s,box-shadow .2s,transform .18s;}
+.dcta:hover{background:var(--green-dark);box-shadow:0 6px 20px rgba(27,122,74,0.35);transform:translateY(-1px);}
+.dcta:active{transform:scale(0.97)!important;}
+.dcta svg{width:14px;height:14px;fill:#fff;}
+.empty-state{text-align:center;padding:72px 20px;color:var(--muted);display:none;}
+.empty-state svg{width:44px;height:44px;margin-bottom:16px;opacity:.3;display:block;margin-left:auto;margin-right:auto;}
+
+/* ── TRUST STRIP ── */
+.trust-strip{background:var(--green);padding:64px 5%;}
+.trust-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:36px;flex-wrap:wrap;}
+.trust-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:700;color:#fff;letter-spacing:-.3px;margin-bottom:8px;}
+.trust-text p{color:rgba(255,255,255,0.75);font-size:.9rem;line-height:1.65;max-width:440px;}
+.btn-white{background:#fff;color:var(--green);padding:13px 30px;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:700;font-size:.9rem;text-decoration:none;white-space:nowrap;display:inline-block;box-shadow:0 4px 18px rgba(0,0,0,.14);transition:box-shadow .2s,transform .18s;}
+.btn-white:hover{box-shadow:0 6px 26px rgba(0,0,0,.2);transform:translateY(-1px);}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:56px 5% 0;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:44px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08);}
+.flogo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#fff;text-decoration:none;letter-spacing:-.3px;display:inline-block;margin-bottom:14px;}
+.flogo em{color:#4ADE80;font-style:normal;}
+.footer-brand p{font-size:.84rem;color:rgba(255,255,255,.5);line-height:1.72;max-width:230px;margin-bottom:22px;}
+.social-row{display:flex;gap:10px;flex-wrap:wrap;}
+.soc-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .2s,border-color .2s,transform .18s;flex-shrink:0;}
+.soc-btn:hover{background:var(--green);border-color:var(--green);transform:translateY(-2px);}
+.soc-btn svg{width:15px;height:15px;fill:#fff;}
+.footer-col h5{font-size:.72rem;font-weight:600;letter-spacing:.7px;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:18px;}
+.footer-col a{display:block;color:rgba(255,255,255,.5);text-decoration:none;font-size:.84rem;margin-bottom:11px;transition:color .2s,padding-left .2s;}
+.footer-col a:hover{color:#fff;padding-left:4px;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding:20px 0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:.78rem;color:rgba(255,255,255,.35);}
+.footer-bottom-links{display:flex;gap:20px;flex-wrap:wrap;}
+.footer-bottom-links a{font-size:.78rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;}
+.footer-bottom-links a:hover{color:rgba(255,255,255,.7);}
+
+/* ── MODAL ── */
+.overlay{position:fixed;inset:0;z-index:1000;background:rgba(26,26,46,0.48);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:16px;}
+.overlay.open{display:flex;}
+.modal{background:var(--white);border-radius:20px;width:100%;max-width:420px;padding:32px;position:relative;max-height:90svh;overflow-y:auto;animation:mIn .3s cubic-bezier(.34,1.4,.64,1) both;}
+@keyframes mIn{from{opacity:0;transform:scale(0.9) translateY(14px);}to{opacity:1;transform:none;}}
+.modal-x{position:absolute;top:14px;right:14px;background:var(--bg2);border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:1rem;color:var(--ink2);display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.modal-x:hover{background:var(--border);}
+.modal h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.modal-sub{color:var(--muted);font-size:.85rem;margin-bottom:22px;}
+.modal-who{display:flex;align-items:center;gap:12px;background:var(--green-light);border:1px solid rgba(27,122,74,.2);border-radius:10px;padding:12px 14px;margin-bottom:22px;}
+.modal-who-av{width:40px;height:40px;border-radius:50%;background:rgba(27,122,74,.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.modal-who-name{font-weight:600;font-size:.9rem;color:var(--ink);}
+.modal-who-cat{font-size:.76rem;color:var(--green);margin-top:2px;}
+.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+.achip{padding:11px 6px;border-radius:8px;text-align:center;cursor:pointer;border:1.5px solid var(--border);background:var(--bg);color:var(--ink2);font-weight:600;font-size:.88rem;font-family:'Outfit',sans-serif;transition:border-color .18s,background .18s,color .18s;}
+.achip.on,.achip:hover{border-color:var(--green);background:var(--green-light);color:var(--green);}
+.minput{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--ink);font-family:'Outfit',sans-serif;font-size:.9rem;outline:none;margin-bottom:18px;transition:border-color .2s;}
+.minput:focus{border-color:var(--green);}
+.minput::placeholder{color:var(--muted);}
+.modal-note{font-size:.76rem;color:var(--muted);text-align:center;margin-top:12px;}
+.modal-note a{color:var(--green);text-decoration:none;}
+.btn-donate-modal{width:100%;padding:13px;background:var(--green);color:#fff;border:none;border-radius:10px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.93rem;cursor:pointer;transition:background .2s;}
+.btn-donate-modal:hover{background:var(--green-dark);}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--ink);color:#fff;border-radius:12px;padding:13px 22px;font-size:.87rem;display:flex;align-items:center;gap:10px;z-index:2000;box-shadow:0 6px 28px rgba(0,0,0,.22);opacity:0;transition:transform .38s cubic-bezier(.34,1.4,.64,1),opacity .38s;white-space:nowrap;max-width:90vw;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+/* ── RESPONSIVE ── */
+@media(max-width:1024px){.cgrid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:768px){
+  .nav-links{display:none;}.hamburger{display:flex;}
+  .cgrid{grid-template-columns:1fr;}
+  .ph-inner{flex-direction:column;align-items:flex-start;}
+  .trust-inner{flex-direction:column;text-align:center;}.trust-text p{max-width:100%;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .footer-top>div:first-child{grid-column:1/-1;}
+}
+@media(max-width:520px){
+  .amounts{grid-template-columns:repeat(2,1fr);}
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;align-items:center;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">Bayuz<em>TV</em></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="campaigns.html" class="active">Campaigns</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+    </div>
+    <button class="hamburger" id="ham" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="toggleMenu()">Home</a>
+  <a href="campaigns.html" onclick="toggleMenu()">Campaigns</a>
+  <a href="how-it-works.html" onclick="toggleMenu()">How it works</a>
+  <a href="about.html" onclick="toggleMenu()">About</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact</a>
+</div>
+
+<!-- PAGE HEADER -->
+<div class="page-header">
+  <div class="ph-pattern"></div>
+  <div class="ph-inner">
+    <div>
+      <div class="ph-eyebrow">All campaigns</div>
+      <h1>People who need<br>your support today</h1>
+      <p>Every campaign is verified by the Bayuz TV team. Click any video thumbnail to watch their story, then donate directly below.</p>
+    </div>
+    <div class="ph-stats">
+      <div class="ph-stat"><div class="n" id="ps1">—</div><div class="l">Active campaigns</div></div>
+      <div class="ph-stat"><div class="n">₦<span id="ps2">0</span>M</div><div class="l">Total raised</div></div>
+      <div class="ph-stat"><div class="n" id="ps3">0</div><div class="l">Donors</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- FILTER BAR -->
+<div class="filter-bar">
+  <div class="filter-inner">
+    <button class="fpill on" onclick="doFilter('all',this)">All</button>
+    <button class="fpill" onclick="doFilter('Medical',this)">Medical</button>
+    <button class="fpill" onclick="doFilter('Education',this)">Education</button>
+    <button class="fpill" onclick="doFilter('Shelter',this)">Shelter</button>
+    <button class="fpill" onclick="doFilter('Livelihood',this)">Livelihood</button>
+    <button class="fpill" onclick="doFilter('Food',this)">Food</button>
+    <button class="fpill" onclick="doFilter('urgent',this)">🔴 Urgent</button>
+  </div>
+</div>
+
+<!-- CAMPAIGNS -->
+<div class="main-wrap">
+  <!-- Loading spinner — shown while Firebase loads -->
+  <div id="loadingMsg" class="loading-msg">
+    <div class="loading-spinner"></div>
+    <p>Loading campaigns…</p>
+  </div>
+
+  <!-- Campaigns grid — filled by Firebase -->
+  <div id="campaignsContainer"></div>
+
+  <!-- Empty state -->
+  <div class="empty-state" id="emptyState">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+    <p>No campaigns found in this category.</p>
+  </div>
+</div>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-text">
+      <h2>Every naira is publicly tracked</h2>
+      <p>We believe in full transparency. All donations and disbursements are visible. Bayuz TV charges zero platform fees.</p>
+    </div>
+    <a class="btn-white" href="how-it-works.html">How it works</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="flogo" href="index.html">Bayuz<em>TV</em></a>
+        <p>Connecting compassionate donors with verified people in genuine need — through the power of video storytelling.</p>
+        <div class="social-row">
+          <a class="soc-btn" href="https://www.youtube.com/@bayuztv" target="_blank" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M23 7s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.2 2.8 12 2.8 12 2.8s-4.2 0-6.8.1c-.6.1-1.9.1-3 1.3C1.3 5 1 7 1 7S.7 9.1.7 11.2v2c0 2.1.3 4.2.3 4.2s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.3 21.6 12 21.6 12 21.6s4.2 0 6.8-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.1.3-4.2v-2C23.3 9.1 23 7 23 7zM9.7 15.5V8.4l8.1 3.6-8.1 3.5z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://www.instagram.com/bayuztv/?hl=en" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://www.tiktok.com/@bayuztvs" target="_blank" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.77 1.52V6.76a4.85 4.85 0 01-1-.07z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://www.facebook.com/BayuzTvs/" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://x.com/BayuzTv?lang=en" target="_blank" aria-label="Twitter">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Campaigns</h5>
+        <a href="campaigns.html">All campaigns</a>
+        <a href="campaigns.html">Medical</a>
+        <a href="campaigns.html">Education</a>
+        <a href="campaigns.html">Shelter</a>
+        <a href="campaigns.html">Livelihood</a>
+        <a href="campaigns.html">🔴 Urgent</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="how-it-works.html">How it works</a>
+        <a href="about.html">About us</a>
+        <a href="contact.html">Contact</a>
+        <a href="#">Transparency report</a>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms of use</a>
+        <a href="donor-rights.html">Donor rights</a>
+        <a href="cookie-policy.html">Cookie policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Bayuz TV. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p>Payments secured by <span style="background:rgba(255,255,255,.08);padding:2px 8px;border-radius:4px;font-weight:600;color:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.1);">Paystack</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- DONATE MODAL -->
+<div class="overlay" id="overlay" onclick="closeIfBg(event)">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <h3>Make a donation</h3>
+    <p class="modal-sub">100% goes directly to the person in need</p>
+    <div class="modal-who">
+      <div class="modal-who-av">🙏</div>
+      <div>
+        <div class="modal-who-name" id="mname">—</div>
+        <div class="modal-who-cat" id="mcat">—</div>
+      </div>
+    </div>
+    <div class="amounts">
+      <div class="achip" onclick="pickAmt(500,this)">₦500</div>
+      <div class="achip" onclick="pickAmt(1000,this)">₦1,000</div>
+      <div class="achip" onclick="pickAmt(2500,this)">₦2,500</div>
+      <div class="achip" onclick="pickAmt(5000,this)">₦5,000</div>
+      <div class="achip" onclick="pickAmt(10000,this)">₦10,000</div>
+      <div class="achip" onclick="pickAmt(25000,this)">₦25,000</div>
+    </div>
+    <input class="minput" type="number" id="camount" placeholder="Or enter a custom amount (₦)" oninput="clearChips()"/>
+    <button class="btn-donate-modal" onclick="confirmDonate()">Donate now</button>
+    <p class="modal-note">Secured by Paystack · <a href="privacy.html">Privacy policy</a></p>
+  </div>
+</div>
+<div class="toast" id="toast"><span>🎉</span><span id="tmsg"></span></div>
+
+<!-- ═══════════════════════════════════════════
+     REGULAR SCRIPT — handles UI, rendering, modal
+     (NOT a module — so it runs normally)
+════════════════════════════════════════════ -->
+<script>
+/* Global state */
+window._campaigns  = [];
+window._domReady   = false;
+let activeFilter   = 'all';
+let cur = null, selAmt = 0;
+
+/* ── Platform icon helper ── */
+function platIcon(p){
+  if(p==='YouTube')   return '<svg style="width:11px;height:11px;fill:#fff;margin-right:2px" viewBox="0 0 24 24"><path d="M23 7s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.2 2.8 12 2.8 12 2.8s-4.2 0-6.8.1c-.6.1-1.9.1-3 1.3C1.3 5 1 7 1 7S.7 9.1.7 11.2v2c0 2.1.3 4.2.3 4.2s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.3 21.6 12 21.6 12 21.6s4.2 0 6.8-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.1.3-4.2v-2C23.3 9.1 23 7 23 7zM9.7 15.5V8.4l8.1 3.6-8.1 3.5z"/></svg>';
+  if(p==='Instagram') return '<svg style="width:11px;height:11px;fill:#fff;margin-right:2px" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>';
+  if(p==='TikTok')    return '<svg style="width:11px;height:11px;fill:#fff;margin-right:2px" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.77 1.52V6.76a4.85 4.85 0 01-1-.07z"/></svg>';
+  if(p==='Facebook')  return '<svg style="width:11px;height:11px;fill:#fff;margin-right:2px" viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>';
+  return '▶ ';
+}
+
+/* ── Build a single campaign card ── */
+function buildCard(c, idx){
+  const pct = c.goal > 0 ? Math.min(Math.round((c.raised||0)/c.goal*100),100) : 0;
+  const goalDisplay = c.goal >= 1000000 ? '₦'+(c.goal/1000000).toFixed(1)+'M'
+                    : c.goal > 0 ? '₦'+c.goal.toLocaleString() : '';
+  const safeId = (c.firestoreId||'').replace(/[^a-zA-Z0-9_-]/g,'_');
+  const thumb = c.thumbUrl
+    ? `<img src="${c.thumbUrl}" alt="${c.name||''}" loading="lazy"/>`
+    : `<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--bg2),var(--green-light));">
+         <svg style="width:36px;height:36px;opacity:.35;fill:none;stroke:var(--green);stroke-width:1.5" viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+         <span style="font-size:.75rem;color:var(--muted);">Watch on ${c.plat||'social media'}</span>
+       </div>`;
+  return `<div class="ccard" style="animation-delay:${idx*.07}s">
+    <div class="ccard-thumb" onclick="window.open('${c.videoUrl||'#'}','_blank')" title="Watch on ${c.plat||'social media'}">
+      ${thumb}
+      <div class="ccard-overlay"><div class="cplay"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg></div></div>
+      ${c.urgent?'<div class="ccard-urg">Urgent</div>':''}
+      ${c.plat?`<div class="ccard-plat">${platIcon(c.plat)}${c.plat}</div>`:''}
+    </div>
+    <div class="ccard-body">
+      <div class="ccard-top">
+        ${c.cat?`<span class="ccat">${c.cat}</span>`:'<span></span>'}
+        <span class="cdate">${c.date||''}</span>
+      </div>
+      <h3>${c.title||''}</h3>
+      <div class="ccard-desc-wrap">
+        <span class="ccard-desc" id="desc_${safeId}">${c.desc||''}</span><!--
+        --><button class="desc-toggle" id="tog_${safeId}" onclick="toggleDesc('${safeId}')" style="display:none;margin-left:3px;">show more</button>
+      </div>
+      <div class="ccard-bottom">
+        <div class="prog-bar"><div class="prog-fill" data-w="${pct}" style="width:0%"></div></div>
+        <div class="prog-meta">
+          <span class="prog-raised">₦${(c.raised||0).toLocaleString()} raised</span>
+          <span class="prog-pct">${c.goal>0?pct+'% of '+goalDisplay:''}</span>
+        </div>
+        <button class="dcta" onclick="openModal('${c.firestoreId}')">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Donate${c.name?' to '+c.name:''}
+        </button>
+      </div>
+    </div>
+  </div>`;
+}
+
+/* ── Render campaigns grid ── */
+function renderAll(list){
+  // Hide spinner
+  const lm = document.getElementById('loadingMsg');
+  if(lm) lm.style.display='none';
+
+  const container  = document.getElementById('campaignsContainer');
+  const emptyState = document.getElementById('emptyState');
+
+  // Apply current active filter
+  let filtered = list;
+  if(activeFilter==='urgent'){
+    filtered = list.filter(c=>c.urgent);
+  } else if(activeFilter!=='all'){
+    filtered = list.filter(c=>c.cat===activeFilter);
+  }
+
+  const filled = filtered.filter(c=>c.title&&c.title.trim()!=='');
+  if(!filled.length){
+    container.innerHTML='';
+    emptyState.style.display='block';
+    return;
+  }
+  emptyState.style.display='none';
+  container.innerHTML = `<div class="cgrid">${filled.map((c,i)=>buildCard(c,i)).join('')}</div>`;
+
+  // Animate progress bars
+  setTimeout(()=>{
+    document.querySelectorAll('.prog-fill').forEach(el=>{ el.style.width=el.dataset.w+'%'; });
+    checkDescOverflow();
+  },150);
+}
+
+/* ── Update header stats ── */
+function updateHeaderStats(list){
+  const filled = list.filter(c=>c.title&&c.title.trim()!=='');
+  const el = document.getElementById('ps1');
+  if(el) el.textContent = filled.length;
+}
+
+/* ── Filter pills ── */
+function doFilter(cat, btn){
+  activeFilter = cat;
+  document.querySelectorAll('.fpill').forEach(p=>p.classList.remove('on'));
+  btn.classList.add('on');
+  renderAll(window._campaigns||[]);
+}
+
+/* ── Donate modal ── */
+function openModal(firestoreId){
+  cur = (window._campaigns||[]).find(c=>c.firestoreId===firestoreId);
+  if(!cur) return;
+  document.getElementById('mname').textContent = cur.name||'this person';
+  document.getElementById('mcat').textContent  = (cur.cat||'Campaign')+' · Click video to watch their story';
+  document.getElementById('camount').value = '';
+  clearChips();
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){ document.getElementById('overlay').classList.remove('open'); document.body.style.overflow=''; }
+function closeIfBg(e){ if(e.target===document.getElementById('overlay')) closeModal(); }
+function pickAmt(n,el){ selAmt=n; document.getElementById('camount').value=''; document.querySelectorAll('.achip').forEach(c=>c.classList.remove('on')); el.classList.add('on'); }
+function clearChips(){ selAmt=0; document.querySelectorAll('.achip').forEach(c=>c.classList.remove('on')); }
+function confirmDonate(){
+  const cv  = parseInt(document.getElementById('camount').value)||0;
+  const amt = cv||selAmt;
+  if(!amt||amt<50){
+    const inp=document.getElementById('camount');
+    inp.style.borderColor='var(--red)'; inp.placeholder='Please enter an amount';
+    setTimeout(()=>{ inp.style.borderColor=''; inp.placeholder='Or enter a custom amount (₦)'; },2200);
+    return;
+  }
+  closeModal();
+  showToast(`Thank you! ₦${amt.toLocaleString()}${cur&&cur.name?' to '+cur.name:''} is being processed 🙏`);
+}
+
+/* ── Toast ── */
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('tmsg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),5000);
+}
+
+/* ── Mobile nav ── */
+function toggleMenu(){
+  document.getElementById('ham').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+/* ── Description show more / show less ── */
+function toggleDesc(safeId){
+  const el  = document.getElementById('desc_'+safeId);
+  const btn = document.getElementById('tog_'+safeId);
+  if(!el||!btn) return;
+  const expanded = el.classList.contains('expanded');
+  el.classList.toggle('expanded',!expanded);
+  btn.textContent = expanded ? 'show more' : 'show less';
+}
+function checkDescOverflow(){
+  document.querySelectorAll('.ccard-desc').forEach(el=>{
+    if(el.scrollHeight > el.clientHeight+2){
+      const id  = el.id.replace('desc_','');
+      const btn = document.getElementById('tog_'+id);
+      if(btn) btn.style.display='inline';
+    }
+  });
+}
+
+/* ── Counter animation ── */
+function counter(id,end,dec=0){
+  const el=document.getElementById(id); if(!el)return;
+  let s=0; const inc=end/(1600/16);
+  const t=setInterval(()=>{ s=Math.min(s+inc,end); el.textContent=dec?s.toFixed(dec):Math.round(s).toLocaleString(); if(s>=end)clearInterval(t); },16);
+}
+
+/* ── Mark DOM as ready so Firebase listener can call renderAll ── */
+window._domReady = true;
+
+/* If Firebase already sent data before this script ran, render now */
+if(window._campaigns && window._campaigns.length > 0){
+  renderAll(window._campaigns);
+  updateHeaderStats(window._campaigns);
+}
+
+/* Stats counter triggers on scroll */
+const so=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){
+    counter('ps2',12.4,1);
+    counter('ps3',5200);
+    so.disconnect();
+  }
+},{threshold:.4});
+const phS=document.querySelector('.ph-stats');
+if(phS) so.observe(phS);
+</script>
+</body>
+</html>

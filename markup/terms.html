@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Terms of Use – Bayuz TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Outfit',sans-serif;background:#F7F4F0;color:#1A1A2E;overflow-x:hidden;}
+:root{
+  --ink:#1A1A2E;--ink2:#3D3D55;--muted:#8888A0;
+  --bg:#F7F4F0;--bg2:#EFECE7;--white:#FFFFFF;
+  --green:#1B7A4A;--green-light:#E8F5EE;--green-mid:#2EA86A;--green-dark:#145C38;
+  --cream:#FAF8F5;--border:#E2DDD7;--r:14px;--rs:8px;
+  --red:#DC2626;--red-light:#FEF2F2;
+}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(247,244,240,0.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);height:64px;display:flex;align-items:center;padding:0 5%;}
+.nav-inner{width:100%;max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.3px;}
+.logo em{color:var(--green);font-style:normal;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{color:var(--ink2);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s;white-space:nowrap;}
+.nav-links a:hover{color:var(--green);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 22px;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.87rem;cursor:pointer;text-decoration:none;border:none;transition:transform .18s,box-shadow .18s,background .18s;white-space:nowrap;}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 3px 16px rgba(27,122,74,0.28);}
+.btn-green:hover{background:var(--green-dark);box-shadow:0 5px 22px rgba(27,122,74,0.38);transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;z-index:998;background:var(--cream);border-bottom:1px solid var(--border);padding:20px 5% 28px;flex-direction:column;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{display:block;padding:13px 0;color:var(--ink2);text-decoration:none;font-size:1rem;font-weight:500;border-bottom:1px solid var(--border);transition:color .2s;}
+.mobile-menu a:last-child{border-bottom:none;}
+.mobile-menu a:hover{color:var(--green);}
+.mobile-menu .btn-green{margin-top:16px;width:100%;justify-content:center;padding:13px;}
+
+/* HERO */
+.page-hero{padding-top:64px;background:var(--cream);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(27,122,74,0.055) 1.5px,transparent 1.5px);background-size:30px 30px;pointer-events:none;}
+.hero-glow{position:absolute;width:500px;height:400px;background:radial-gradient(ellipse,rgba(27,122,74,0.07) 0%,transparent 70%);top:-80px;right:-60px;pointer-events:none;}
+.hero-inner{max-width:800px;margin:0 auto;padding:60px 5% 52px;position:relative;}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:.75rem;font-weight:600;letter-spacing:.6px;text-transform:uppercase;margin-bottom:14px;}
+.eyebrow::before{content:'';display:block;width:16px;height:2px;background:var(--green);border-radius:2px;}
+.hero-inner h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4.5vw,3.4rem);font-weight:700;letter-spacing:-1px;line-height:1.1;color:var(--ink);margin-bottom:14px;}
+.hero-inner p{color:var(--ink2);font-size:.93rem;line-height:1.72;max-width:560px;}
+.meta-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px;}
+.meta-pill{display:inline-flex;align-items:center;gap:6px;background:var(--white);border:1px solid var(--border);border-radius:50px;padding:5px 14px;font-size:.76rem;color:var(--muted);}
+.meta-pill strong{color:var(--ink2);font-weight:600;}
+
+/* AGREEMENT BANNER */
+.agree-banner{
+  background:var(--ink);
+  padding:18px 5%;
+  text-align:center;
+}
+.agree-banner p{font-size:.84rem;color:rgba(255,255,255,.65);line-height:1.6;}
+.agree-banner strong{color:#fff;}
+.agree-banner a{color:var(--green-mid);text-decoration:none;}
+.agree-banner a:hover{text-decoration:underline;}
+
+/* LAYOUT */
+.main-wrap{max-width:1100px;margin:0 auto;padding:60px 5% 96px;display:grid;grid-template-columns:240px 1fr;gap:52px;align-items:flex-start;}
+
+/* TOC */
+.toc{position:sticky;top:84px;background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:22px 20px;}
+.toc h4{font-size:.76rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px;}
+.toc-list{list-style:none;display:flex;flex-direction:column;gap:2px;}
+.toc-list li a{display:block;padding:7px 10px;border-radius:8px;font-size:.82rem;color:var(--ink2);text-decoration:none;transition:background .18s,color .18s;line-height:1.4;}
+.toc-list li a:hover,.toc-list li a.active{background:var(--green-light);color:var(--green);}
+.toc-contact{margin-top:18px;padding-top:16px;border-top:1px solid var(--border);font-size:.78rem;color:var(--muted);line-height:1.6;}
+.toc-contact a{color:var(--green);text-decoration:none;}
+.toc-contact a:hover{text-decoration:underline;}
+
+/* CONTENT */
+.policy-section{margin-bottom:52px;scroll-margin-top:88px;}
+.section-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--green-light);color:var(--green);font-size:.75rem;font-weight:700;margin-bottom:10px;}
+.policy-section h2{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--ink);letter-spacing:-.3px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.policy-section p{font-size:.9rem;color:var(--ink2);line-height:1.82;margin-bottom:12px;}
+.policy-section p:last-child{margin-bottom:0;}
+.policy-section ul,.policy-section ol{padding-left:20px;margin:10px 0 14px;}
+.policy-section li{font-size:.9rem;color:var(--ink2);line-height:1.8;margin-bottom:6px;}
+.policy-section ul li::marker{color:var(--green);}
+.policy-section ol li::marker{color:var(--green);font-weight:600;}
+.policy-section h3{font-size:1rem;font-weight:600;color:var(--ink);margin:18px 0 8px;}
+
+/* Boxes */
+.highlight{background:var(--green-light);border:1px solid rgba(27,122,74,0.2);border-left:3px solid var(--green);border-radius:0 10px 10px 0;padding:16px 18px;margin:16px 0;}
+.highlight p{font-size:.87rem;color:var(--green-dark);margin-bottom:0;}
+.warn{background:#FFFBEB;border:1px solid rgba(245,158,11,0.25);border-left:3px solid #F59E0B;border-radius:0 10px 10px 0;padding:16px 18px;margin:16px 0;}
+.warn p{font-size:.87rem;color:#92400E;margin-bottom:0;}
+.danger{background:var(--red-light);border:1px solid rgba(220,38,38,0.2);border-left:3px solid var(--red);border-radius:0 10px 10px 0;padding:16px 18px;margin:16px 0;}
+.danger p{font-size:.87rem;color:#991B1B;margin-bottom:0;}
+
+/* Updated bar */
+.updated-bar{display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:36px;font-size:.82rem;color:var(--muted);}
+.updated-bar svg{width:16px;height:16px;stroke:var(--green);fill:none;flex-shrink:0;}
+.updated-bar strong{color:var(--ink);}
+
+/* Divider */
+.pdiv{border:none;border-top:1px solid var(--border);margin:40px 0;}
+
+/* FOOTER */
+footer{background:var(--ink);padding:56px 5% 0;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:44px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08);}
+.flogo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#fff;text-decoration:none;letter-spacing:-.3px;display:inline-block;margin-bottom:14px;}
+.flogo em{color:#4ADE80;font-style:normal;}
+.footer-brand p{font-size:.84rem;color:rgba(255,255,255,.5);line-height:1.72;max-width:230px;margin-bottom:22px;}
+.social-row{display:flex;gap:10px;}
+.soc-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .2s,border-color .2s,transform .18s;}
+.soc-btn:hover{background:var(--green);border-color:var(--green);transform:translateY(-2px);}
+.soc-btn svg{width:15px;height:15px;fill:#fff;}
+.footer-col h5{font-size:.72rem;font-weight:600;letter-spacing:.7px;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:18px;}
+.footer-col a{display:block;color:rgba(255,255,255,.5);text-decoration:none;font-size:.84rem;margin-bottom:11px;transition:color .2s,padding-left .2s;}
+.footer-col a:hover{color:#fff;padding-left:4px;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding:20px 0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:.78rem;color:rgba(255,255,255,.35);}
+.footer-bottom-links{display:flex;gap:20px;}
+.footer-bottom-links a{font-size:.78rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;}
+.footer-bottom-links a:hover{color:rgba(255,255,255,.7);}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+.rev.in{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .main-wrap{grid-template-columns:1fr;}
+  .toc{position:static;margin-bottom:8px;}
+  .toc-list{display:grid;grid-template-columns:repeat(2,1fr);}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .footer-top>div:first-child{grid-column:1/-1;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .toc-list{grid-template-columns:1fr;}
+}
+@media(max-width:520px){
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;align-items:center;text-align:center;}
+  .meta-row{gap:8px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">Bayuz<em>TV</em></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="campaigns.html">Campaigns</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="campaigns.html" class="btn btn-green">Donate now</a>
+    </div>
+    <button class="hamburger" id="ham" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="toggleMenu()">Home</a>
+  <a href="campaigns.html" onclick="toggleMenu()">Campaigns</a>
+  <a href="how-it-works.html" onclick="toggleMenu()">How it works</a>
+  <a href="about.html" onclick="toggleMenu()">About</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  <a href="campaigns.html" class="btn btn-green" onclick="toggleMenu()">Donate now</a>
+</div>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner rev">
+    <div class="eyebrow">Legal</div>
+    <h1>Terms of Use</h1>
+    <p>These Terms of Use govern your access to and use of the Bayuz TV website and donation platform. Please read them carefully. By using our platform, you agree to these terms.</p>
+    <div class="meta-row">
+      <div class="meta-pill">📅 <strong>Effective:</strong> 1 December 2025</div>
+      <div class="meta-pill">🇳🇬 <strong>Jurisdiction:</strong> Federal Republic of Nigeria</div>
+      <div class="meta-pill">📖 <strong>Reading time:</strong> ~7 minutes</div>
+    </div>
+  </div>
+</div>
+
+<!-- AGREEMENT BANNER -->
+<div class="agree-banner">
+  <p><strong>By accessing bayuztv.com, you confirm that you have read, understood, and agree to be bound by these Terms of Use.</strong> If you do not agree, please do not use this website. Questions? Email <a href="mailto:hello@bayuztv.com">hello@bayuztv.com</a></p>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+
+  <!-- TOC -->
+  <aside class="toc rev">
+    <h4>Contents</h4>
+    <ul class="toc-list">
+      <li><a href="#t1" class="active">1. About Bayuz TV</a></li>
+      <li><a href="#t2">2. Acceptance of terms</a></li>
+      <li><a href="#t3">3. Who can use this platform</a></li>
+      <li><a href="#t4">4. Donations</a></li>
+      <li><a href="#t5">5. Donor responsibilities</a></li>
+      <li><a href="#t6">6. Beneficiary terms</a></li>
+      <li><a href="#t7">7. Prohibited conduct</a></li>
+      <li><a href="#t8">8. Intellectual property</a></li>
+      <li><a href="#t9">9. Disclaimers</a></li>
+      <li><a href="#t10">10. Limitation of liability</a></li>
+      <li><a href="#t11">11. Refunds</a></li>
+      <li><a href="#t12">12. Fraud & enforcement</a></li>
+      <li><a href="#t13">13. Third-party links</a></li>
+      <li><a href="#t14">14. Governing law</a></li>
+      <li><a href="#t15">15. Changes to terms</a></li>
+      <li><a href="#t16">16. Contact</a></li>
+    </ul>
+    <div class="toc-contact">
+      Questions about these terms?<br>
+      <a href="mailto:hello@bayuztv.com">hello@bayuztv.com</a>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="policy-content">
+
+    <div class="updated-bar rev">
+      <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      These Terms of Use were last updated on <strong>&nbsp;1 December 2025</strong> and are effective immediately for all users.
+    </div>
+
+    <!-- 1 -->
+    <div class="policy-section rev" id="t1">
+      <div class="section-num">1</div>
+      <h2>About Bayuz TV</h2>
+      <p>Bayuz TV ("Bayuz TV", "we", "us", "our") is a Nigeria-based online donation and video storytelling platform operating at <strong>bayuztv.com</strong>. Our platform connects verified individuals in genuine need ("Beneficiaries") with donors ("Donors") who wish to contribute financially to their welfare.</p>
+      <p>We are not a registered charity, bank, or financial institution. We operate as a facilitation and verification platform. Donations made through our platform are transferred directly to beneficiaries following our verification and disbursement process, as described in our <a href="how-it-works.html" style="color:var(--green);">How It Works</a> page.</p>
+      <div class="highlight">
+        <p><strong>Key fact:</strong> Bayuz TV does not keep any portion of donations for itself. We charge zero platform fees. All donated funds, minus Paystack's payment processing fee, are disbursed to the beneficiary.</p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="policy-section rev" id="t2">
+      <div class="section-num">2</div>
+      <h2>Acceptance of terms</h2>
+      <p>By visiting, browsing, or using bayuztv.com in any way — including viewing campaigns, making a donation, submitting a help request, or contacting us — you confirm that:</p>
+      <ul>
+        <li>You have read and understood these Terms of Use in full</li>
+        <li>You are at least 18 years of age, or are acting with the consent and supervision of a parent or legal guardian</li>
+        <li>You agree to be legally bound by these terms and our <a href="privacy-policy.html" style="color:var(--green);">Privacy Policy</a></li>
+        <li>Where you are acting on behalf of an organisation, you have authority to bind that organisation to these terms</li>
+      </ul>
+      <p>If you do not agree to any part of these terms, you must not use this website or any of its features.</p>
+    </div>
+
+    <!-- 3 -->
+    <div class="policy-section rev" id="t3">
+      <div class="section-num">3</div>
+      <h2>Who can use this platform</h2>
+      <p>Bayuz TV is open to users worldwide. However, the following conditions apply:</p>
+      <h3>Donors</h3>
+      <ul>
+        <li>You must be at least 18 years old to make a donation</li>
+        <li>You must have legal authorisation to use the payment method you provide</li>
+        <li>Corporate donors must be acting within their organisation's authorised spending powers</li>
+        <li>Donations must come from lawful sources — you must not donate funds derived from illegal activity</li>
+      </ul>
+      <h3>Beneficiary applicants</h3>
+      <ul>
+        <li>Any person in Nigeria facing genuine hardship may apply to be featured on our platform</li>
+        <li>Applications from outside Nigeria are reviewed on a case-by-case basis</li>
+        <li>You must provide truthful and accurate information in your application</li>
+        <li>You must consent to the verification process and to your story being shared publicly if approved</li>
+        <li>Applications for minors must be submitted by a parent or legal guardian</li>
+      </ul>
+      <div class="warn">
+        <p><strong>Age:</strong> If you are under 18, you may browse this website but may not make donations or submit applications without parental consent and involvement.</p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="policy-section rev" id="t4">
+      <div class="section-num">4</div>
+      <h2>Donations</h2>
+      <h3>How donations work</h3>
+      <p>When you click "Donate now" and complete a payment, you are making a voluntary, one-time financial contribution to a specific campaign on Bayuz TV. All payments are processed by <strong>Paystack</strong>, a third-party payment provider. By making a donation, you also agree to Paystack's terms of service.</p>
+
+      <h3>Donation confirmation</h3>
+      <p>Once your payment is successfully processed, you will receive a confirmation email with a receipt. This receipt confirms that your payment was received by Bayuz TV for the stated campaign. Please keep this for your records.</p>
+
+      <h3>Disbursement</h3>
+      <p>Bayuz TV will transfer collected funds to the beneficiary once the campaign goal is reached or at agreed disbursement milestones. In urgent medical cases, we aim to disburse within 48–72 hours of goal completion. The full disbursement process and timeline is described on our <a href="how-it-works.html" style="color:var(--green);">How It Works</a> page.</p>
+
+      <h3>Platform fees</h3>
+      <p>Bayuz TV charges <strong>zero platform fees</strong>. The only deduction from your donation is the payment processing fee charged by Paystack, which is typically between 1.5% and 1.8% of the transaction amount. This fee is paid to Paystack and is not retained by Bayuz TV.</p>
+
+      <h3>Currency</h3>
+      <p>All donations are processed in Nigerian Naira (₦). If your card is denominated in another currency, your bank or card provider will apply their own conversion rate.</p>
+
+      <div class="highlight">
+        <p><strong>Transparency:</strong> All donation totals, campaign progress, and disbursement records are publicly visible on each campaign page. We maintain full accountability for every naira.</p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="policy-section rev" id="t5">
+      <div class="section-num">5</div>
+      <h2>Donor responsibilities</h2>
+      <p>As a donor on the Bayuz TV platform, you agree to the following:</p>
+      <ul>
+        <li><strong>Accuracy:</strong> Any contact details or information you provide when donating are accurate and truthful</li>
+        <li><strong>Authorised payments:</strong> You are the authorised user of the payment method you use to donate</li>
+        <li><strong>No fraudulent donations:</strong> You will not make donations for fraudulent purposes, including money laundering or to manipulate campaign rankings</li>
+        <li><strong>No chargebacks without cause:</strong> You will not initiate a chargeback with your bank unless your donation was genuinely processed in error or without your authorisation. Frivolous chargebacks that deny funds to legitimate beneficiaries are a violation of these terms</li>
+        <li><strong>No pressure on beneficiaries:</strong> You will not use your donor status to contact, pressure, or make demands of any beneficiary featured on our platform</li>
+        <li><strong>Respectful conduct:</strong> If you interact with Bayuz TV staff, you will do so respectfully and in good faith</li>
+      </ul>
+    </div>
+
+    <!-- 6 -->
+    <div class="policy-section rev" id="t6">
+      <div class="section-num">6</div>
+      <h2>Beneficiary terms</h2>
+      <p>If you apply to be featured as a beneficiary on Bayuz TV, you agree to the following terms:</p>
+      <h3>Truthfulness</h3>
+      <p>All information you provide in your application — including your name, situation, medical records, financial need, and supporting documents — must be true, accurate, and complete. Providing false or misleading information is a serious breach of these terms and may result in legal action.</p>
+
+      <h3>Consent to publish</h3>
+      <p>By allowing your campaign to go live, you give Bayuz TV explicit permission to publish your name, story, photographs, and video content on our website and all our social media platforms (YouTube, Instagram, TikTok, and others). This content may also be shared by third parties on social media.</p>
+
+      <h3>Cooperation with verification</h3>
+      <p>You agree to cooperate fully with our verification team, including providing documents, answering questions, and making yourself available for a video or in-person verification interview.</p>
+
+      <h3>Use of funds</h3>
+      <p>Funds disbursed to you by Bayuz TV must be used for the purpose stated in your campaign. Using donated funds for any other purpose — for personal enrichment, or for purposes not described in your campaign — is a breach of these terms and may constitute fraud under Nigerian law.</p>
+
+      <h3>Update obligation</h3>
+      <p>After receiving funds, you agree to provide Bayuz TV with an update (including video evidence where possible) showing how the money was used. This update will be posted publicly so donors can see the outcome.</p>
+
+      <div class="danger">
+        <p><strong>Warning:</strong> Submitting a fraudulent or fabricated help request to Bayuz TV is a criminal offence under the Nigeria Cybercrime (Prohibition, Prevention, etc.) Act 2015 and may result in prosecution, recovery of funds, and reporting to law enforcement authorities.</p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="policy-section rev" id="t7">
+      <div class="section-num">7</div>
+      <h2>Prohibited conduct</h2>
+      <p>You must not use the Bayuz TV platform for any of the following purposes. Violation of any of these may result in immediate account suspension and/or legal action:</p>
+      <ul>
+        <li>Submitting false, fabricated, or exaggerated help requests for personal financial gain</li>
+        <li>Making donations with fraudulently obtained funds or for money laundering purposes</li>
+        <li>Attempting to hack, disrupt, or gain unauthorised access to our systems or servers</li>
+        <li>Scraping, copying, or reproducing content from our website without prior written permission</li>
+        <li>Impersonating a beneficiary, a Bayuz TV team member, or any other person or organisation</li>
+        <li>Posting or transmitting harmful, offensive, or defamatory content through our contact channels</li>
+        <li>Attempting to contact or solicit beneficiaries directly outside of the platform</li>
+        <li>Using automated scripts or bots to interact with our website</li>
+        <li>Spreading false information about Bayuz TV, its campaigns, or its beneficiaries</li>
+        <li>Using our platform to raise funds for causes other than those approved and verified by Bayuz TV</li>
+        <li>Conducting any activity that violates applicable Nigerian law or international law</li>
+      </ul>
+    </div>
+
+    <!-- 8 -->
+    <div class="policy-section rev" id="t8">
+      <div class="section-num">8</div>
+      <h2>Intellectual property</h2>
+      <p>All content on the Bayuz TV website — including text, graphics, logos, campaign photography, video thumbnails, page layouts, and code — is owned by Bayuz TV or licensed to us by the respective content owner (e.g. beneficiaries who have consented to use of their image and story).</p>
+      <p>You may not reproduce, copy, distribute, modify, or create derivative works from any content on this website without our prior written permission. This includes campaign stories, beneficiary photographs, and our branding materials.</p>
+      <p>You may share links to our campaign pages and website on social media and other platforms — this is encouraged and helps us reach more donors. However, reproducing campaign content wholesale without attribution is not permitted.</p>
+      <h3>User-submitted content</h3>
+      <p>When you submit content to us — such as your story in a help request, a contact form message, or any supporting documents — you grant Bayuz TV a non-exclusive, royalty-free licence to use, store, and process that content for the purposes described in these terms and our Privacy Policy. You retain ownership of your own content.</p>
+    </div>
+
+    <!-- 9 -->
+    <div class="policy-section rev" id="t9">
+      <div class="section-num">9</div>
+      <h2>Disclaimers</h2>
+      <h3>Verification limitations</h3>
+      <p>Bayuz TV takes all reasonable steps to verify the authenticity of every campaign before it is published. However, we cannot guarantee with absolute certainty that every story submitted to us is 100% accurate in every detail. We rely on documentation and good faith from applicants. By donating, you acknowledge this inherent limitation.</p>
+
+      <h3>No guarantee of outcome</h3>
+      <p>Bayuz TV does not guarantee that a donation to any specific campaign will achieve the intended outcome for the beneficiary. We are responsible for delivering donated funds to the beneficiary — we are not responsible for the subsequent use of those funds or the beneficiary's individual circumstances.</p>
+
+      <h3>Website availability</h3>
+      <p>We aim to keep bayuztv.com available at all times, but we do not guarantee uninterrupted access. We may suspend the website temporarily for maintenance, upgrades, or due to circumstances beyond our control.</p>
+
+      <h3>No tax advice</h3>
+      <p>Bayuz TV does not provide tax advice. Whether your donation is tax-deductible depends on your individual circumstances and applicable Nigerian or international tax law. Please consult a qualified tax adviser if this is relevant to you.</p>
+
+      <div class="warn">
+        <p><strong>This platform is provided "as is."</strong> To the fullest extent permitted by law, Bayuz TV makes no warranties, express or implied, about the fitness of this platform for any particular purpose.</p>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="policy-section rev" id="t10">
+      <div class="section-num">10</div>
+      <h2>Limitation of liability</h2>
+      <p>To the maximum extent permitted under Nigerian law, Bayuz TV shall not be liable for any indirect, incidental, special, consequential, or punitive damages arising from your use of this platform, including but not limited to:</p>
+      <ul>
+        <li>Loss of funds caused by your own donation decisions</li>
+        <li>Dissatisfaction with how a beneficiary used donated funds</li>
+        <li>Technical errors or downtime on the website or payment systems</li>
+        <li>Losses arising from fraudulent beneficiary applications that passed our verification process in good faith</li>
+        <li>Actions taken by third-party platforms (YouTube, Instagram, TikTok, Paystack) on which we depend</li>
+      </ul>
+      <p>In all cases where Bayuz TV is found to be liable, our total liability shall not exceed the amount of the donation in question or ₦50,000 (fifty thousand naira), whichever is lower.</p>
+      <p>Nothing in these terms limits our liability for death or personal injury caused by our negligence, fraud, or fraudulent misrepresentation, or any other liability that cannot be excluded by law.</p>
+    </div>
+
+    <!-- 11 -->
+    <div class="policy-section rev" id="t11">
+      <div class="section-num">11</div>
+      <h2>Refund policy</h2>
+      <p>Because donations are transferred to verified beneficiaries in genuine need, all donations are generally <strong>non-refundable</strong> once the payment has been successfully processed. This is because the funds are committed to the beneficiary from the moment of payment confirmation.</p>
+      <p>However, we will consider refund requests in the following specific circumstances:</p>
+      <ul>
+        <li><strong>Duplicate payment:</strong> Your payment was processed more than once due to a technical error</li>
+        <li><strong>Unauthorised payment:</strong> Your payment details were used without your authorisation</li>
+        <li><strong>Campaign removed for fraud:</strong> A campaign was removed because we determined it was fraudulent after your donation was made</li>
+        <li><strong>Technical failure:</strong> A technical error caused your payment to be processed but the donation was not attributed to the correct campaign</li>
+      </ul>
+      <p>To request a refund, email <a href="mailto:hello@bayuztv.com" style="color:var(--green);">hello@bayuztv.com</a> within <strong>14 days</strong> of your donation with your name, the email address used, the campaign name, and the approximate donation amount. We will investigate and respond within 5 business days.</p>
+      <div class="highlight">
+        <p><strong>Fraudulent campaigns:</strong> If a campaign is found to be fraudulent after funds have been disbursed to the beneficiary, Bayuz TV will make every effort to recover those funds and will reimburse donors. However, we cannot guarantee full recovery where funds have already been spent by the beneficiary.</p>
+      </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="policy-section rev" id="t12">
+      <div class="section-num">12</div>
+      <h2>Fraud & enforcement</h2>
+      <p>Bayuz TV takes fraud — whether by beneficiaries, donors, or third parties — extremely seriously. We maintain the right to take the following actions in response to fraud or a serious breach of these terms:</p>
+      <ul>
+        <li>Immediately suspend or remove any campaign suspected of being fraudulent</li>
+        <li>Withhold or reverse disbursement of funds where fraud is suspected</li>
+        <li>Ban any user — donor or applicant — from using our platform permanently</li>
+        <li>Report fraudulent activity to the Nigeria Police Force, the Economic and Financial Crimes Commission (EFCC), or other relevant authorities</li>
+        <li>Pursue civil legal action to recover fraudulently obtained funds</li>
+        <li>Cooperate fully with law enforcement investigations</li>
+      </ul>
+      <h3>Reporting suspected fraud</h3>
+      <p>If you suspect a campaign on our platform is fraudulent, please report it immediately by emailing <a href="mailto:hello@bayuztv.com" style="color:var(--green);">hello@bayuztv.com</a> with the subject line "Fraud Report". Include the campaign name and your reasons for concern. We will investigate within 24 hours.</p>
+      <div class="danger">
+        <p><strong>Zero tolerance:</strong> Fraudulent beneficiary applications will be reported to law enforcement. Under the Nigeria Cybercrime Act 2015, obtaining funds through false pretences online can result in imprisonment of up to 7 years.</p>
+      </div>
+    </div>
+
+    <!-- 13 -->
+    <div class="policy-section rev" id="t13">
+      <div class="section-num">13</div>
+      <h2>Third-party links & platforms</h2>
+      <p>Our website contains links to third-party platforms including YouTube, Instagram, TikTok, WhatsApp, and Paystack. When you click a campaign video thumbnail, you are redirected to the relevant social media platform to watch the video.</p>
+      <p>These third-party platforms are operated independently of Bayuz TV and have their own terms of service and privacy policies. We are not responsible for the content, availability, or conduct of any third-party platform. Your use of those platforms is governed by their own terms.</p>
+      <p>The presence of a link to a third-party platform on our website does not constitute an endorsement of that platform by Bayuz TV beyond the specific purpose of hosting or displaying our campaign content.</p>
+    </div>
+
+    <!-- 14 -->
+    <div class="policy-section rev" id="t14">
+      <div class="section-num">14</div>
+      <h2>Governing law & disputes</h2>
+      <p>These Terms of Use are governed by and construed in accordance with the laws of the <strong>Federal Republic of Nigeria</strong>, including but not limited to:</p>
+      <ul>
+        <li>The Nigeria Data Protection Act 2023</li>
+        <li>The Cybercrime (Prohibition, Prevention, etc.) Act 2015</li>
+        <li>The Consumer Protection Council Act</li>
+        <li>Any other applicable federal or state legislation</li>
+      </ul>
+      <p>Any dispute arising out of or in connection with these terms shall first be referred to good-faith negotiation between the parties. If a resolution cannot be reached within 30 days, the dispute shall be submitted to the jurisdiction of the courts of Lagos State, Nigeria.</p>
+      <p>If you are accessing this platform from outside Nigeria, you do so voluntarily and are responsible for compliance with any local laws that apply to your use.</p>
+    </div>
+
+    <!-- 15 -->
+    <div class="policy-section rev" id="t15">
+      <div class="section-num">15</div>
+      <h2>Changes to these terms</h2>
+      <p>Bayuz TV may update these Terms of Use from time to time to reflect changes in our platform, legal requirements, or business practices. When we make significant changes, we will:</p>
+      <ul>
+        <li>Update the effective date at the top of this page</li>
+        <li>Post a notice on our website for at least 30 days</li>
+        <li>Notify email newsletter subscribers of material changes</li>
+      </ul>
+      <p>Your continued use of the Bayuz TV website after updated terms are posted constitutes your acceptance of those changes. If you do not agree to an update, you should stop using the platform and may contact us to exercise any rights available to you under the previous version of the terms.</p>
+      <p>For any questions about changes to these terms, contact us at <a href="mailto:hello@bayuztv.com" style="color:var(--green);">hello@bayuztv.com</a>.</p>
+    </div>
+
+    <!-- 16 -->
+    <div class="policy-section rev" id="t16">
+      <div class="section-num">16</div>
+      <h2>Contact us</h2>
+      <p>If you have any questions about these Terms of Use, wish to report a violation, or need to discuss a specific matter, please contact us through any of the following channels:</p>
+      <ul>
+        <li><strong>Email (general):</strong> <a href="mailto:hello@bayuztv.com" style="color:var(--green);">hello@bayuztv.com</a></li>
+        <li><strong>Email (legal matters):</strong> <a href="mailto:hello@bayuztv.com" style="color:var(--green);">hello@bayuztv.com</a> — subject: "Legal Query"</li>
+        <li><strong>Email (fraud reports):</strong> <a href="mailto:hello@bayuztv.com" style="color:var(--green);">hello@bayuztv.com</a> — subject: "Fraud Report"</li>
+        <li><strong>WhatsApp:</strong> +234 800 000 0000 (Mon–Fri, 9am–6pm WAT)</li>
+        <li><strong>Contact form:</strong> <a href="contact.html" style="color:var(--green);">bayuztv.com/contact</a></li>
+        <li><strong>Address:</strong> Lagos, Nigeria</li>
+      </ul>
+      <p>We aim to respond to all legal and compliance queries within <strong>5 business days</strong>.</p>
+      <div class="highlight">
+        <p><strong>Related documents:</strong> These Terms of Use should be read together with our <a href="privacy-policy.html" style="color:var(--green-dark);">Privacy Policy</a>. Both documents together form the full legal agreement between you and Bayuz TV.</p>
+      </div>
+    </div>
+
+    <hr class="pdiv"/>
+    <p style="font-size:.8rem;color:var(--muted);line-height:1.7;">These Terms of Use apply to bayuztv.com and all Bayuz TV digital properties. They were last reviewed and updated on <strong>1 December 2025</strong>. Previous versions are available on request. Bayuz TV reserves all rights not expressly granted in these terms.</p>
+
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="flogo" href="index.html">Bayuz<em>TV</em></a>
+        <p>Connecting compassionate donors with verified people in genuine need — through the power of video storytelling.</p>
+        <div class="social-row">
+          <a class="soc-btn" href="https://www.youtube.com/@bayuztv" target="_blank" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M23 7s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.2 2.8 12 2.8 12 2.8s-4.2 0-6.8.1c-.6.1-1.9.1-3 1.3C1.3 5 1 7 1 7S.7 9.1.7 11.2v2c0 2.1.3 4.2.3 4.2s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.3 21.6 12 21.6 12 21.6s4.2 0 6.8-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.1.3-4.2v-2C23.3 9.1 23 7 23 7zM9.7 15.5V8.4l8.1 3.6-8.1 3.5z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://www.instagram.com/bayuztv/?hl=en" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://www.tiktok.com/@bayuztvs" target="_blank" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.77 1.52V6.76a4.85 4.85 0 01-1-.07z"/></svg>
+          </a>
+          <!-- Facebook -->
+          <a class="soc-btn" href="https://www.facebook.com/BayuzTvs/" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://x.com/BayuzTv?lang=en" target="_blank" aria-label="Twitter">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Campaigns</h5>
+        <a href="campaigns.html">All campaigns</a>
+        <a href="campaigns.html">Medical</a>
+        <a href="campaigns.html">Education</a>
+        <a href="campaigns.html">Shelter</a>
+        <a href="campaigns.html">Livelihood</a>
+         <a href="campaigns.html">🔴 Urgent</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="how-it-works.html">How it works</a>
+        <a href="about.html">About us</a>
+        <a href="contact.html">Contact</a>
+        <a href="how-it-works.html">Transparency report</a>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms of use</a>
+        <a href="donor-rights.html">Donor rights</a>
+        <a href="cookie-policy.html">Cookie policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Bayuz TV. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p>Payments secured by <span style="background:rgba(255,255,255,.08);padding:2px 8px;border-radius:4px;font-weight:600;color:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.1);">Paystack</span></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('ham').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+function observe(){
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  },{threshold:0.06});
+  document.querySelectorAll('.rev').forEach(el => obs.observe(el));
+}
+observe();
+
+// Active TOC highlight on scroll
+const sections = document.querySelectorAll('.policy-section');
+const tocLinks = document.querySelectorAll('.toc-list a');
+const obs2 = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      tocLinks.forEach(a => a.classList.remove('active'));
+      const link = document.querySelector(`.toc-list a[href="#${e.target.id}"]`);
+      if(link) link.classList.add('active');
+    }
+  });
+},{rootMargin:'-20% 0px -70% 0px'});
+sections.forEach(s => obs2.observe(s));
+</script>
+</body>
+</html>

@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Donor Rights – Bayuz TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Outfit',sans-serif;background:#F7F4F0;color:#1A1A2E;overflow-x:hidden;}
+:root{
+  --ink:#1A1A2E;--ink2:#3D3D55;--muted:#8888A0;
+  --bg:#F7F4F0;--bg2:#EFECE7;--white:#FFFFFF;
+  --green:#1B7A4A;--green-light:#E8F5EE;--green-mid:#2EA86A;--green-dark:#145C38;
+  --cream:#FAF8F5;--border:#E2DDD7;--r:14px;--rs:8px;
+  --red:#DC2626;--red-light:#FEF2F2;
+}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(247,244,240,0.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);height:64px;display:flex;align-items:center;padding:0 5%;}
+.nav-inner{width:100%;max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.3px;}
+.logo em{color:var(--green);font-style:normal;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{color:var(--ink2);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s;white-space:nowrap;}
+.nav-links a:hover{color:var(--green);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 22px;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.87rem;cursor:pointer;text-decoration:none;border:none;transition:transform .18s,box-shadow .18s,background .18s;white-space:nowrap;}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 3px 16px rgba(27,122,74,0.28);}
+.btn-green:hover{background:var(--green-dark);box-shadow:0 5px 22px rgba(27,122,74,0.38);transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;z-index:998;background:var(--cream);border-bottom:1px solid var(--border);padding:20px 5% 28px;flex-direction:column;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{display:block;padding:13px 0;color:var(--ink2);text-decoration:none;font-size:1rem;font-weight:500;border-bottom:1px solid var(--border);transition:color .2s;}
+.mobile-menu a:last-child{border-bottom:none;}
+.mobile-menu a:hover{color:var(--green);}
+.mobile-menu .btn-green{margin-top:16px;width:100%;justify-content:center;padding:13px;}
+
+/* HERO */
+.page-hero{
+  padding-top:64px;
+  background:var(--ink);
+  position:relative;overflow:hidden;
+  border-bottom:3px solid var(--green);
+}
+.hero-dots{
+  position:absolute;inset:0;
+  background-image:radial-gradient(rgba(27,122,74,0.12) 1.5px,transparent 1.5px);
+  background-size:28px 28px;pointer-events:none;
+}
+.hero-glow{position:absolute;width:600px;height:500px;background:radial-gradient(ellipse,rgba(27,122,74,0.15) 0%,transparent 65%);top:-100px;right:-80px;pointer-events:none;}
+.hero-inner{max-width:900px;margin:0 auto;padding:72px 5% 64px;position:relative;display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;}
+.hero-badge-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;flex-shrink:0;}
+.hero-shield{
+  width:110px;height:110px;
+  background:linear-gradient(135deg,var(--green-dark),var(--green-mid));
+  border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;
+  box-shadow:0 8px 40px rgba(27,122,74,0.4);
+  animation:shieldpulse 3s ease-in-out infinite;
+}
+@keyframes shieldpulse{0%,100%{box-shadow:0 8px 40px rgba(27,122,74,0.4);}50%{box-shadow:0 8px 60px rgba(27,122,74,0.65);}}
+.hero-badge-label{font-size:.72rem;font-weight:700;color:rgba(255,255,255,0.5);letter-spacing:.6px;text-transform:uppercase;text-align:center;}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;background:rgba(27,122,74,0.2);border:1px solid rgba(27,122,74,0.35);color:var(--green-mid);font-size:.75rem;font-weight:600;letter-spacing:.5px;padding:5px 14px;border-radius:50px;margin-bottom:18px;}
+.eyebrow::before{content:'';display:block;width:14px;height:2px;background:var(--green-mid);border-radius:2px;}
+.hero-text h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.4rem,5vw,3.6rem);font-weight:900;letter-spacing:-1px;line-height:1.1;color:#fff;margin-bottom:16px;}
+.hero-text h1 em{color:var(--green-mid);font-style:normal;}
+.hero-text p{color:rgba(255,255,255,0.65);font-size:.97rem;line-height:1.75;max-width:520px;}
+.meta-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:22px;}
+.meta-pill{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:50px;padding:5px 14px;font-size:.76rem;color:rgba(255,255,255,0.5);}
+.meta-pill strong{color:rgba(255,255,255,0.8);font-weight:600;}
+
+/* PLEDGE STRIP */
+.pledge-strip{
+  background:var(--green);
+  padding:22px 5%;
+}
+.pledge-inner{max-width:1100px;margin:0 auto;display:flex;align-items:center;gap:16px;flex-wrap:wrap;}
+.pledge-icon{font-size:1.4rem;flex-shrink:0;}
+.pledge-text{font-size:.88rem;color:#fff;line-height:1.55;}
+.pledge-text strong{font-weight:700;}
+
+/* MAIN */
+.main-wrap{max-width:1100px;margin:0 auto;padding:64px 5% 96px;display:grid;grid-template-columns:240px 1fr;gap:52px;align-items:flex-start;}
+
+/* TOC */
+.toc{position:sticky;top:84px;background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:22px 20px;}
+.toc h4{font-size:.76rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px;}
+.toc-list{list-style:none;display:flex;flex-direction:column;gap:2px;}
+.toc-list li a{display:block;padding:7px 10px;border-radius:8px;font-size:.82rem;color:var(--ink2);text-decoration:none;transition:background .18s,color .18s;line-height:1.4;}
+.toc-list li a:hover,.toc-list li a.active{background:var(--green-light);color:var(--green);}
+.toc-contact{margin-top:18px;padding-top:16px;border-top:1px solid var(--border);font-size:.78rem;color:var(--muted);line-height:1.7;}
+.toc-contact a{color:var(--green);text-decoration:none;font-weight:500;}
+.toc-contact a:hover{text-decoration:underline;}
+
+/* CONTENT */
+
+.updated-bar{display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:36px;font-size:.82rem;color:var(--muted);}
+.updated-bar svg{width:16px;height:16px;stroke:var(--green);fill:none;flex-shrink:0;}
+.updated-bar strong{color:var(--ink);}
+
+.policy-section{margin-bottom:52px;scroll-margin-top:88px;}
+.section-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--green-light);color:var(--green);font-size:.75rem;font-weight:700;margin-bottom:10px;}
+.policy-section h2{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--ink);letter-spacing:-.3px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.policy-section p{font-size:.9rem;color:var(--ink2);line-height:1.82;margin-bottom:12px;}
+.policy-section p:last-child{margin-bottom:0;}
+.policy-section ul{padding-left:0;margin:10px 0 14px;list-style:none;display:flex;flex-direction:column;gap:8px;}
+.policy-section ul li{font-size:.9rem;color:var(--ink2);line-height:1.72;display:flex;align-items:flex-start;gap:10px;}
+.policy-section ul li::before{content:'✓';display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;min-width:20px;border-radius:50%;background:var(--green-light);color:var(--green);font-size:.7rem;font-weight:700;margin-top:2px;}
+.policy-section h3{font-size:1rem;font-weight:600;color:var(--ink);margin:20px 0 10px;}
+
+/* Rights cards */
+.rights-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0;}
+.right-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r);padding:20px;
+  display:flex;align-items:flex-start;gap:14px;
+  transition:box-shadow .25s,border-color .25s,transform .25s;
+  position:relative;overflow:hidden;
+}
+.right-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--green-dark),var(--green-mid));
+  transform:scaleX(0);transform-origin:left;transition:transform .3s ease;
+}
+.right-card:hover::before{transform:scaleX(1);}
+.right-card:hover{box-shadow:0 8px 28px rgba(26,26,46,0.09);border-color:rgba(27,122,74,0.25);transform:translateY(-3px);}
+.right-card-icon{
+  width:44px;height:44px;border-radius:10px;
+  background:var(--green-light);flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:1.2rem;
+}
+.right-card-body h4{font-size:.93rem;font-weight:600;color:var(--ink);margin-bottom:5px;}
+.right-card-body p{font-size:.82rem;color:var(--muted);line-height:1.62;margin-bottom:0;}
+
+/* Commitment card */
+.commit-card{
+  background:var(--ink);border-radius:var(--r);padding:28px;
+  margin:20px 0;
+  display:flex;align-items:flex-start;gap:16px;
+}
+.commit-icon{font-size:1.6rem;flex-shrink:0;margin-top:2px;}
+.commit-body h4{font-size:.97rem;font-weight:600;color:#fff;margin-bottom:6px;}
+.commit-body p{font-size:.85rem;color:rgba(255,255,255,0.6);line-height:1.7;margin-bottom:0;}
+
+/* Boxes */
+.highlight{background:var(--green-light);border:1px solid rgba(27,122,74,0.2);border-left:3px solid var(--green);border-radius:0 10px 10px 0;padding:16px 18px;margin:16px 0;}
+.highlight p{font-size:.87rem;color:var(--green-dark);margin-bottom:0;}
+.warn{background:#FFFBEB;border:1px solid rgba(245,158,11,0.25);border-left:3px solid #F59E0B;border-radius:0 10px 10px 0;padding:16px 18px;margin:16px 0;}
+.warn p{font-size:.87rem;color:#92400E;margin-bottom:0;}
+.info{background:#EFF6FF;border:1px solid rgba(59,130,246,0.2);border-left:3px solid #3B82F6;border-radius:0 10px 10px 0;padding:16px 18px;margin:16px 0;}
+.info p{font-size:.87rem;color:#1E40AF;margin-bottom:0;}
+
+/* Steps */
+.steps-list{display:flex;flex-direction:column;gap:0;margin:16px 0;}
+.step-row{display:flex;align-items:flex-start;gap:16px;padding-bottom:24px;position:relative;}
+.step-row:not(:last-child)::before{content:'';position:absolute;left:17px;top:36px;bottom:0;width:2px;background:var(--border);}
+.step-dot{width:36px;height:36px;border-radius:50%;background:var(--green-light);border:2px solid var(--green);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:var(--green);flex-shrink:0;}
+.step-body{padding-top:4px;}
+.step-body strong{font-size:.92rem;color:var(--ink);display:block;margin-bottom:3px;}
+.step-body p{font-size:.85rem;color:var(--muted);line-height:1.65;margin-bottom:0;}
+
+/* PLEDGE SECTION (visual) */
+.pledge-section{
+  background:var(--green);border-radius:18px;
+  padding:40px;margin:32px 0;
+  position:relative;overflow:hidden;
+}
+.pledge-section::before{content:'';position:absolute;top:-60px;right:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,0.06);}
+.pledge-section::after{content:'';position:absolute;bottom:-40px;left:-40px;width:150px;height:150px;border-radius:50%;background:rgba(255,255,255,0.04);}
+.pledge-section h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#fff;margin-bottom:16px;position:relative;z-index:1;}
+.pledge-items{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1;}
+.pledge-item{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,0.1);border-radius:10px;padding:12px 16px;}
+.pledge-item-icon{font-size:1.1rem;flex-shrink:0;}
+.pledge-item p{font-size:.86rem;color:rgba(255,255,255,0.9);line-height:1.5;margin-bottom:0;}
+
+/* Divider */
+.pdiv{border:none;border-top:1px solid var(--border);margin:40px 0;}
+
+/* CTA STRIP */
+.cta-strip{background:var(--green);padding:64px 5%;text-align:center;}
+.cta-strip h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:700;color:#fff;letter-spacing:-.4px;margin-bottom:12px;}
+.cta-strip p{color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.7;max-width:480px;margin:0 auto 32px;}
+.cta-actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.btn-white{background:#fff;color:var(--green);padding:13px 30px;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:700;font-size:.9rem;text-decoration:none;display:inline-block;box-shadow:0 4px 18px rgba(0,0,0,.14);transition:box-shadow .2s,transform .18s;}
+.btn-white:hover{box-shadow:0 6px 26px rgba(0,0,0,.22);transform:translateY(-1px);}
+.btn-outline-white{background:transparent;color:#fff;padding:12px 28px;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.9rem;text-decoration:none;border:1.5px solid rgba(255,255,255,.45);display:inline-block;transition:border-color .2s,background .2s;}
+.btn-outline-white:hover{border-color:#fff;background:rgba(255,255,255,.1);}
+
+/* FOOTER */
+footer{background:var(--ink);padding:56px 5% 0;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:44px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08);}
+.flogo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#fff;text-decoration:none;letter-spacing:-.3px;display:inline-block;margin-bottom:14px;}
+.flogo em{color:#4ADE80;font-style:normal;}
+.footer-brand p{font-size:.84rem;color:rgba(255,255,255,.5);line-height:1.72;max-width:230px;margin-bottom:22px;}
+.social-row{display:flex;gap:10px;}
+.soc-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .2s,border-color .2s,transform .18s;}
+.soc-btn:hover{background:var(--green);border-color:var(--green);transform:translateY(-2px);}
+.soc-btn svg{width:15px;height:15px;fill:#fff;}
+.footer-col h5{font-size:.72rem;font-weight:600;letter-spacing:.7px;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:18px;}
+.footer-col a{display:block;color:rgba(255,255,255,.5);text-decoration:none;font-size:.84rem;margin-bottom:11px;transition:color .2s,padding-left .2s;}
+.footer-col a:hover{color:#fff;padding-left:4px;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding:20px 0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:.78rem;color:rgba(255,255,255,.35);}
+.footer-bottom-links{display:flex;gap:20px;}
+.footer-bottom-links a{font-size:.78rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;}
+.footer-bottom-links a:hover{color:rgba(255,255,255,.7);}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease;}
+.rev.in{opacity:1;transform:none;}
+.rev-left{opacity:0;transform:translateX(-22px);transition:opacity .6s ease,transform .6s ease;}
+.rev-left.in{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:960px){
+  .hero-inner{grid-template-columns:1fr;}
+  .hero-badge-wrap{display:none;}
+  .rights-grid{grid-template-columns:1fr;}
+  .main-wrap{grid-template-columns:1fr;}
+  .toc{position:static;margin-bottom:8px;}
+  .toc-list{display:grid;grid-template-columns:repeat(2,1fr);}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .footer-top>div:first-child{grid-column:1/-1;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}
+  .hamburger{display:flex;}
+  .toc-list{grid-template-columns:1fr;}
+  .pledge-inner{flex-direction:column;}
+}
+@media(max-width:520px){
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;align-items:center;text-align:center;}
+  .cta-actions{flex-direction:column;align-items:center;}
+  .btn-white,.btn-outline-white{width:100%;text-align:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">Bayuz<em>TV</em></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="campaigns.html">Campaigns</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="campaigns.html" class="btn btn-green">Donate now</a>
+    </div>
+    <button class="hamburger" id="ham" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="toggleMenu()">Home</a>
+  <a href="campaigns.html" onclick="toggleMenu()">Campaigns</a>
+  <a href="how-it-works.html" onclick="toggleMenu()">How it works</a>
+  <a href="about.html" onclick="toggleMenu()">About</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  <a href="campaigns.html" class="btn btn-green" onclick="toggleMenu()">Donate now</a>
+</div>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner">
+    <div class="hero-text rev">
+      <div class="eyebrow">Your protections</div>
+      <h1>Donor <em>Rights</em><br>& Protections</h1>
+      <p>At Bayuz TV, donors are not just payment sources — they are the heart of everything we do. This document sets out your rights as a donor, our commitments to you, and exactly how we protect your money, your privacy, and your trust.</p>
+      <div class="meta-row">
+        <div class="meta-pill">📅 <strong>Effective:</strong> 1 December 2025</div>
+        <div class="meta-pill">🛡️ <strong>Protected by:</strong> Nigerian law</div>
+        <div class="meta-pill">📖 <strong>Reading time:</strong> ~5 minutes</div>
+      </div>
+    </div>
+    <div class="hero-badge-wrap rev">
+      <div class="hero-shield">🛡️</div>
+      <div class="hero-badge-label">Donor<br>Protected</div>
+    </div>
+  </div>
+</div>
+
+<!-- PLEDGE STRIP -->
+<div class="pledge-strip">
+  <div class="pledge-inner">
+    <div class="pledge-icon">🤲</div>
+    <div class="pledge-text"><strong>Bayuz TV Pledge:</strong> We will never take a platform fee from your donation. We will never sell your data. We will always show you exactly where your money went. If we fall short, we will make it right.</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+
+  <!-- TOC -->
+  <aside class="toc rev-left">
+    <h4>Contents</h4>
+    <ul class="toc-list">
+      <li><a href="#d1" class="active">1. Your core rights</a></li>
+      <li><a href="#d2">2. Right to know</a></li>
+      <li><a href="#d3">3. Right to privacy</a></li>
+      <li><a href="#d4">4. Right to anonymity</a></li>
+      <li><a href="#d5">5. Right to a receipt</a></li>
+      <li><a href="#d6">6. Right to see outcomes</a></li>
+      <li><a href="#d7">7. Right to a refund</a></li>
+      <li><a href="#d8">8. Right to opt out</a></li>
+      <li><a href="#d9">9. Right to report concerns</a></li>
+      <li><a href="#d10">10. Right to ask questions</a></li>
+      <li><a href="#d11">11. Our commitments</a></li>
+      <li><a href="#d12">12. How to enforce rights</a></li>
+    </ul>
+    <div class="toc-contact">
+      Donor support:<br>
+      <a href="mailto:hello@bayuztv.com">hello@bayuztv.com</a><br><br>
+      <a href="contact.html">Contact form →</a>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="policy-content">
+
+    <div class="updated-bar rev">
+      <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      This Donor Rights document was last updated on <strong>&nbsp;1 December 2025.</strong> Questions? <a href="mailto:hello@bayuztv.com" style="color:var(--green);">hello@bayuztv.com</a>
+    </div>
+
+    <!-- 1 -->
+    <div class="policy-section rev" id="d1">
+      <div class="section-num">1</div>
+      <h2>Your core rights as a donor</h2>
+      <p>Every person who donates on the Bayuz TV platform — regardless of how much they give — has the following fundamental rights. These are not aspirations. They are commitments we are legally and morally bound to honour.</p>
+
+      <div class="rights-grid">
+        <div class="right-card">
+          <div class="right-card-icon">🔍</div>
+          <div class="right-card-body">
+            <h4>The right to know</h4>
+            <p>You have the right to know exactly who you are donating to and how your money will be used before you give.</p>
+          </div>
+        </div>
+        <div class="right-card">
+          <div class="right-card-icon">🔒</div>
+          <div class="right-card-body">
+            <h4>The right to privacy</h4>
+            <p>Your personal details will never be sold, shared without consent, or used for purposes beyond delivering our service.</p>
+          </div>
+        </div>
+        <div class="right-card">
+          <div class="right-card-icon">🎭</div>
+          <div class="right-card-body">
+            <h4>The right to anonymity</h4>
+            <p>You may choose to donate without your name being publicly displayed, and we will always respect that choice.</p>
+          </div>
+        </div>
+        <div class="right-card">
+          <div class="right-card-icon">🧾</div>
+          <div class="right-card-body">
+            <h4>The right to a receipt</h4>
+            <p>Every donation, no matter the size, comes with a written confirmation and receipt sent to your email address.</p>
+          </div>
+        </div>
+        <div class="right-card">
+          <div class="right-card-icon">📊</div>
+          <div class="right-card-body">
+            <h4>The right to see outcomes</h4>
+            <p>You have the right to see how every campaign concluded and how disbursed funds were used by the beneficiary.</p>
+          </div>
+        </div>
+        <div class="right-card">
+          <div class="right-card-icon">💰</div>
+          <div class="right-card-body">
+            <h4>The right to a refund</h4>
+            <p>In defined circumstances — including fraud or unauthorised payment — you have the right to a full refund.</p>
+          </div>
+        </div>
+        <div class="right-card">
+          <div class="right-card-icon">📭</div>
+          <div class="right-card-body">
+            <h4>The right to opt out</h4>
+            <p>You may unsubscribe from all Bayuz TV communications at any time with no penalty or consequence.</p>
+          </div>
+        </div>
+        <div class="right-card">
+          <div class="right-card-icon">🗣️</div>
+          <div class="right-card-body">
+            <h4>The right to be heard</h4>
+            <p>You have the right to raise concerns, ask questions, and receive honest, timely responses from our team.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="policy-section rev" id="d2">
+      <div class="section-num">2</div>
+      <h2>The right to know — before and after you give</h2>
+      <p>Before you donate to any campaign on Bayuz TV, you have the right to access all of the following information clearly and without barriers:</p>
+      <ul>
+        <li>The full name of the beneficiary and their location (state/city)</li>
+        <li>A detailed description of their situation and why they need help</li>
+        <li>The exact amount being raised and what the funds will be used for</li>
+        <li>How much has already been raised and the percentage progress toward the goal</li>
+        <li>The date the campaign was posted and whether it is marked as urgent</li>
+        <li>A link to the beneficiary's video on social media so you can hear their story directly</li>
+        <li>That Bayuz TV has verified this case before publishing it</li>
+      </ul>
+      <p>After your donation is made and after the campaign concludes, you also have the right to:</p>
+      <ul>
+        <li>See a public record of how much was raised in total for the campaign</li>
+        <li>View the disbursement update confirming that funds were transferred</li>
+        <li>Watch any post-campaign update video showing how the money helped</li>
+        <li>Request a detailed breakdown of a specific campaign's financials by emailing us</li>
+      </ul>
+      <div class="highlight">
+        <p><strong>Transparency is not optional for us.</strong> We publish disbursement records publicly for every completed campaign. If you cannot find the information you are looking for, email <a href="mailto:hello@bayuztv.com" style="color:var(--green-dark);">hello@bayuztv.com</a> and we will provide it within 5 business days.</p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="policy-section rev" id="d3">
+      <div class="section-num">3</div>
+      <h2>The right to privacy</h2>
+      <p>Your personal data belongs to you. By donating on Bayuz TV, you share certain information with us — your name, email address, and payment details — and you have the right to expect us to treat it with the highest level of care.</p>
+      <ul>
+        <li>Your personal data is never sold to third parties under any circumstances</li>
+        <li>Your data is never used for advertising or passed to marketing companies</li>
+        <li>Your donation amount is never publicly disclosed or attributed to you individually</li>
+        <li>Your email address is only used to send your receipt, campaign updates you have opted into, and direct replies to your enquiries</li>
+        <li>Payment details are processed entirely by Paystack — Bayuz TV never sees your card number or bank credentials</li>
+        <li>You may request a full copy of all personal data we hold about you at any time</li>
+        <li>You may request deletion of your data, subject to legal retention obligations</li>
+      </ul>
+      <p>For full details on how we collect and use your data, read our <a href="privacy-policy.html" style="color:var(--green);">Privacy Policy</a>.</p>
+    </div>
+
+    <!-- 4 -->
+    <div class="policy-section rev" id="d4">
+      <div class="section-num">4</div>
+      <h2>The right to donate anonymously</h2>
+      <p>You have the absolute right to donate without your name being shared with anyone — including the beneficiary, other donors, and the general public. Bayuz TV will always respect an anonymous donation.</p>
+      <p>When you choose to donate anonymously:</p>
+      <ul>
+        <li>Your name will not appear on the campaign page or any public-facing record</li>
+        <li>The beneficiary will not be told your name</li>
+        <li>Your donation will still be fully processed and counted toward the campaign total</li>
+        <li>You will still receive a private receipt by email confirming your donation</li>
+        <li>Our internal records will still contain your information for fraud prevention and accounting purposes — but these are never shared publicly</li>
+      </ul>
+      <div class="info">
+        <p><strong>Anonymous by default:</strong> Bayuz TV does not display individual donor names on any campaign page. The default is always privacy. Only aggregate totals (e.g. "₦840,000 raised") are shown publicly.</p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="policy-section rev" id="d5">
+      <div class="section-num">5</div>
+      <h2>The right to a receipt</h2>
+      <p>Every successful donation — regardless of the amount — entitles you to a written receipt. This receipt will be sent automatically to the email address you provided within a few minutes of your payment being confirmed.</p>
+      <p>Your receipt will include:</p>
+      <ul>
+        <li>Your name (or "Anonymous Donor" if you chose to donate anonymously)</li>
+        <li>The exact amount donated in Nigerian Naira</li>
+        <li>The name of the campaign you donated to</li>
+        <li>The date and time of the transaction</li>
+        <li>A unique transaction reference number</li>
+        <li>Confirmation that the payment was processed by Paystack</li>
+      </ul>
+      <p>If you do not receive your receipt within 30 minutes of donating, please check your spam or junk folder. If it is not there, contact us at <a href="mailto:hello@bayuztv.com" style="color:var(--green);">hello@bayuztv.com</a> with your name and the approximate donation amount and we will resend it.</p>
+      <div class="highlight">
+        <p><strong>Keep your receipt.</strong> It is your official record of giving and may be useful for personal financial records or queries.</p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="policy-section rev" id="d6">
+      <div class="section-num">6</div>
+      <h2>The right to see outcomes</h2>
+      <p>One of the most important rights you have as a Bayuz TV donor is the right to know that your money actually made a difference. We take this seriously.</p>
+      <p>For every campaign that reaches its goal and disburses funds, Bayuz TV commits to:</p>
+      <ul>
+        <li>Publishing a disbursement confirmation on the campaign page showing the amount transferred and the date</li>
+        <li>Posting an update video on our social media channels showing the beneficiary receiving or using the funds</li>
+        <li>Marking the campaign as "Completed" on this website once funds are fully disbursed</li>
+        <li>Providing a written financial summary of the campaign on request</li>
+      </ul>
+      <p>For campaigns that do not reach their goal within the campaign period:</p>
+      <ul>
+        <li>All funds raised so far are still disbursed to the beneficiary — no money is held back</li>
+        <li>A final update will be published explaining the outcome</li>
+        <li>Donors who wish to know the outcome of a specific campaign may contact us at any time</li>
+      </ul>
+    </div>
+
+    <!-- 7 -->
+    <div class="policy-section rev" id="d7">
+      <div class="section-num">7</div>
+      <h2>The right to a refund</h2>
+      <p>Because donations go directly to people in genuine need, they are generally non-refundable once processed. However, you have the right to request a refund in the following situations:</p>
+      <ul>
+        <li><strong>Duplicate payment:</strong> Your payment was processed more than once due to a technical error</li>
+        <li><strong>Unauthorised transaction:</strong> Your payment details were used without your knowledge or consent</li>
+        <li><strong>Confirmed fraudulent campaign:</strong> We determine that a campaign was fraudulent after your donation was made</li>
+        <li><strong>Technical error:</strong> A payment was charged but the donation was not correctly attributed to the campaign</li>
+        <li><strong>Campaign withdrawn before disbursement:</strong> A campaign is removed by Bayuz TV before funds are disbursed and you request a refund within 14 days</li>
+      </ul>
+
+      <h3>How to request a refund</h3>
+      <div class="steps-list">
+        <div class="step-row">
+          <div class="step-dot">1</div>
+          <div class="step-body">
+            <strong>Email us within 14 days</strong>
+            <p>Send your request to <a href="mailto:hello@bayuztv.com" style="color:var(--green);">hello@bayuztv.com</a> with the subject line "Refund Request"</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-dot">2</div>
+          <div class="step-body">
+            <strong>Include your details</strong>
+            <p>Provide your name, the email used to donate, the campaign name, approximate amount, and reason for the refund request</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-dot">3</div>
+          <div class="step-body">
+            <strong>We investigate</strong>
+            <p>Our team will review your request and respond within 5 business days</p>
+          </div>
+        </div>
+        <div class="step-row">
+          <div class="step-dot">4</div>
+          <div class="step-body">
+            <strong>Refund issued</strong>
+            <p>If approved, your refund is processed back to the original payment method within 7–10 business days via Paystack</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="policy-section rev" id="d8">
+      <div class="section-num">8</div>
+      <h2>The right to opt out of communications</h2>
+      <p>You are in full control of how Bayuz TV communicates with you. You have the right to opt out of any or all of the following at any time, with no penalty:</p>
+      <ul>
+        <li>Campaign update emails — new campaigns going live, urgent cases</li>
+        <li>Newsletter and impact reports</li>
+        <li>Outcome notifications for campaigns you donated to</li>
+        <li>Any other marketing or informational emails from Bayuz TV</li>
+      </ul>
+      <p>You can opt out by:</p>
+      <ul>
+        <li>Clicking the "Unsubscribe" link at the bottom of any email we send</li>
+        <li>Emailing us at <a href="mailto:hello@bayuztv.com" style="color:var(--green);">hello@bayuztv.com</a> with the subject "Unsubscribe"</li>
+        <li>Contacting us via the <a href="contact.html" style="color:var(--green);">Contact page</a></li>
+      </ul>
+      <p>Opting out of marketing emails does not affect transactional emails — you will still receive receipts for donations you make, as these are part of the service you have used.</p>
+    </div>
+
+    <!-- 9 -->
+    <div class="policy-section rev" id="d9">
+      <div class="section-num">9</div>
+      <h2>The right to report concerns</h2>
+      <p>If you have a concern about any campaign, a donation, or the conduct of Bayuz TV, you have the right to raise it and receive a timely, honest response. We treat every concern seriously.</p>
+      <p>You may report any of the following:</p>
+      <ul>
+        <li>A campaign you believe may be fraudulent or exaggerated</li>
+        <li>A payment issue or discrepancy in your donation record</li>
+        <li>A missing receipt or missing campaign outcome update</li>
+        <li>Concerns about how your personal data has been handled</li>
+        <li>Conduct by Bayuz TV team members that you found inappropriate or unsatisfactory</li>
+        <li>Any other matter related to the Bayuz TV platform or your donor experience</li>
+      </ul>
+      <p>To report a concern, contact us at <a href="mailto:hello@bayuztv.com" style="color:var(--green);">hello@bayuztv.com</a> or use our <a href="contact.html" style="color:var(--green);">Contact form</a>. We respond to all concerns within <strong>48 hours</strong> on weekdays.</p>
+      <div class="warn">
+        <p><strong>Fraud reports are treated as urgent.</strong> If you suspect an active campaign is fraudulent, email us immediately. We will investigate within 24 hours and suspend the campaign if necessary to protect donors.</p>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="policy-section rev" id="d10">
+      <div class="section-num">10</div>
+      <h2>The right to ask questions</h2>
+      <p>You have the right to ask Bayuz TV any question about a campaign, your donation, our processes, or how we operate — and to receive a clear, honest answer. We will never dismiss or ignore a good-faith question from a donor.</p>
+      <p>Questions you are welcome to ask include:</p>
+      <ul>
+        <li>How was this campaign verified? What documents did you check?</li>
+        <li>Has this campaign's funds been disbursed yet?</li>
+        <li>Can I see evidence that the beneficiary received the money?</li>
+        <li>How much of my donation actually reached the person?</li>
+        <li>Can I get a full financial breakdown of a specific campaign?</li>
+        <li>How do I know Bayuz TV itself is not fraudulent?</li>
+        <li>What happens to unclaimed or partially raised campaign funds?</li>
+      </ul>
+      <p>All of these questions deserve honest answers and we will provide them. Contact us at <a href="mailto:hello@bayuztv.com" style="color:var(--green);">hello@bayuztv.com</a> or via our <a href="contact.html" style="color:var(--green);">Contact page</a>.</p>
+    </div>
+
+    <!-- 11 -->
+    <div class="policy-section rev" id="d11">
+      <div class="section-num">11</div>
+      <h2>Our commitments to every donor</h2>
+      <p>In addition to the rights listed above, Bayuz TV makes the following voluntary commitments to every person who donates on our platform:</p>
+
+      <div class="pledge-section">
+        <h3>The Bayuz TV Donor Pledge</h3>
+        <div class="pledge-items">
+          <div class="pledge-item">
+            <div class="pledge-item-icon">💚</div>
+            <p><strong>Zero platform fees.</strong> We will never take a cut of your donation. Every naira you give, minus Paystack's payment processing fee, reaches the beneficiary.</p>
+          </div>
+          <div class="pledge-item">
+            <div class="pledge-item-icon">✅</div>
+            <p><strong>Verified campaigns only.</strong> We will never publish a campaign without first verifying the person's identity and the authenticity of their situation to the best of our ability.</p>
+          </div>
+          <div class="pledge-item">
+            <div class="pledge-item-icon">📢</div>
+            <p><strong>Public accountability.</strong> We will always post a disbursement record and outcome update for every campaign that receives donations. No campaign closes silently.</p>
+          </div>
+          <div class="pledge-item">
+            <div class="pledge-item-icon">🔒</div>
+            <p><strong>Data protection.</strong> We will never sell your data, use it for advertising, or share it with parties not directly involved in delivering our service.</p>
+          </div>
+          <div class="pledge-item">
+            <div class="pledge-item-icon">⚡</div>
+            <p><strong>Fast response.</strong> We will respond to all donor support queries within 48 hours on weekdays, and fraud reports within 24 hours.</p>
+          </div>
+          <div class="pledge-item">
+            <div class="pledge-item-icon">🤝</div>
+            <p><strong>Treat you with respect.</strong> Every donor — no matter the donation size — will be treated with gratitude, honesty, and respect at all times.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12 -->
+    <div class="policy-section rev" id="d12">
+      <div class="section-num">12</div>
+      <h2>How to enforce your rights</h2>
+      <p>If you feel that Bayuz TV has not honoured any of the rights described in this document, here is what you should do:</p>
+      <h3>Step 1 — Contact us directly</h3>
+      <p>Email <a href="mailto:hello@bayuztv.com" style="color:var(--green);">hello@bayuztv.com</a> describing which right you believe has been violated and what outcome you are seeking. We will investigate and respond within 5 business days.</p>
+      <h3>Step 2 — Escalate within Bayuz TV</h3>
+      <p>If you are not satisfied with the initial response, reply to the same email thread requesting escalation to our senior management. Senior management will review your case and respond within a further 5 business days.</p>
+      <h3>Step 3 — External escalation</h3>
+      <p>If you remain unsatisfied after exhausting our internal process, you have the right to escalate your complaint to:</p>
+      <ul>
+        <li><strong>Nigeria Data Protection Commission (NDPC)</strong> for data and privacy violations — <a href="https://ndpc.gov.ng" target="_blank" style="color:var(--green);">ndpc.gov.ng</a></li>
+        <li><strong>Consumer Protection Council of Nigeria</strong> for consumer rights issues — <a href="https://cpcon.gov.ng" target="_blank" style="color:var(--green);">cpcon.gov.ng</a></li>
+        <li><strong>Your bank or card provider</strong> to dispute a transaction if you believe your payment was processed fraudulently</li>
+        <li><strong>Paystack dispute resolution</strong> for payment-related issues at <a href="https://paystack.com" target="_blank" style="color:var(--green);">paystack.com</a></li>
+      </ul>
+      <div class="highlight">
+        <p><strong>We want to fix it.</strong> In the vast majority of cases, issues are resolved quickly when donors contact us directly. Please reach out — we genuinely want every donor to have a positive experience with Bayuz TV.</p>
+      </div>
+      <div class="commit-card">
+        <div class="commit-icon">📬</div>
+        <div class="commit-body">
+          <h4>Donor support contact</h4>
+          <p>Email: <a href="mailto:hello@bayuztv.com" style="color:var(--green-mid);">hello@bayuztv.com</a> &nbsp;·&nbsp; WhatsApp: +234 800 000 0000 &nbsp;·&nbsp; Mon–Fri, 9am–6pm WAT &nbsp;·&nbsp; <a href="contact.html" style="color:var(--green-mid);">Contact form</a></p>
+        </div>
+      </div>
+
+      <hr class="pdiv"/>
+      <p style="font-size:.8rem;color:var(--muted);line-height:1.7;">This Donor Rights document was last updated on <strong>1 December 2025</strong>. It forms part of the legal framework governing your use of bayuztv.com, alongside our <a href="privacy-policy.html" style="color:var(--green);">Privacy Policy</a> and <a href="terms-of-use.html" style="color:var(--green);">Terms of Use</a>. Bayuz TV reserves the right to update this document with reasonable notice.</p>
+    </div>
+
+  </div>
+</div>
+
+<!-- CTA STRIP -->
+<div class="cta-strip">
+  <h2>Ready to make a protected donation?</h2>
+  <p>Browse verified campaigns, watch their stories, and give with complete confidence that your rights are protected every step of the way.</p>
+  <div class="cta-actions">
+    <a class="btn-white" href="campaigns.html">See all campaigns</a>
+    <a class="btn-outline-white" href="contact.html">Contact donor support</a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="flogo" href="index.html">Bayuz<em>TV</em></a>
+        <p>Connecting compassionate donors with verified people in genuine need — through the power of video storytelling.</p>
+        <div class="social-row">
+          <a class="soc-btn" href="https://www.youtube.com/@bayuztv" target="_blank" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M23 7s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.2 2.8 12 2.8 12 2.8s-4.2 0-6.8.1c-.6.1-1.9.1-3 1.3C1.3 5 1 7 1 7S.7 9.1.7 11.2v2c0 2.1.3 4.2.3 4.2s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.3 21.6 12 21.6 12 21.6s4.2 0 6.8-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.1.3-4.2v-2C23.3 9.1 23 7 23 7zM9.7 15.5V8.4l8.1 3.6-8.1 3.5z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://www.instagram.com/bayuztv/?hl=en" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://www.tiktok.com/@bayuztvs" target="_blank" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.77 1.52V6.76a4.85 4.85 0 01-1-.07z"/></svg>
+          </a>
+          <!-- Facebook -->
+          <a class="soc-btn" href="https://www.facebook.com/BayuzTvs/" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://x.com/BayuzTv?lang=en" target="_blank" aria-label="Twitter">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Campaigns</h5>
+        <a href="campaigns.html">All campaigns</a>
+        <a href="campaigns.html">Medical</a>
+        <a href="campaigns.html">Education</a>
+        <a href="campaigns.html">Shelter</a>
+        <a href="campaigns.html">Livelihood</a>
+         <a href="campaigns.html">🔴 Urgent</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="how-it-works.html">How it works</a>
+        <a href="about.html">About us</a>
+        <a href="contact.html">Contact</a>
+        <a href="how-it-works.html">Transparency report</a>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms of use</a>
+        <a href="donor-rights.html">Donor rights</a>
+        <a href="cookie-policy.html">Cookie policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Bayuz TV. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p>Payments secured by <span style="background:rgba(255,255,255,.08);padding:2px 8px;border-radius:4px;font-weight:600;color:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.1);">Paystack</span></p>
+    </div>
+  </div>
+</footer>
+
+<script>
+function toggleMenu(){
+  document.getElementById('ham').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function observe(){
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  },{threshold:0.06});
+  document.querySelectorAll('.rev,.rev-left').forEach(el => obs.observe(el));
+}
+observe();
+const sections = document.querySelectorAll('.policy-section');
+const tocLinks = document.querySelectorAll('.toc-list a');
+const obs2 = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      tocLinks.forEach(a => a.classList.remove('active'));
+      const link = document.querySelector(`.toc-list a[href="#${e.target.id}"]`);
+      if(link) link.classList.add('active');
+    }
+  });
+},{rootMargin:'-20% 0px -70% 0px'});
+sections.forEach(s => obs2.observe(s));
+</script>
+</body>
+</html>

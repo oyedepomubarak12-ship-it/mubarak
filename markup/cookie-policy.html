@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Cookie Policy – Bayuz TV</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Outfit',sans-serif;background:#F7F4F0;color:#1A1A2E;overflow-x:hidden;}
+:root{
+  --ink:#1A1A2E;--ink2:#3D3D55;--muted:#8888A0;
+  --bg:#F7F4F0;--bg2:#EFECE7;--white:#FFFFFF;
+  --green:#1B7A4A;--green-light:#E8F5EE;--green-mid:#2EA86A;--green-dark:#145C38;
+  --cream:#FAF8F5;--border:#E2DDD7;--r:14px;--rs:8px;
+}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(247,244,240,0.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);height:64px;display:flex;align-items:center;padding:0 5%;}
+.nav-inner{width:100%;max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.3px;}
+.logo em{color:var(--green);font-style:normal;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{color:var(--ink2);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s;white-space:nowrap;}
+.nav-links a:hover{color:var(--green);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 22px;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.87rem;cursor:pointer;text-decoration:none;border:none;transition:transform .18s,box-shadow .18s,background .18s;white-space:nowrap;}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 3px 16px rgba(27,122,74,0.28);}
+.btn-green:hover{background:var(--green-dark);box-shadow:0 5px 22px rgba(27,122,74,0.38);transform:translateY(-1px);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;z-index:998;background:var(--cream);border-bottom:1px solid var(--border);padding:20px 5% 28px;flex-direction:column;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{display:block;padding:13px 0;color:var(--ink2);text-decoration:none;font-size:1rem;font-weight:500;border-bottom:1px solid var(--border);transition:color .2s;}
+.mobile-menu a:last-child{border-bottom:none;}
+.mobile-menu a:hover{color:var(--green);}
+.mobile-menu .btn-green{margin-top:16px;width:100%;justify-content:center;padding:13px;}
+
+/* COOKIE BANNER */
+.cookie-banner{
+  position:fixed;bottom:0;left:0;right:0;z-index:990;
+  background:var(--ink);
+  border-top:2px solid var(--green);
+  padding:18px 5%;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;
+  transform:translateY(0);
+  transition:transform .4s cubic-bezier(.4,0,.2,1);
+}
+.cookie-banner.hidden{transform:translateY(110%);}
+.cookie-text{font-size:.84rem;color:rgba(255,255,255,.75);line-height:1.55;max-width:680px;}
+.cookie-text a{color:var(--green-mid);text-decoration:none;}
+.cookie-text a:hover{text-decoration:underline;}
+.cookie-btns{display:flex;gap:10px;flex-shrink:0;flex-wrap:wrap;}
+.cbtn{padding:9px 20px;border-radius:8px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.84rem;cursor:pointer;border:none;transition:background .2s,transform .18s;}
+.cbtn:active{transform:scale(.96);}
+.cbtn-accept{background:var(--green);color:#fff;}
+.cbtn-accept:hover{background:var(--green-dark);}
+.cbtn-decline{background:rgba(255,255,255,.08);color:rgba(255,255,255,.65);border:1px solid rgba(255,255,255,.15);}
+.cbtn-decline:hover{background:rgba(255,255,255,.14);}
+
+/* HERO */
+.page-hero{padding-top:64px;background:var(--cream);border-bottom:1px solid var(--border);position:relative;overflow:hidden;}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(27,122,74,0.055) 1.5px,transparent 1.5px);background-size:30px 30px;pointer-events:none;}
+.hero-glow{position:absolute;width:500px;height:400px;background:radial-gradient(ellipse,rgba(27,122,74,0.07) 0%,transparent 70%);top:-80px;right:-60px;pointer-events:none;}
+.hero-inner{max-width:800px;margin:0 auto;padding:60px 5% 52px;position:relative;}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:.75rem;font-weight:600;letter-spacing:.6px;text-transform:uppercase;margin-bottom:14px;}
+.eyebrow::before{content:'';display:block;width:16px;height:2px;background:var(--green);border-radius:2px;}
+.hero-inner h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,4.5vw,3.4rem);font-weight:700;letter-spacing:-1px;line-height:1.1;color:var(--ink);margin-bottom:14px;}
+.hero-inner p{color:var(--ink2);font-size:.93rem;line-height:1.72;max-width:560px;}
+.meta-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:20px;}
+.meta-pill{display:inline-flex;align-items:center;gap:6px;background:var(--white);border:1px solid var(--border);border-radius:50px;padding:5px 14px;font-size:.76rem;color:var(--muted);}
+.meta-pill strong{color:var(--ink2);font-weight:600;}
+
+/* LAYOUT */
+.main-wrap{max-width:1100px;margin:0 auto;padding:60px 5% 96px;display:grid;grid-template-columns:240px 1fr;gap:52px;align-items:flex-start;}
+
+/* TOC */
+.toc{position:sticky;top:84px;background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:22px 20px;}
+.toc h4{font-size:.76rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.6px;margin-bottom:14px;}
+.toc-list{list-style:none;display:flex;flex-direction:column;gap:2px;}
+.toc-list li a{display:block;padding:7px 10px;border-radius:8px;font-size:.82rem;color:var(--ink2);text-decoration:none;transition:background .18s,color .18s;line-height:1.4;}
+.toc-list li a:hover,.toc-list li a.active{background:var(--green-light);color:var(--green);}
+.toc-contact{margin-top:18px;padding-top:16px;border-top:1px solid var(--border);font-size:.78rem;color:var(--muted);line-height:1.7;}
+.toc-contact a{color:var(--green);text-decoration:none;font-weight:500;}
+
+/* CONTENT */
+.updated-bar{display:flex;align-items:center;gap:10px;background:var(--white);border:1px solid var(--border);border-radius:10px;padding:14px 18px;margin-bottom:36px;font-size:.82rem;color:var(--muted);}
+.updated-bar svg{width:16px;height:16px;stroke:var(--green);fill:none;flex-shrink:0;}
+.updated-bar strong{color:var(--ink);}
+.policy-section{margin-bottom:52px;scroll-margin-top:88px;}
+.section-num{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;border-radius:8px;background:var(--green-light);color:var(--green);font-size:.75rem;font-weight:700;margin-bottom:10px;}
+.policy-section h2{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--ink);letter-spacing:-.3px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border);}
+.policy-section p{font-size:.9rem;color:var(--ink2);line-height:1.82;margin-bottom:12px;}
+.policy-section p:last-child{margin-bottom:0;}
+.policy-section h3{font-size:1rem;font-weight:600;color:var(--ink);margin:18px 0 8px;}
+.policy-section ul{padding-left:20px;margin:10px 0 14px;}
+.policy-section li{font-size:.9rem;color:var(--ink2);line-height:1.8;margin-bottom:6px;}
+.policy-section ul li::marker{color:var(--green);}
+
+/* Cookie type cards */
+.cookie-types{display:flex;flex-direction:column;gap:14px;margin:18px 0;}
+.cookie-type-card{
+  background:var(--white);border:1px solid var(--border);
+  border-radius:var(--r);padding:22px;
+  display:grid;grid-template-columns:auto 1fr auto;
+  align-items:flex-start;gap:16px;
+  transition:box-shadow .22s,border-color .22s;
+}
+.cookie-type-card:hover{box-shadow:0 6px 24px rgba(26,26,46,0.07);border-color:rgba(27,122,74,0.2);}
+.ct-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+.ct-body h4{font-size:.93rem;font-weight:600;color:var(--ink);margin-bottom:4px;}
+.ct-body p{font-size:.83rem;color:var(--muted);line-height:1.6;margin-bottom:6px;}
+.ct-examples{font-size:.76rem;color:var(--green);font-weight:500;}
+.ct-toggle{flex-shrink:0;display:flex;flex-direction:column;align-items:center;gap:5px;}
+.ct-toggle-label{font-size:.7rem;color:var(--muted);text-align:center;white-space:nowrap;}
+.toggle-wrap{position:relative;width:40px;height:22px;}
+.toggle-wrap input{position:absolute;opacity:0;width:100%;height:100%;cursor:pointer;margin:0;z-index:1;}
+.toggle-track{position:absolute;inset:0;background:var(--border);border-radius:50px;transition:background .2s;}
+.toggle-thumb{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,.2);}
+.toggle-wrap input:checked~.toggle-track{background:var(--green);}
+.toggle-wrap input:checked~.toggle-thumb{transform:translateX(18px);}
+.toggle-wrap input:disabled~.toggle-track{background:var(--green);opacity:.5;cursor:not-allowed;}
+.toggle-wrap input:disabled~.toggle-thumb{transform:translateX(18px);}
+
+/* Cookie table */
+.ctable{width:100%;border-collapse:collapse;margin:16px 0;font-size:.84rem;}
+.ctable th{background:var(--bg2);color:var(--ink2);font-weight:600;padding:10px 14px;text-align:left;border-bottom:1px solid var(--border);}
+.ctable td{padding:10px 14px;border-bottom:1px solid var(--border);color:var(--ink2);line-height:1.6;vertical-align:top;}
+.ctable tr:last-child td{border-bottom:none;}
+.ctable tr:hover td{background:var(--bg);}
+.badge{display:inline-block;padding:2px 8px;border-radius:4px;font-size:.68rem;font-weight:600;letter-spacing:.3px;}
+.badge-essential{background:var(--green-light);color:var(--green);}
+.badge-analytics{background:#EFF6FF;color:#1E40AF;}
+.badge-pref{background:#FEF3C7;color:#92400E;}
+
+/* Boxes */
+.highlight{background:var(--green-light);border:1px solid rgba(27,122,74,0.2);border-left:3px solid var(--green);border-radius:0 10px 10px 0;padding:16px 18px;margin:16px 0;}
+.highlight p{font-size:.87rem;color:var(--green-dark);margin-bottom:0;}
+.info{background:#EFF6FF;border:1px solid rgba(59,130,246,0.2);border-left:3px solid #3B82F6;border-radius:0 10px 10px 0;padding:16px 18px;margin:16px 0;}
+.info p{font-size:.87rem;color:#1E40AF;margin-bottom:0;}
+
+/* Save prefs button */
+.save-prefs-btn{
+  margin-top:20px;
+  background:var(--green);color:#fff;
+  padding:12px 28px;border-radius:10px;
+  font-family:'Outfit',sans-serif;font-weight:600;font-size:.9rem;
+  border:none;cursor:pointer;
+  display:inline-flex;align-items:center;gap:8px;
+  transition:background .2s,transform .18s,box-shadow .2s;
+  box-shadow:0 3px 16px rgba(27,122,74,0.28);
+}
+.save-prefs-btn:hover{background:var(--green-dark);transform:translateY(-1px);box-shadow:0 5px 22px rgba(27,122,74,0.38);}
+.save-prefs-btn:active{transform:scale(.97)!important;}
+.save-prefs-btn svg{width:15px;height:15px;stroke:#fff;fill:none;stroke-width:2.5;}
+.prefs-saved{display:none;font-size:.82rem;color:var(--green);font-weight:600;margin-top:10px;}
+.prefs-saved.show{display:block;}
+
+.pdiv{border:none;border-top:1px solid var(--border);margin:40px 0;}
+
+/* ── SHARED FOOTER ── */
+footer{background:var(--ink);padding:56px 5% 0;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:44px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08);}
+.flogo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#fff;text-decoration:none;letter-spacing:-.3px;display:inline-block;margin-bottom:14px;}
+.flogo em{color:#4ADE80;font-style:normal;}
+.footer-brand p{font-size:.84rem;color:rgba(255,255,255,.5);line-height:1.72;max-width:230px;margin-bottom:22px;}
+.social-row{display:flex;gap:10px;flex-wrap:wrap;}
+.soc-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .2s,border-color .2s,transform .18s;flex-shrink:0;}
+.soc-btn:hover{background:var(--green);border-color:var(--green);transform:translateY(-2px);}
+.soc-btn svg{width:15px;height:15px;fill:#fff;}
+.footer-col h5{font-size:.72rem;font-weight:600;letter-spacing:.7px;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:18px;}
+.footer-col a{display:block;color:rgba(255,255,255,.5);text-decoration:none;font-size:.84rem;margin-bottom:11px;transition:color .2s,padding-left .2s;}
+.footer-col a:hover{color:#fff;padding-left:4px;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding:20px 0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:.78rem;color:rgba(255,255,255,.35);}
+.footer-bottom-links{display:flex;gap:20px;flex-wrap:wrap;}
+.footer-bottom-links a{font-size:.78rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;}
+.footer-bottom-links a:hover{color:rgba(255,255,255,.7);}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease;}
+.rev.in{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .main-wrap{grid-template-columns:1fr;}
+  .toc{position:static;margin-bottom:8px;}
+  .toc-list{display:grid;grid-template-columns:repeat(2,1fr);}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .footer-top>div:first-child{grid-column:1/-1;}
+  .cookie-type-card{grid-template-columns:auto 1fr;}.ct-toggle{grid-column:2;justify-self:flex-start;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}.hamburger{display:flex;}
+  .toc-list{grid-template-columns:1fr;}
+  .cookie-banner{flex-direction:column;align-items:flex-start;}
+}
+@media(max-width:520px){
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;align-items:center;text-align:center;}
+  .ctable{font-size:.78rem;}.ctable th,.ctable td{padding:8px 10px;}
+}
+</style>
+</head>
+<body>
+
+<!-- COOKIE BANNER -->
+<div class="cookie-banner" id="cookieBanner">
+  <div class="cookie-text">
+    🍪 We use cookies to make this website work and to understand how visitors use it. Essential cookies are always on. You can choose whether to allow analytics and preference cookies. <a href="cookie-policy.html">Learn more</a>
+  </div>
+  <div class="cookie-btns">
+    <button class="cbtn cbtn-accept" onclick="acceptCookies()">Accept all</button>
+    <button class="cbtn cbtn-decline" onclick="declineCookies()">Essential only</button>
+  </div>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">Bayuz<em>TV</em></a>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="campaigns.html">Campaigns</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="campaigns.html" class="btn btn-green">Donate now</a>
+    </div>
+    <button class="hamburger" id="ham" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="toggleMenu()">Home</a>
+  <a href="campaigns.html" onclick="toggleMenu()">Campaigns</a>
+  <a href="how-it-works.html" onclick="toggleMenu()">How it works</a>
+  <a href="about.html" onclick="toggleMenu()">About</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  <a href="campaigns.html" class="btn btn-green" onclick="toggleMenu()">Donate now</a>
+</div>
+
+<!-- HERO -->
+<div class="page-hero">
+  <div class="hero-dots"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-inner rev">
+    <div class="eyebrow">Legal</div>
+    <h1>Cookie Policy</h1>
+    <p>This policy explains what cookies are, which cookies Bayuz TV uses, why we use them, and how you can manage or turn them off at any time. We keep it simple and honest.</p>
+    <div class="meta-row">
+      <div class="meta-pill">📅 <strong>Last updated:</strong> 1 December 2025</div>
+      <div class="meta-pill">🌐 <strong>Applies to:</strong> bayuztv.com</div>
+      <div class="meta-pill">📖 <strong>Reading time:</strong> ~4 minutes</div>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main-wrap">
+
+  <!-- TOC -->
+  <aside class="toc rev">
+    <h4>Contents</h4>
+    <ul class="toc-list">
+      <li><a href="#c1" class="active">1. What are cookies?</a></li>
+      <li><a href="#c2">2. How we use cookies</a></li>
+      <li><a href="#c3">3. Types of cookies</a></li>
+      <li><a href="#c4">4. Cookie details table</a></li>
+      <li><a href="#c5">5. Manage your preferences</a></li>
+      <li><a href="#c6">6. Browser controls</a></li>
+      <li><a href="#c7">7. Third-party cookies</a></li>
+      <li><a href="#c8">8. Changes to this policy</a></li>
+      <li><a href="#c9">9. Contact us</a></li>
+    </ul>
+    <div class="toc-contact">
+      Questions?<br>
+      <a href="mailto:hello@bayuztv.com">hello@bayuztv.com</a>
+    </div>
+  </aside>
+
+  <!-- CONTENT -->
+  <div class="policy-content">
+
+    <div class="updated-bar rev">
+      <svg viewBox="0 0 24 24" stroke-width="1.8"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Last updated <strong>&nbsp;1 December 2025.</strong> Questions? <a href="mailto:hello@bayuztv.com" style="color:var(--green);">hello@bayuztv.com</a>
+    </div>
+
+    <!-- 1 -->
+    <div class="policy-section rev" id="c1">
+      <div class="section-num">1</div>
+      <h2>What are cookies?</h2>
+      <p>Cookies are small text files that are placed on your device — computer, phone, or tablet — when you visit a website. They are widely used to make websites work more efficiently and to provide useful information to website owners.</p>
+      <p>Cookies do not contain personal information on their own. However, they can be linked back to you if combined with other information we hold about you. There are two main types based on how long they last:</p>
+      <ul>
+        <li><strong>Session cookies</strong> — These exist only while your browser is open. They are automatically deleted when you close your browser or tab. They are used to keep you logged in or to remember what you were doing while browsing.</li>
+        <li><strong>Persistent cookies</strong> — These remain on your device after you close your browser, for a set period of time (e.g. 30 days, 1 year). They are used to remember your preferences across multiple visits.</li>
+      </ul>
+      <div class="highlight">
+        <p><strong>Plain English:</strong> Cookies are like a small sticky note your browser keeps so the website can remember you or your settings when you come back. Most are harmless and helpful.</p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="policy-section rev" id="c2">
+      <div class="section-num">2</div>
+      <h2>How Bayuz TV uses cookies</h2>
+      <p>Bayuz TV uses cookies only for the following purposes:</p>
+      <ul>
+        <li>To make the website function properly (e.g. keeping your donation session active)</li>
+        <li>To protect against fraud and security threats</li>
+        <li>To understand which pages and campaigns are visited most, so we can improve the site</li>
+        <li>To remember your preferences such as which campaign filter you last used</li>
+      </ul>
+      <p>We do <strong>not</strong> use cookies for:</p>
+      <ul>
+        <li>Advertising or ad-targeting of any kind</li>
+        <li>Selling or sharing your browsing behaviour with third parties</li>
+        <li>Tracking you across other websites you visit</li>
+        <li>Building a personal profile for commercial purposes</li>
+      </ul>
+      <div class="info">
+        <p><strong>No advertising cookies, ever.</strong> Bayuz TV does not use Facebook Pixel, Google Ads, or any other advertising tracking technology. The only third-party cookies on this site come from Paystack (payment processing) and our anonymous analytics tool.</p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="policy-section rev" id="c3">
+      <div class="section-num">3</div>
+      <h2>Types of cookies we use</h2>
+      <p>We use three categories of cookies. You can control analytics and preference cookies — but essential cookies cannot be turned off as the site will not work without them.</p>
+
+      <div class="cookie-types">
+        <!-- Essential -->
+        <div class="cookie-type-card">
+          <div class="ct-icon" style="background:#E8F5EE;">🔒</div>
+          <div class="ct-body">
+            <h4>Essential cookies <span style="font-size:.72rem;font-weight:400;color:var(--muted);">(always on)</span></h4>
+            <p>These cookies are required for the website to function. Without them, you cannot browse campaigns, make donations, or use any core features. They do not collect any personal data that could be used for tracking or advertising.</p>
+            <div class="ct-examples">Examples: session ID, CSRF security token, language preference</div>
+          </div>
+          <div class="ct-toggle">
+            <label class="toggle-wrap">
+              <input type="checkbox" checked disabled/>
+              <div class="toggle-track"></div>
+              <div class="toggle-thumb"></div>
+            </label>
+            <div class="ct-toggle-label">Always on</div>
+          </div>
+        </div>
+
+        <!-- Analytics -->
+        <div class="cookie-type-card">
+          <div class="ct-icon" style="background:#EFF6FF;">📊</div>
+          <div class="ct-body">
+            <h4>Analytics cookies <span style="font-size:.72rem;font-weight:400;color:var(--muted);">(optional)</span></h4>
+            <p>These cookies help us understand how visitors use our website — which pages are visited most, how long people stay, where they came from, and which campaigns get the most attention. All data is anonymous and aggregated; we cannot identify individual users from it.</p>
+            <div class="ct-examples">Examples: page views, session duration, referral source, campaign click-through rate</div>
+          </div>
+          <div class="ct-toggle">
+            <label class="toggle-wrap">
+              <input type="checkbox" id="analyticsToggle" checked/>
+              <div class="toggle-track"></div>
+              <div class="toggle-thumb"></div>
+            </label>
+            <div class="ct-toggle-label">Analytics</div>
+          </div>
+        </div>
+
+        <!-- Preference -->
+        <div class="cookie-type-card">
+          <div class="ct-icon" style="background:#FFFBEB;">⚙️</div>
+          <div class="ct-body">
+            <h4>Preference cookies <span style="font-size:.72rem;font-weight:400;color:var(--muted);">(optional)</span></h4>
+            <p>These cookies remember your choices and settings on our website so you do not have to re-enter them every time you visit. They make your experience smoother and more personal without collecting data for advertising purposes.</p>
+            <div class="ct-examples">Examples: last selected campaign filter, whether you dismissed the cookie banner</div>
+          </div>
+          <div class="ct-toggle">
+            <label class="toggle-wrap">
+              <input type="checkbox" id="prefToggle" checked/>
+              <div class="toggle-track"></div>
+              <div class="toggle-thumb"></div>
+            </label>
+            <div class="ct-toggle-label">Preferences</div>
+          </div>
+        </div>
+      </div>
+
+      <button class="save-prefs-btn" onclick="savePrefs()">
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+        Save my preferences
+      </button>
+      <div class="prefs-saved" id="prefsSaved">✅ Your cookie preferences have been saved.</div>
+    </div>
+
+    <!-- 4 -->
+    <div class="policy-section rev" id="c4">
+      <div class="section-num">4</div>
+      <h2>Cookie details</h2>
+      <p>Below is a full list of the cookies currently set by bayuztv.com, what they do, and how long they last.</p>
+      <table class="ctable">
+        <thead>
+          <tr>
+            <th>Cookie name</th>
+            <th>Category</th>
+            <th>Purpose</th>
+            <th>Duration</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>bayuz_session</code></td>
+            <td><span class="badge badge-essential">Essential</span></td>
+            <td>Maintains your active session while browsing or donating</td>
+            <td>Session (deleted on browser close)</td>
+          </tr>
+          <tr>
+            <td><code>bayuz_csrf</code></td>
+            <td><span class="badge badge-essential">Essential</span></td>
+            <td>Security token that protects form submissions against cross-site request forgery attacks</td>
+            <td>Session</td>
+          </tr>
+          <tr>
+            <td><code>bayuz_consent</code></td>
+            <td><span class="badge badge-essential">Essential</span></td>
+            <td>Stores your cookie consent choice so we do not show the banner on every visit</td>
+            <td>1 year</td>
+          </tr>
+          <tr>
+            <td><code>bayuz_analytics</code></td>
+            <td><span class="badge badge-analytics">Analytics</span></td>
+            <td>Tracks anonymous page visits, session duration, and traffic sources to help us improve the site</td>
+            <td>26 months</td>
+          </tr>
+          <tr>
+            <td><code>bayuz_campaign_view</code></td>
+            <td><span class="badge badge-analytics">Analytics</span></td>
+            <td>Records which campaigns were viewed to help us understand which stories resonate most with visitors</td>
+            <td>30 days</td>
+          </tr>
+          <tr>
+            <td><code>bayuz_prefs</code></td>
+            <td><span class="badge badge-pref">Preference</span></td>
+            <td>Remembers your last campaign filter selection and other UI preferences</td>
+            <td>90 days</td>
+          </tr>
+          <tr>
+            <td><code>__pstk</code> (Paystack)</td>
+            <td><span class="badge badge-essential">Essential</span></td>
+            <td>Set by Paystack to secure the payment session when you make a donation</td>
+            <td>Session</td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="highlight">
+        <p><strong>No advertising cookies.</strong> None of the cookies listed above are used for advertising, retargeting, or tracking you on other websites. We do not use Google Ads, Facebook Pixel, or any equivalent service.</p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="policy-section rev" id="c5">
+      <div class="section-num">5</div>
+      <h2>Managing your cookie preferences</h2>
+      <p>You have three ways to manage which cookies Bayuz TV sets on your device:</p>
+      <h3>Option 1 — Use the preference panel on this page</h3>
+      <p>Scroll back up to Section 3 and use the toggles to turn analytics and preference cookies on or off. Click "Save my preferences" to apply your choice. Your decision is stored in the <code>bayuz_consent</code> cookie for 1 year.</p>
+      <h3>Option 2 — Use the cookie banner</h3>
+      <p>When you first visit bayuztv.com, a cookie banner appears at the bottom of the screen. You can choose "Accept all" or "Essential only" at that point. You can change your choice at any time by clearing your cookies and revisiting the site, or by using the preference panel above.</p>
+      <h3>Option 3 — Use your browser settings</h3>
+      <p>Every major browser lets you view, manage, and delete cookies. See Section 6 for browser-specific instructions. Note that blocking all cookies (including essential ones) will prevent core website features from working properly.</p>
+      <div class="info">
+        <p><strong>Withdrawing consent is easy.</strong> You can change your cookie preferences at any time — simply come back to this page, adjust the toggles in Section 3, and save. No account or login required.</p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="policy-section rev" id="c6">
+      <div class="section-num">6</div>
+      <h2>Managing cookies in your browser</h2>
+      <p>All major browsers give you control over cookies. Below are links to the cookie management pages for the most common browsers. These will take you to external websites outside of Bayuz TV's control.</p>
+      <ul>
+        <li><strong>Google Chrome:</strong> Settings → Privacy and Security → Cookies and other site data</li>
+        <li><strong>Mozilla Firefox:</strong> Options → Privacy & Security → Cookies and Site Data</li>
+        <li><strong>Apple Safari:</strong> Preferences → Privacy → Manage Website Data</li>
+        <li><strong>Microsoft Edge:</strong> Settings → Cookies and site permissions → Manage and delete cookies</li>
+        <li><strong>Opera:</strong> Settings → Privacy & Security → Cookies</li>
+        <li><strong>Samsung Internet (Android):</strong> Settings → Privacy → Cookie Settings</li>
+      </ul>
+      <p>You can also visit <a href="https://www.aboutcookies.org" target="_blank" style="color:var(--green);">aboutcookies.org</a> for general guidance on managing cookies across all browsers and devices.</p>
+      <div class="highlight">
+        <p><strong>Important:</strong> If you delete or block essential cookies, parts of bayuztv.com — including the donation flow — may not work correctly. We recommend only blocking non-essential cookies if you have concerns.</p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="policy-section rev" id="c7">
+      <div class="section-num">7</div>
+      <h2>Third-party cookies</h2>
+      <p>Bayuz TV uses a small number of third-party services that may set their own cookies. We have no direct control over third-party cookies, but we list them here for full transparency:</p>
+      <h3>Paystack (payment processing)</h3>
+      <p>When you click "Donate now" and proceed to payment, Paystack may set cookies on your device to secure the payment session and prevent fraud. These cookies are essential for the payment process and cannot be disabled. Paystack's cookie and privacy practices are governed by their own <a href="https://paystack.com/privacy" target="_blank" style="color:var(--green);">Privacy Policy</a>.</p>
+      <h3>YouTube / Instagram / TikTok (video hosting)</h3>
+      <p>When you click a campaign video thumbnail, you are redirected to the respective social media platform to watch the video. <strong>These platforms do not set cookies on bayuztv.com itself</strong> — the redirect takes you away from our site to their platform, which has its own cookie policies.</p>
+      <p>If you return to bayuztv.com after watching a video, no cookies from those platforms are placed on our site by us. Any tracking by those platforms occurs on their own websites and is subject to their own policies.</p>
+      <div class="info">
+        <p><strong>We do not embed social media videos directly into our website.</strong> All campaign videos open externally on the platform they were posted to. This means social media platforms do not set third-party tracking cookies on bayuztv.com.</p>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="policy-section rev" id="c8">
+      <div class="section-num">8</div>
+      <h2>Changes to this cookie policy</h2>
+      <p>We may update this Cookie Policy from time to time as our technology or legal obligations change. When we make significant changes, we will:</p>
+      <ul>
+        <li>Update the "Last updated" date at the top of this page</li>
+        <li>Show the cookie consent banner again to existing visitors so they can review and confirm their preferences</li>
+        <li>Notify newsletter subscribers if the changes are material</li>
+      </ul>
+      <p>We encourage you to review this policy periodically. Continued use of our website after changes are published constitutes acceptance of the updated policy.</p>
+    </div>
+
+    <!-- 9 -->
+    <div class="policy-section rev" id="c9">
+      <div class="section-num">9</div>
+      <h2>Contact us</h2>
+      <p>If you have any questions about how we use cookies, or if you want to exercise your rights regarding any data collected through cookies, please contact us:</p>
+      <ul>
+        <li><strong>Email:</strong> <a href="mailto:hello@bayuztv.com" style="color:var(--green);">hello@bayuztv.com</a></li>
+        <li><strong>Contact form:</strong> <a href="contact.html" style="color:var(--green);">bayuztv.com/contact</a></li>
+        <li><strong>WhatsApp:</strong> +234 800 000 0000 (Mon–Fri, 9am–6pm WAT)</li>
+      </ul>
+      <p>You may also raise concerns about our data practices with the <strong>Nigeria Data Protection Commission (NDPC)</strong> at <a href="https://ndpc.gov.ng" target="_blank" style="color:var(--green);">ndpc.gov.ng</a>.</p>
+      <div class="highlight">
+        <p><strong>Related documents:</strong> This Cookie Policy should be read alongside our <a href="privacy-policy.html" style="color:var(--green-dark);">Privacy Policy</a> and <a href="terms-of-use.html" style="color:var(--green-dark);">Terms of Use</a>. Together they form our full legal framework.</p>
+      </div>
+    </div>
+
+    <hr class="pdiv"/>
+    <p style="font-size:.8rem;color:var(--muted);line-height:1.7;">This Cookie Policy applies to bayuztv.com and all Bayuz TV digital properties. Last reviewed <strong>1 December 2025</strong>.</p>
+
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════
+     SHARED FOOTER — COPY THIS BLOCK TO ALL PAGES
+     Includes Facebook, YouTube, Instagram, TikTok, Twitter
+     ═══════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+
+      <!-- Brand col -->
+      <div class="footer-brand">
+        <a class="flogo" href="index.html">Bayuz<em>TV</em></a>
+        <p>Connecting compassionate donors with verified people in genuine need — through the power of video storytelling.</p>
+        <!-- Social icons — YouTube, Instagram, TikTok, Facebook, Twitter -->
+        <div class="social-row">
+          <!-- YouTube -->
+          <a class="soc-btn" href="https://www.youtube.com/@bayuztv" target="_blank" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M23 7s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.2 2.8 12 2.8 12 2.8s-4.2 0-6.8.1c-.6.1-1.9.1-3 1.3C1.3 5 1 7 1 7S.7 9.1.7 11.2v2c0 2.1.3 4.2.3 4.2s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.3 21.6 12 21.6 12 21.6s4.2 0 6.8-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.1.3-4.2v-2C23.3 9.1 23 7 23 7zM9.7 15.5V8.4l8.1 3.6-8.1 3.5z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://www.instagram.com/bayuztv/?hl=en" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://www.tiktok.com/@bayuztvs" target="_blank" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.77 1.52V6.76a4.85 4.85 0 01-1-.07z"/></svg>
+          </a>
+          <!-- Facebook -->
+          <a class="soc-btn" href="https://www.facebook.com/BayuzTvs/" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://x.com/BayuzTv?lang=en" target="_blank" aria-label="Twitter">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Campaigns col -->
+      <div class="footer-col">
+        <h5>Campaigns</h5>
+        <a href="campaigns.html">All campaigns</a>
+        <a href="campaigns.html">Medical</a>
+        <a href="campaigns.html">Education</a>
+        <a href="campaigns.html">Shelter</a>
+        <a href="campaigns.html">Livelihood</a>
+        <a href="campaigns.html">🔴 Urgent</a>
+      </div>
+
+      <!-- Company col -->
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="how-it-works.html">How it works</a>
+        <a href="about.html">About us</a>
+        <a href="contact.html">Contact</a>
+        <a href="#">Transparency report</a>
+      </div>
+
+      <!-- Legal col -->
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="privacy-policy.html">Privacy policy</a>
+        <a href="terms-of-use.html">Terms of use</a>
+        <a href="donor-rights.html">Donor rights</a>
+        <a href="cookie-policy.html">Cookie policy</a>
+      </div>
+
+    </div>
+
+    <!-- Bottom bar -->
+    <div class="footer-bottom">
+      <p>© 2026 Bayuz TV. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="privacy-policy.html">Privacy</a>
+        <a href="terms-of-use.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p>Payments secured by <span style="background:rgba(255,255,255,.08);padding:2px 8px;border-radius:4px;font-weight:600;color:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.1);">Paystack</span></p>
+    </div>
+
+  </div>
+</footer>
+<!-- ═══════════════════════════════════════════════
+     END OF SHARED FOOTER BLOCK
+     ═══════════════════════════════════════════════ -->
+
+<script>
+function toggleMenu(){
+  document.getElementById('ham').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+
+// Cookie banner
+function acceptCookies(){
+  localStorage.setItem('bayuz_consent','all');
+  document.getElementById('cookieBanner').classList.add('hidden');
+}
+function declineCookies(){
+  localStorage.setItem('bayuz_consent','essential');
+  document.getElementById('analyticsToggle').checked = false;
+  document.getElementById('prefToggle').checked = false;
+  document.getElementById('cookieBanner').classList.add('hidden');
+}
+// Hide banner if already consented
+(function(){
+  const c = localStorage.getItem('bayuz_consent');
+  if(c) document.getElementById('cookieBanner').classList.add('hidden');
+  if(c === 'essential'){
+    document.getElementById('analyticsToggle').checked = false;
+    document.getElementById('prefToggle').checked = false;
+  }
+})();
+
+// Save preferences from toggles
+function savePrefs(){
+  const analytics = document.getElementById('analyticsToggle').checked;
+  const prefs = document.getElementById('prefToggle').checked;
+  const val = (analytics && prefs) ? 'all' : analytics ? 'analytics' : prefs ? 'prefs' : 'essential';
+  localStorage.setItem('bayuz_consent', val);
+  document.getElementById('cookieBanner').classList.add('hidden');
+  const saved = document.getElementById('prefsSaved');
+  saved.classList.add('show');
+  setTimeout(() => saved.classList.remove('show'), 3500);
+}
+
+// Scroll reveal
+function observe(){
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); }
+    });
+  },{threshold:0.06});
+  document.querySelectorAll('.rev').forEach(el => obs.observe(el));
+}
+observe();
+
+// Active TOC
+const sections = document.querySelectorAll('.policy-section');
+const tocLinks = document.querySelectorAll('.toc-list a');
+const obs2 = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if(e.isIntersecting){
+      tocLinks.forEach(a => a.classList.remove('active'));
+      const link = document.querySelector(`.toc-list a[href="#${e.target.id}"]`);
+      if(link) link.classList.add('active');
+    }
+  });
+},{rootMargin:'-20% 0px -70% 0px'});
+sections.forEach(s => obs2.observe(s));
+</script>
+</body>
+</html>

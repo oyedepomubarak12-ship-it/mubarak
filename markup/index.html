@@ -1,0 +1,722 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Bayuz TV – Give Hope</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700;900&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Outfit',sans-serif;background:#F7F4F0;color:#1A1A2E;overflow-x:hidden;}
+:root{
+  --ink:#1A1A2E;--ink2:#3D3D55;--muted:#8888A0;
+  --bg:#F7F4F0;--bg2:#EFECE7;--white:#FFFFFF;
+  --green:#1B7A4A;--green-light:#E8F5EE;--green-mid:#2EA86A;--green-dark:#145C38;
+  --cream:#FAF8F5;--border:#E2DDD7;--r:14px;--rs:8px;--red:#DC2626;
+}
+
+/* ── NAV ── */
+nav{position:fixed;top:0;left:0;right:0;z-index:999;background:rgba(247,244,240,0.94);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);height:64px;display:flex;align-items:center;padding:0 5%;}
+.nav-inner{width:100%;max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;color:var(--ink);text-decoration:none;letter-spacing:-.3px;}
+.logo em{color:var(--green);font-style:normal;}
+.nav-links{display:flex;align-items:center;gap:28px;}
+.nav-links a{color:var(--ink2);text-decoration:none;font-size:.88rem;font-weight:500;transition:color .2s;white-space:nowrap;}
+.nav-links a:hover,.nav-links a.active{color:var(--green);}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;padding:10px 22px;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:600;font-size:.87rem;cursor:pointer;text-decoration:none;border:none;transition:transform .18s,box-shadow .18s,background .18s;white-space:nowrap;}
+.btn:active{transform:scale(0.96)!important;}
+.btn-green{background:var(--green);color:#fff;box-shadow:0 3px 16px rgba(27,122,74,0.28);}
+.btn-green:hover{background:var(--green-dark);box-shadow:0 5px 22px rgba(27,122,74,0.38);transform:translateY(-1px);}
+.btn-ghost{background:transparent;color:var(--ink);border:1.5px solid var(--border);}
+.btn-ghost:hover{border-color:var(--green);color:var(--green);}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
+.hamburger span{display:block;width:22px;height:2px;background:var(--ink);border-radius:2px;transition:transform .25s,opacity .25s;}
+.hamburger.open span:nth-child(1){transform:translateY(7px) rotate(45deg);}
+.hamburger.open span:nth-child(2){opacity:0;}
+.hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
+.mobile-menu{display:none;position:fixed;top:64px;left:0;right:0;z-index:998;background:var(--cream);border-bottom:1px solid var(--border);padding:20px 5% 28px;flex-direction:column;}
+.mobile-menu.open{display:flex;}
+.mobile-menu a{display:block;padding:13px 0;color:var(--ink2);text-decoration:none;font-size:1rem;font-weight:500;border-bottom:1px solid var(--border);transition:color .2s;}
+.mobile-menu a:last-child{border-bottom:none;}
+.mobile-menu a:hover{color:var(--green);}
+.mobile-menu .btn-green{margin-top:16px;width:100%;justify-content:center;padding:13px;}
+
+/* ── HERO ── */
+.hero{
+  padding-top:64px;min-height:100svh;
+  display:flex;align-items:center;
+  background:var(--cream);position:relative;overflow:hidden;
+}
+.hero-bg-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(27,122,74,0.06) 1.5px,transparent 1.5px);background-size:30px 30px;pointer-events:none;}
+.hero-blob{position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(ellipse,rgba(27,122,74,0.08) 0%,transparent 65%);top:-200px;right:-150px;pointer-events:none;animation:blobdrift 10s ease-in-out infinite alternate;}
+@keyframes blobdrift{from{transform:translate(0,0);}to{transform:translate(-30px,30px);}}
+
+.hero-inner{width:100%;max-width:1200px;margin:0 auto;padding:72px 5% 80px;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;position:relative;}
+
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:var(--green-light);border:1px solid rgba(27,122,74,0.2);color:var(--green);font-size:.76rem;font-weight:600;letter-spacing:.4px;padding:5px 14px;border-radius:50px;margin-bottom:22px;}
+.hero-badge .dot{width:6px;height:6px;border-radius:50%;background:var(--green);animation:blink 1.5s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:.2;}}
+
+.hero-text h1{font-family:'Cormorant Garamond',serif;font-size:clamp(2.8rem,5vw,4.2rem);font-weight:900;line-height:1.08;letter-spacing:-1.5px;color:var(--ink);margin-bottom:20px;}
+.hero-text h1 em{color:var(--green);font-style:normal;}
+.hero-text p{color:var(--ink2);font-size:1rem;line-height:1.78;max-width:460px;margin-bottom:36px;}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.hero-stats{display:flex;gap:32px;flex-wrap:wrap;margin-top:44px;padding-top:36px;border-top:1px solid var(--border);}
+.stat-item .num{font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:700;color:var(--ink);line-height:1;}
+.stat-item .lbl{color:var(--muted);font-size:.8rem;margin-top:4px;}
+
+/* ── HERO FEATURED CARD (right side) ── */
+.feat-card{background:var(--white);border:1px solid var(--border);border-radius:18px;overflow:hidden;box-shadow:0 8px 40px rgba(26,26,46,0.08);}
+.feat-thumb{position:relative;aspect-ratio:16/9;background:var(--bg2);overflow:hidden;cursor:pointer;}
+.feat-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s ease;}
+.feat-card:hover .feat-thumb img{transform:scale(1.04);}
+.feat-thumb-placeholder{width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:linear-gradient(135deg,var(--bg2),var(--green-light));}
+.feat-thumb-placeholder svg{width:40px;height:40px;opacity:.3;fill:none;stroke:var(--green);stroke-width:1.5;}
+.feat-thumb-placeholder span{font-size:.8rem;color:var(--muted);}
+.feat-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.55) 0%,transparent 55%);display:flex;align-items:center;justify-content:center;}
+.feat-play{width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,0.92);display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s;}
+.feat-card:hover .feat-play{background:#fff;transform:scale(1.1);}
+.feat-play svg{width:20px;height:20px;fill:var(--green);margin-left:3px;}
+.feat-plat{position:absolute;top:10px;right:10px;background:rgba(0,0,0,0.62);backdrop-filter:blur(4px);border-radius:6px;padding:4px 10px;font-size:.68rem;font-weight:600;color:#fff;}
+.feat-urg{position:absolute;top:10px;left:10px;background:var(--red);border-radius:6px;padding:4px 10px;font-size:.68rem;font-weight:700;color:#fff;letter-spacing:.3px;text-transform:uppercase;animation:urgpulse 2s ease-in-out infinite;}
+@keyframes urgpulse{0%,100%{box-shadow:0 0 0 0 rgba(220,38,38,.45);}60%{box-shadow:0 0 0 8px rgba(220,38,38,0);}}
+.feat-body{padding:18px 20px 20px;}
+.feat-body h3{font-size:1rem;font-weight:600;color:var(--ink);margin-bottom:10px;line-height:1.44;}
+.feat-prog{height:4px;background:var(--bg2);border-radius:50px;overflow:hidden;margin-bottom:7px;}
+.feat-prog-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--green-dark),var(--green-mid));transition:width 1.3s cubic-bezier(.4,0,.2,1);}
+.feat-meta{display:flex;justify-content:space-between;font-size:.76rem;margin-bottom:14px;}
+.feat-raised{font-weight:600;color:var(--ink);}
+.feat-pct{color:var(--muted);}
+.feat-donate{width:100%;padding:12px;background:var(--green);color:#fff;border:none;border-radius:var(--rs);font-family:'Outfit',sans-serif;font-weight:600;font-size:.9rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .2s,box-shadow .2s,transform .18s;}
+.feat-donate:hover{background:var(--green-dark);box-shadow:0 6px 20px rgba(27,122,74,0.35);transform:translateY(-1px);}
+.feat-donate:active{transform:scale(0.97)!important;}
+.feat-donate svg{width:14px;height:14px;fill:#fff;}
+
+/* floating stat chip */
+.feat-chip{position:absolute;bottom:-16px;right:-16px;background:var(--white);border:1px solid var(--border);border-radius:12px;padding:12px 16px;display:flex;align-items:center;gap:10px;box-shadow:0 6px 28px rgba(26,26,46,0.1);}
+.chip-icon{width:34px;height:34px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0;}
+.chip-num{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:700;color:var(--ink);line-height:1;}
+.chip-lbl{font-size:.7rem;color:var(--muted);}
+
+/* ── SHARED ── */
+.section{padding:88px 0;}
+.section.alt{background:var(--white);}
+.section.cream{background:var(--cream);}
+.wrap{width:100%;max-width:1200px;margin:0 auto;padding:0 5%;}
+.sec-label{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:.75rem;font-weight:600;letter-spacing:.8px;text-transform:uppercase;margin-bottom:10px;}
+.sec-label::before{content:'';display:block;width:18px;height:2px;background:var(--green);border-radius:2px;}
+h2.sec-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2rem,3.5vw,2.9rem);font-weight:700;letter-spacing:-.5px;line-height:1.12;color:var(--ink);}
+.sec-sub{color:var(--ink2);font-size:.93rem;line-height:1.72;max-width:520px;}
+
+/* ── FEATURED CAMPAIGNS (homepage preview) ── */
+.campaigns-header{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:40px;}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+.ccard{background:var(--white);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;transition:box-shadow .25s,transform .25s,border-color .25s;will-change:transform;opacity:0;transform:translateY(20px);animation:fadeUp .5s ease forwards;}
+@keyframes fadeUp{to{opacity:1;transform:none;}}
+.ccard:hover{box-shadow:0 18px 52px rgba(26,26,46,0.1);transform:translateY(-5px);border-color:rgba(27,122,74,0.25);}
+.ccard-thumb{position:relative;aspect-ratio:16/9;background:var(--bg2);overflow:hidden;cursor:pointer;}
+.ccard-thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s ease;}
+.ccard:hover .ccard-thumb img{transform:scale(1.05);}
+.ccard-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,0.52) 0%,rgba(0,0,0,0.04) 55%,transparent 100%);display:flex;align-items:center;justify-content:center;}
+.cplay{width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,0.93);display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s;}
+.ccard:hover .cplay{background:#fff;transform:scale(1.1);}
+.cplay svg{width:16px;height:16px;fill:var(--green);margin-left:2px;}
+.ccard-plat{position:absolute;top:9px;right:9px;background:rgba(0,0,0,0.62);backdrop-filter:blur(4px);border-radius:5px;padding:3px 8px;font-size:.68rem;font-weight:600;color:#fff;}
+.ccard-urg{position:absolute;top:9px;left:9px;background:var(--red);border-radius:5px;padding:3px 8px;font-size:.68rem;font-weight:700;color:#fff;letter-spacing:.3px;text-transform:uppercase;}
+.ccard-body{padding:16px 18px 20px;}
+.ccard-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:9px;gap:8px;}
+.ccat{display:inline-block;background:var(--green-light);color:var(--green);font-size:.7rem;font-weight:600;padding:3px 10px;border-radius:50px;}
+.cdate{font-size:.72rem;color:var(--muted);}
+.ccard-body h3{font-size:.95rem;font-weight:600;line-height:1.42;color:var(--ink);margin-bottom:7px;}
+.ccard-body p{font-size:.83rem;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-box-orient:vertical;overflow:hidden;margin-bottom:14px;}
+.cprog-bar{height:4px;background:var(--bg2);border-radius:50px;overflow:hidden;margin-bottom:6px;}
+.cprog-fill{height:100%;border-radius:50px;background:linear-gradient(90deg,var(--green-dark),var(--green-mid));transition:width 1.3s cubic-bezier(.4,0,.2,1);}
+.cprog-meta{display:flex;justify-content:space-between;font-size:.76rem;margin-bottom:14px;}
+.cprog-raised{font-weight:600;color:var(--ink);}
+.cprog-pct{color:var(--muted);}
+.dcta{width:100%;padding:12px;background:var(--green);color:#fff;border:none;border-radius:var(--rs);font-family:'Outfit',sans-serif;font-weight:600;font-size:.87rem;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;transition:background .2s,box-shadow .2s,transform .18s;}
+.dcta:hover{background:var(--green-dark);box-shadow:0 6px 20px rgba(27,122,74,0.35);transform:translateY(-1px);}
+.dcta:active{transform:scale(0.97)!important;}
+.dcta svg{width:14px;height:14px;fill:#fff;}
+
+/* ── HOW IT WORKS ── */
+.how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:52px;}
+.how-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:28px 22px;text-align:center;transition:box-shadow .25s,border-color .25s;}
+.how-card:hover{box-shadow:0 10px 36px rgba(26,26,46,0.08);border-color:rgba(27,122,74,0.25);}
+.how-icon{font-size:1.6rem;margin-bottom:14px;}
+.how-card h4{font-size:.95rem;font-weight:600;color:var(--ink);margin-bottom:8px;}
+.how-card p{font-size:.83rem;color:var(--muted);line-height:1.65;}
+
+/* ── TRUST STRIP ── */
+.trust-strip{background:var(--green);padding:64px 5%;}
+.trust-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:36px;flex-wrap:wrap;}
+.trust-text h2{font-family:'Cormorant Garamond',serif;font-size:clamp(1.8rem,3vw,2.4rem);font-weight:700;color:#fff;letter-spacing:-.3px;margin-bottom:8px;}
+.trust-text p{color:rgba(255,255,255,.75);font-size:.9rem;line-height:1.65;max-width:440px;}
+.btn-white{background:#fff;color:var(--green);padding:13px 30px;border-radius:50px;font-family:'Outfit',sans-serif;font-weight:700;font-size:.9rem;text-decoration:none;white-space:nowrap;display:inline-block;box-shadow:0 4px 18px rgba(0,0,0,.14);transition:box-shadow .2s,transform .18s;}
+.btn-white:hover{box-shadow:0 6px 26px rgba(0,0,0,.2);transform:translateY(-1px);}
+
+/* ── TESTIMONIALS ── */
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:48px;}
+.testi-card{background:var(--white);border:1px solid var(--border);border-radius:var(--r);padding:28px;transition:border-color .3s,box-shadow .3s;}
+.testi-card:hover{border-color:rgba(27,122,74,0.2);box-shadow:0 8px 28px rgba(26,26,46,0.07);}
+.testi-quote{font-size:.93rem;line-height:1.72;color:rgba(26,26,46,.85);margin-bottom:20px;position:relative;padding-left:20px;}
+.testi-quote::before{content:'\201C';position:absolute;left:0;top:-4px;font-family:'Cormorant Garamond',serif;font-size:2.5rem;line-height:1;color:var(--green);opacity:.55;}
+.testi-author{display:flex;align-items:center;gap:12px;}
+.testi-av{width:40px;height:40px;border-radius:50%;background:var(--green-light);display:flex;align-items:center;justify-content:center;font-size:1.1rem;border:2px solid rgba(27,122,74,.2);}
+.testi-name{font-weight:600;font-size:.88rem;color:var(--ink);}
+.testi-loc{font-size:.76rem;color:var(--muted);}
+
+/* ── FOOTER ── */
+footer{background:var(--ink);padding:56px 5% 0;}
+.footer-inner{max-width:1200px;margin:0 auto;}
+.footer-top{display:grid;grid-template-columns:1.8fr 1fr 1fr 1fr;gap:44px;padding-bottom:48px;border-bottom:1px solid rgba(255,255,255,.08);}
+.flogo{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:#fff;text-decoration:none;letter-spacing:-.3px;display:inline-block;margin-bottom:14px;}
+.flogo em{color:#4ADE80;font-style:normal;}
+.footer-brand p{font-size:.84rem;color:rgba(255,255,255,.5);line-height:1.72;max-width:230px;margin-bottom:22px;}
+.social-row{display:flex;gap:10px;flex-wrap:wrap;}
+.soc-btn{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);display:flex;align-items:center;justify-content:center;text-decoration:none;transition:background .2s,border-color .2s,transform .18s;flex-shrink:0;}
+.soc-btn:hover{background:var(--green);border-color:var(--green);transform:translateY(-2px);}
+.soc-btn svg{width:15px;height:15px;fill:#fff;}
+.footer-col h5{font-size:.72rem;font-weight:600;letter-spacing:.7px;text-transform:uppercase;color:rgba(255,255,255,.28);margin-bottom:18px;}
+.footer-col a{display:block;color:rgba(255,255,255,.5);text-decoration:none;font-size:.84rem;margin-bottom:11px;transition:color .2s,padding-left .2s;}
+.footer-col a:hover{color:#fff;padding-left:4px;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.07);padding:20px 0 24px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+.footer-bottom p{font-size:.78rem;color:rgba(255,255,255,.35);}
+.footer-bottom-links{display:flex;gap:20px;flex-wrap:wrap;}
+.footer-bottom-links a{font-size:.78rem;color:rgba(255,255,255,.35);text-decoration:none;transition:color .2s;}
+.footer-bottom-links a:hover{color:rgba(255,255,255,.7);}
+
+/* ── DONATE MODAL ── */
+.overlay{position:fixed;inset:0;z-index:1000;background:rgba(26,26,46,0.48);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);display:none;align-items:center;justify-content:center;padding:16px;}
+.overlay.open{display:flex;}
+.modal{background:var(--white);border-radius:20px;width:100%;max-width:420px;padding:32px;position:relative;max-height:90svh;overflow-y:auto;animation:mIn .3s cubic-bezier(.34,1.4,.64,1) both;}
+@keyframes mIn{from{opacity:0;transform:scale(.9) translateY(14px);}to{opacity:1;transform:none;}}
+.modal-x{position:absolute;top:14px;right:14px;background:var(--bg2);border:none;width:30px;height:30px;border-radius:50%;cursor:pointer;font-size:1rem;color:var(--ink2);display:flex;align-items:center;justify-content:center;transition:background .2s;}
+.modal-x:hover{background:var(--border);}
+.modal h3{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--ink);margin-bottom:4px;}
+.modal-sub{color:var(--muted);font-size:.85rem;margin-bottom:22px;}
+.modal-who{display:flex;align-items:center;gap:12px;background:var(--green-light);border:1px solid rgba(27,122,74,.2);border-radius:10px;padding:12px 14px;margin-bottom:22px;}
+.modal-who-av{width:40px;height:40px;border-radius:50%;background:rgba(27,122,74,.15);display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0;}
+.modal-who-name{font-weight:600;font-size:.9rem;color:var(--ink);}
+.modal-who-cat{font-size:.76rem;color:var(--green);margin-top:2px;}
+.amounts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px;}
+.achip{padding:11px 6px;border-radius:8px;text-align:center;cursor:pointer;border:1.5px solid var(--border);background:var(--bg);color:var(--ink2);font-weight:600;font-size:.88rem;font-family:'Outfit',sans-serif;transition:border-color .18s,background .18s,color .18s;}
+.achip.on,.achip:hover{border-color:var(--green);background:var(--green-light);color:var(--green);}
+.minput{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:8px;background:var(--bg);color:var(--ink);font-family:'Outfit',sans-serif;font-size:.9rem;outline:none;margin-bottom:18px;transition:border-color .2s;}
+.minput:focus{border-color:var(--green);}
+.minput::placeholder{color:var(--muted);}
+.modal-note{font-size:.76rem;color:var(--muted);text-align:center;margin-top:12px;}
+.modal-note a{color:var(--green);text-decoration:none;}
+.toast{position:fixed;bottom:28px;left:50%;transform:translateX(-50%) translateY(70px);background:var(--ink);color:#fff;border-radius:12px;padding:13px 22px;font-size:.87rem;display:flex;align-items:center;gap:10px;z-index:2000;box-shadow:0 6px 28px rgba(0,0,0,.22);opacity:0;transition:transform .38s cubic-bezier(.34,1.4,.64,1),opacity .38s;white-space:nowrap;max-width:90vw;}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1;}
+
+/* REVEAL */
+.rev{opacity:0;transform:translateY(24px);transition:opacity .65s ease,transform .65s ease;}
+.rev.in{opacity:1;transform:none;}
+.rev-r{opacity:0;transform:translateX(24px);transition:opacity .65s ease,transform .65s ease;}
+.rev-r.in{opacity:1;transform:none;}
+
+/* RESPONSIVE */
+@media(max-width:1024px){
+  .hero-inner{grid-template-columns:1fr;gap:44px;}
+  .hero-visual{max-width:480px;}
+  .cgrid{grid-template-columns:repeat(2,1fr);}
+  .how-grid{grid-template-columns:repeat(2,1fr);}
+  .testi-grid{grid-template-columns:1fr 1fr;}
+  .footer-top{grid-template-columns:1fr 1fr;}
+  .footer-top>div:first-child{grid-column:1/-1;}
+}
+@media(max-width:768px){
+  .nav-links{display:none;}.hamburger{display:flex;}
+  .cgrid{grid-template-columns:1fr;}
+  .how-grid{grid-template-columns:1fr 1fr;}
+  .testi-grid{grid-template-columns:1fr;}
+  .trust-inner{flex-direction:column;text-align:center;}.trust-text p{max-width:100%;}
+  .hero-actions{flex-direction:column;}.hero-actions .btn{width:100%;justify-content:center;}
+  .feat-chip{right:-8px;bottom:-12px;}
+}
+@media(max-width:520px){
+  .how-grid{grid-template-columns:1fr;}
+  .footer-top{grid-template-columns:1fr;}
+  .footer-bottom{flex-direction:column;align-items:center;text-align:center;}
+  .amounts{grid-template-columns:repeat(2,1fr);}
+  .feat-chip{display:none;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a class="logo" href="index.html">Bayuz<em>TV</em></a>
+    <div class="nav-links">
+      <a href="index.html" class="active">Home</a>
+      <a href="campaigns.html">Campaigns</a>
+      <a href="how-it-works.html">How it works</a>
+      <a href="about.html">About</a>
+      <a href="contact.html">Contact</a>
+      <a href="campaigns.html" class="btn btn-green">Donate now</a>
+    </div>
+    <button class="hamburger" id="ham" onclick="toggleMenu()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="index.html" onclick="toggleMenu()">Home</a>
+  <a href="campaigns.html" onclick="toggleMenu()">Campaigns</a>
+  <a href="how-it-works.html" onclick="toggleMenu()">How it works</a>
+  <a href="about.html" onclick="toggleMenu()">About</a>
+  <a href="contact.html" onclick="toggleMenu()">Contact</a>
+  <a href="campaigns.html" class="btn btn-green" onclick="toggleMenu()">Donate now</a>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     HERO
+     ═══════════════════════════════════════════════════════════ -->
+<section class="hero">
+  <div class="hero-bg-dots"></div>
+  <div class="hero-blob"></div>
+  <div class="hero-inner">
+
+    <!-- Left: text -->
+    <div class="hero-text rev">
+      <div class="hero-badge"><div class="dot"></div>Real stories · Real people · Real impact</div>
+      <h1>Your donation<br>changes a <em>life</em><br>today</h1>
+      <p>Bayuz TV shares verified video stories of people in genuine need. Watch their story on social media, then come back and donate directly — every naira reaches them.</p>
+      <div class="hero-actions">
+        <a href="campaigns.html" class="btn btn-green">See all campaigns</a>
+        <a href="how-it-works.html" class="btn btn-ghost">How it works</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item"><div class="num" id="s1">0</div><div class="lbl">Lives supported</div></div>
+        <div class="stat-item"><div class="num">₦<span id="s2">0</span>M</div><div class="lbl">Total raised</div></div>
+        <div class="stat-item"><div class="num" id="s3">0</div><div class="lbl">Generous donors</div></div>
+      </div>
+    </div>
+
+    <!-- Right: featured campaign card -->
+    <div class="hero-visual rev-r" style="position:relative;">
+      <div class="feat-card" id="featCard">
+        <!-- thumbnail: if you set a thumbUrl below the image shows, else the placeholder shows -->
+        <div class="feat-thumb" id="featThumb">
+          <!-- filled by JS from HERO_CAMPAIGN below -->
+        </div>
+        <div class="feat-body">
+          <h3 id="featTitle"><!-- filled by JS --></h3>
+          <div class="feat-prog"><div class="feat-prog-fill" id="featProgFill" style="width:0%"></div></div>
+          <div class="feat-meta">
+            <span class="feat-raised" id="featRaised"></span>
+            <span class="feat-pct" id="featPct"></span>
+          </div>
+          <button class="feat-donate" id="featDonateBtn">
+            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+            Donate now
+          </button>
+        </div>
+      </div>
+      <div class="feat-chip">
+        <div class="chip-icon">💚</div>
+        <div><div class="chip-num">5,200+</div><div class="chip-lbl">Donors this month</div></div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     FEATURED CAMPAIGNS PREVIEW
+     ═══════════════════════════════════════════════════════════ -->
+<section class="section alt">
+  <div class="wrap">
+    <div class="campaigns-header rev">
+      <div>
+        <div class="sec-label">Active campaigns</div>
+        <h2 class="sec-title">People who need<br>your help today</h2>
+      </div>
+      <a href="campaigns.html" class="btn btn-ghost">View all campaigns</a>
+    </div>
+    <div class="cgrid" id="cgrid"></div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section cream">
+  <div class="wrap">
+    <div class="rev" style="text-align:center;max-width:580px;margin:0 auto 0;">
+      <div class="sec-label" style="justify-content:center;">The process</div>
+      <h2 class="sec-title">Simple, transparent,<br>and accountable</h2>
+    </div>
+    <div class="how-grid">
+      <div class="how-card rev"><div class="how-icon">📺</div><h4>Bayuz TV posts the story</h4><p>Our team verifies every case and posts a video of the person in need on our social media channels.</p></div>
+      <div class="how-card rev"><div class="how-icon">▶️</div><h4>Watch on social media</h4><p>Click any campaign video to watch the full story on YouTube, Instagram, TikTok, or Facebook.</p></div>
+      <div class="how-card rev"><div class="how-icon">💚</div><h4>Donate here</h4><p>Choose an amount and donate securely. Every naira is recorded and reaches the person directly.</p></div>
+      <div class="how-card rev"><div class="how-icon">✅</div><h4>We verify and transfer</h4><p>Funds are verified and transferred to the beneficiary. Updates are posted publicly so you can see the outcome.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUST STRIP -->
+<div class="trust-strip">
+  <div class="trust-inner">
+    <div class="trust-text">
+      <h2>Every naira is publicly tracked</h2>
+      <p>We believe in full transparency. All donations and disbursements are visible on this platform. No hidden fees.</p>
+    </div>
+    <a href="campaigns.html" class="btn-white">Start donating today</a>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="section alt">
+  <div class="wrap">
+    <div class="rev" style="text-align:center;">
+      <div class="sec-label" style="justify-content:center;">Donor stories</div>
+      <h2 class="sec-title">What our donors say</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card rev">
+        <p class="testi-quote">I saw the video on YouTube and cried. Within minutes I had donated. Bayuz TV made it so easy to actually help someone real.</p>
+        <div class="testi-author"><div class="testi-av">🧑🏾</div><div><div class="testi-name">Chukwuemeka A.</div><div class="testi-loc">Lagos, Nigeria</div></div></div>
+      </div>
+      <div class="testi-card rev">
+        <p class="testi-quote">I trust Bayuz TV because they show updates. I donated and two weeks later saw a video of the family using the money. That means everything.</p>
+        <div class="testi-author"><div class="testi-av">👩🏽</div><div><div class="testi-name">Fatimah O.</div><div class="testi-loc">Abuja, Nigeria</div></div></div>
+      </div>
+      <div class="testi-card rev">
+        <p class="testi-quote">The video format is what makes the difference. You see the person, you hear them speak. You know exactly who you are helping.</p>
+        <div class="testi-author"><div class="testi-av">👨🏿</div><div><div class="testi-name">Tunde B.</div><div class="testi-loc">Port Harcourt, Nigeria</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="flogo" href="index.html">Bayuz<em>TV</em></a>
+        <p>Connecting compassionate donors with verified people in genuine need — through the power of video storytelling.</p>
+        <div class="social-row">
+          <a class="soc-btn" href="https://www.youtube.com/@bayuztv" target="_blank" aria-label="YouTube">
+            <svg viewBox="0 0 24 24"><path d="M23 7s-.3-2-1.2-2.8c-1.1-1.2-2.4-1.2-3-1.3C16.2 2.8 12 2.8 12 2.8s-4.2 0-6.8.1c-.6.1-1.9.1-3 1.3C1.3 5 1 7 1 7S.7 9.1.7 11.2v2c0 2.1.3 4.2.3 4.2s.3 2 1.2 2.8c1.1 1.2 2.6 1.1 3.3 1.2C7.3 21.6 12 21.6 12 21.6s4.2 0 6.8-.2c.6-.1 1.9-.1 3-1.3.9-.8 1.2-2.8 1.2-2.8s.3-2.1.3-4.2v-2C23.3 9.1 23 7 23 7zM9.7 15.5V8.4l8.1 3.6-8.1 3.5z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://www.instagram.com/bayuztv/?hl=en" target="_blank" aria-label="Instagram">
+            <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://www.tiktok.com/@bayuztvs" target="_blank" aria-label="TikTok">
+            <svg viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-2.88 2.5 2.89 2.89 0 01-2.89-2.89 2.89 2.89 0 012.89-2.89c.28 0 .54.04.79.1V9.01a6.33 6.33 0 00-.79-.05 6.34 6.34 0 00-6.34 6.34 6.34 6.34 0 006.34 6.34 6.34 6.34 0 006.33-6.34V8.69a8.18 8.18 0 004.77 1.52V6.76a4.85 4.85 0 01-1-.07z"/></svg>
+          </a>
+          <!-- Facebook -->
+          <a class="soc-btn" href="https://www.facebook.com/BayuzTvs/" target="_blank" aria-label="Facebook">
+            <svg viewBox="0 0 24 24"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+          </a>
+          <a class="soc-btn" href="https://x.com/BayuzTv?lang=en" target="_blank" aria-label="Twitter">
+            <svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h5>Campaigns</h5>
+        <a href="campaigns.html">All campaigns</a>
+        <a href="campaigns.html">Medical</a>
+        <a href="campaigns.html">Education</a>
+        <a href="campaigns.html">Shelter</a>
+        <a href="campaigns.html">Livelihood</a>
+      </div>
+      <div class="footer-col">
+        <h5>Company</h5>
+        <a href="how-it-works.html">How it works</a>
+        <a href="about.html">About us</a>
+        <a href="contact.html">Contact</a>
+        <a href="#">Transparency report</a>
+      </div>
+      <div class="footer-col">
+        <h5>Legal</h5>
+        <a href="privacy.html">Privacy policy</a>
+        <a href="terms.html">Terms of use</a>
+        <a href="donor-rights.html">Donor rights</a>
+        <a href="cookie-policy.html">Cookie policy</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 Bayuz TV. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <p>Payments secured by <span style="background:rgba(255,255,255,.08);padding:2px 8px;border-radius:4px;font-weight:600;color:rgba(255,255,255,.45);border:1px solid rgba(255,255,255,.1);">Paystack</span></p>
+    </div>
+  </div>
+</footer>
+
+<!-- DONATE MODAL -->
+<div class="overlay" id="overlay" onclick="closeIfBg(event)">
+  <div class="modal">
+    <button class="modal-x" onclick="closeModal()">✕</button>
+    <h3>Make a donation</h3>
+    <p class="modal-sub">100% goes directly to the person in need</p>
+    <div class="modal-who">
+      <div class="modal-who-av">🙏</div>
+      <div><div class="modal-who-name" id="mname">—</div><div class="modal-who-cat" id="mcat">—</div></div>
+    </div>
+    <div class="amounts">
+      <div class="achip" onclick="pickAmt(500,this)">₦500</div>
+      <div class="achip" onclick="pickAmt(1000,this)">₦1,000</div>
+      <div class="achip" onclick="pickAmt(2500,this)">₦2,500</div>
+      <div class="achip" onclick="pickAmt(5000,this)">₦5,000</div>
+      <div class="achip" onclick="pickAmt(10000,this)">₦10,000</div>
+      <div class="achip" onclick="pickAmt(25000,this)">₦25,000</div>
+    </div>
+    <input class="minput" type="number" id="camount" placeholder="Or enter a custom amount (₦)" oninput="clearChips()"/>
+    <button class="btn btn-green" style="width:100%;padding:13px;font-size:.93rem;border-radius:10px;" onclick="confirmDonate()">Donate now</button>
+    <p class="modal-note">Secured by Paystack · <a href="privacy-policy.html">Privacy policy</a></p>
+  </div>
+</div>
+<div class="toast" id="toast"><span>🎉</span><span id="tmsg"></span></div>
+
+<script>
+
+/* ================================================================
+   BAYUZ TV — HOME PAGE
+   ================================================================
+
+   SECTION A — HERO FEATURED CAMPAIGN
+   This is the big card shown on the right side of the hero.
+   Fill in one campaign that you want to highlight most.
+   ================================================================ */
+
+const HERO_CAMPAIGN = {
+  name:     "",          // ← Person's name  e.g. "Mama Bola"
+  cat:      "",          // ← Category       e.g. "Medical"
+  title:    "",          // ← YOUR CAPTION   e.g. "Help Mama Bola pay for her cancer treatment"
+  videoUrl: "",          // ← PASTE VIDEO LINK HERE  e.g. "https://youtube.com/watch?v=..."
+  plat:     "",          // ← Platform: YouTube / Instagram / TikTok / Facebook
+  thumbUrl: "",          // ← Thumbnail image URL (or leave "" for no image)
+  raised:   0,           // ← Amount raised so far  e.g. 840000
+  goal:     0,           // ← Fundraising goal       e.g. 1200000
+  urgent:   false,       // ← true = show URGENT badge   false = no badge
+};
+
+/* ================================================================
+   SECTION B — HOMEPAGE CAMPAIGN PREVIEW (3 cards shown below hero)
+   These are the 3 featured campaigns shown on the home page.
+   For the full list, people click "View all campaigns".
+   ================================================================ */
+
+const HOME_CAMPAIGNS = [
+
+  /* ── CARD 1 ─────────────────────────────────────────────── */
+  {
+    id:       1,
+    name:     "",          // ← Person's name
+    cat:      "",          // ← Medical / Education / Shelter / Livelihood / Food
+    title:    "",          // ← YOUR CAPTION
+    desc:     "",          // ← Short description (1–2 sentences)
+    videoUrl: "",          // ← PASTE VIDEO LINK HERE
+    plat:     "",          // ← YouTube / Instagram / TikTok / Facebook
+    thumbUrl: "",          // ← Thumbnail image URL (or "")
+    raised:   0,           // ← Amount raised so far
+    goal:     0,           // ← Fundraising goal
+    urgent:   false,       // ← true or false
+    date:     "",          // ← Date posted  e.g. "Jun 1, 2025"
+  },
+
+  /* ── CARD 2 ─────────────────────────────────────────────── */
+  {
+    id:       2,
+    name:     "",          // ← Person's name
+    cat:      "",          // ← Medical / Education / Shelter / Livelihood / Food
+    title:    "",          // ← YOUR CAPTION
+    desc:     "",          // ← Short description (1–2 sentences)
+    videoUrl: "",          // ← PASTE VIDEO LINK HERE
+    plat:     "",          // ← YouTube / Instagram / TikTok / Facebook
+    thumbUrl: "",          // ← Thumbnail image URL (or "")
+    raised:   0,           // ← Amount raised so far
+    goal:     0,           // ← Fundraising goal
+    urgent:   false,       // ← true or false
+    date:     "",          // ← Date posted
+  },
+
+  /* ── CARD 3 ─────────────────────────────────────────────── */
+  {
+    id:       3,
+    name:     "",          // ← Person's name
+    cat:      "",          // ← Medical / Education / Shelter / Livelihood / Food
+    title:    "",          // ← YOUR CAPTION
+    desc:     "",          // ← Short description (1–2 sentences)
+    videoUrl: "",          // ← PASTE VIDEO LINK HERE
+    plat:     "",          // ← YouTube / Instagram / TikTok / Facebook
+    thumbUrl: "",          // ← Thumbnail image URL (or "")
+    raised:   0,           // ← Amount raised so far
+    goal:     0,           // ← Fundraising goal
+    urgent:   false,       // ← true or false
+    date:     "",          // ← Date posted
+  },
+
+];
+
+/* ================================================================
+   NOTHING BELOW THIS LINE NEEDS TO BE CHANGED
+   ================================================================ */
+
+// Build hero card
+(function(){
+  const h = HERO_CAMPAIGN;
+  const thumb = document.getElementById('featThumb');
+
+  // thumbnail
+  if(h.thumbUrl){
+    thumb.innerHTML = `
+      <img src="${h.thumbUrl}" alt="${h.name}" loading="lazy"/>
+      <div class="feat-overlay"><div class="feat-play"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg></div></div>
+      ${h.urgent?'<div class="feat-urg">Urgent</div>':''}
+      ${h.plat?`<div class="feat-plat">▶ ${h.plat}</div>`:''}`;
+  } else {
+    thumb.innerHTML = `
+      <div class="feat-thumb-placeholder">
+        <svg viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg>
+        <span>Watch on ${h.plat||'social media'}</span>
+      </div>
+      <div class="feat-overlay"><div class="feat-play"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg></div></div>
+      ${h.urgent?'<div class="feat-urg">Urgent</div>':''}
+      ${h.plat?`<div class="feat-plat">▶ ${h.plat}</div>`:''}`;
+  }
+
+  // click opens video
+  thumb.style.cursor = 'pointer';
+  thumb.onclick = ()=>{ if(h.videoUrl) window.open(h.videoUrl,'_blank'); };
+
+  // title
+  document.getElementById('featTitle').textContent = h.title || 'Featured campaign';
+
+  // progress
+  const pct = h.goal>0 ? Math.min(Math.round(h.raised/h.goal*100),100) : 0;
+  setTimeout(()=>{ document.getElementById('featProgFill').style.width = pct+'%'; },200);
+  document.getElementById('featRaised').textContent = '₦'+h.raised.toLocaleString()+' raised';
+  document.getElementById('featPct').textContent = h.goal>0 ? pct+'% of ₦'+(h.goal/1000000).toFixed(1)+'M' : '';
+
+  // donate button
+  document.getElementById('featDonateBtn').textContent = h.name ? 'Donate to '+h.name : 'Donate now';
+  document.getElementById('featDonateBtn').onclick = ()=>{
+    openModal({ id:0, name:h.name||'this person', cat:h.cat||'Campaign', title:h.title });
+  };
+  // re-insert heart icon
+  const icon = document.createElementNS('http://www.w3.org/2000/svg','svg');
+  icon.setAttribute('viewBox','0 0 24 24');
+  icon.style.cssText='width:14px;height:14px;fill:#fff;margin-right:7px;';
+  const path = document.createElementNS('http://www.w3.org/2000/svg','path');
+  path.setAttribute('d','M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z');
+  icon.appendChild(path);
+  const btn = document.getElementById('featDonateBtn');
+  btn.insertBefore(icon, btn.firstChild);
+})();
+
+// Build home campaign grid
+function renderHomeGrid(){
+  const filtered = HOME_CAMPAIGNS.filter(c=>c.title&&c.title.trim()!=='');
+  const g = document.getElementById('cgrid');
+  if(!filtered.length){ g.innerHTML='<p style="color:var(--muted);font-size:.9rem;grid-column:1/-1;">Campaigns coming soon.</p>'; return; }
+  g.innerHTML = filtered.map((c,i)=>{
+    const pct = c.goal>0 ? Math.min(Math.round(c.raised/c.goal*100),100) : 0;
+    const goalDisp = c.goal>=1000000 ? '₦'+(c.goal/1000000).toFixed(1)+'M' : c.goal>0?'₦'+c.goal.toLocaleString():'—';
+    const thumb = c.thumbUrl
+      ? `<img src="${c.thumbUrl}" alt="${c.name}" loading="lazy"/>`
+      : `<div style="width:100%;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:linear-gradient(135deg,var(--bg2),var(--green-light));"><svg style="width:32px;height:32px;opacity:.3;fill:none;stroke:var(--green);stroke-width:1.5" viewBox="0 0 24 24"><path d="M15 10l4.553-2.069A1 1 0 0121 8.87v6.26a1 1 0 01-1.447.894L15 14M3 8a2 2 0 012-2h10a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2V8z"/></svg><span style="font-size:.75rem;color:var(--muted);">Watch on ${c.plat||'social media'}</span></div>`;
+    return `<div class="ccard" style="animation-delay:${i*.08}s">
+      <div class="ccard-thumb" onclick="window.open('${c.videoUrl}','_blank')" style="cursor:pointer;">
+        ${thumb}
+        <div class="ccard-overlay"><div class="cplay"><svg viewBox="0 0 24 24"><path d="M5 3l14 9-14 9V3z"/></svg></div></div>
+        ${c.urgent?'<div class="ccard-urg">Urgent</div>':''}
+        ${c.plat?`<div class="ccard-plat">▶ ${c.plat}</div>`:''}
+      </div>
+      <div class="ccard-body">
+        <div class="ccard-top">
+          ${c.cat?`<span class="ccat">${c.cat}</span>`:'<span></span>'}
+          <span class="cdate">${c.date||''}</span>
+        </div>
+        <h3>${c.title}</h3>
+        ${c.desc?`<p>${c.desc}</p>`:'<p style="margin-bottom:14px;"></p>'}
+        <div class="cprog-bar"><div class="cprog-fill" data-w="${pct}" style="width:0%"></div></div>
+        <div class="cprog-meta">
+          <span class="cprog-raised">₦${c.raised.toLocaleString()} raised</span>
+          <span class="cprog-pct">${c.goal>0?pct+'% of '+goalDisp:'—'}</span>
+        </div>
+        <button class="dcta" onclick="openModal(${JSON.stringify({id:c.id,name:c.name,cat:c.cat,title:c.title})})">
+          <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          Donate${c.name?' to '+c.name:''}
+        </button>
+      </div>
+    </div>`;
+  }).join('');
+  setTimeout(()=>{
+    document.querySelectorAll('.cprog-fill').forEach(el=>{ el.style.width=el.dataset.w+'%'; });
+  },200);
+}
+
+// Modal
+let cur=null, selAmt=0;
+function openModal(c){
+  cur=c;
+  document.getElementById('mname').textContent=c.name||'this person';
+  document.getElementById('mcat').textContent=(c.cat||'Campaign')+' · Click the video to watch their story';
+  document.getElementById('camount').value='';
+  clearChips();
+  document.getElementById('overlay').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeModal(){ document.getElementById('overlay').classList.remove('open'); document.body.style.overflow=''; }
+function closeIfBg(e){ if(e.target===document.getElementById('overlay')) closeModal(); }
+function pickAmt(n,el){ selAmt=n; document.getElementById('camount').value=''; document.querySelectorAll('.achip').forEach(c=>c.classList.remove('on')); el.classList.add('on'); }
+function clearChips(){ selAmt=0; document.querySelectorAll('.achip').forEach(c=>c.classList.remove('on')); }
+function confirmDonate(){
+  const cv=parseInt(document.getElementById('camount').value)||0;
+  const amt=cv||selAmt;
+  if(!amt||amt<50){
+    const inp=document.getElementById('camount');
+    inp.style.borderColor='var(--red)'; inp.placeholder='Please enter an amount';
+    setTimeout(()=>{ inp.style.borderColor=''; inp.placeholder='Or enter a custom amount (₦)'; },2200);
+    return;
+  }
+  closeModal();
+  showToast(`Thank you! ₦${amt.toLocaleString()}${cur&&cur.name?' to '+cur.name:''} is being processed 🙏`);
+}
+function showToast(msg){
+  const t=document.getElementById('toast');
+  document.getElementById('tmsg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),5000);
+}
+function toggleMenu(){
+  document.getElementById('ham').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function counter(id,end,dec=0){
+  const el=document.getElementById(id); if(!el)return;
+  let s=0; const inc=end/(1600/16);
+  const t=setInterval(()=>{ s=Math.min(s+inc,end); el.textContent=dec?s.toFixed(dec):Math.round(s).toLocaleString(); if(s>=end)clearInterval(t); },16);
+}
+function observe(){
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); obs.unobserve(e.target); } });
+  },{threshold:0.07});
+  document.querySelectorAll('.rev,.rev-r').forEach(el=>obs.observe(el));
+}
+
+// Counters trigger when stats come into view
+const so=new IntersectionObserver(entries=>{
+  if(entries[0].isIntersecting){ counter('s1',847); counter('s2',12.4,1); counter('s3',5200); so.disconnect(); }
+},{threshold:.4});
+const statsEl=document.querySelector('.hero-stats');
+if(statsEl) so.observe(statsEl);
+
+// Init
+renderHomeGrid();
+observe();
+</script>
+</body>
+</html>
